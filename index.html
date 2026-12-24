@@ -295,6 +295,156 @@
   }
   .field-note{font-size:11.5px; color:var(--text-faint); margin-top:6px; line-height:1.5;}
   .link-btn{background:none; color:var(--teal); font-size:13px; padding:0; text-decoration:underline;}
+
+  /* ============ 花枝游泳版：運動中的海洋畫面 ============ */
+  body.in-game{padding-bottom:0;}
+  body.in-game header.top, body.in-game nav.bottom{display:none;}
+  body.in-game main{padding:0;}
+  body.in-game #view-workout.active{display:flex; flex-direction:column; height:100vh; height:100dvh; animation:none;}
+  body.in-game #connectBanner{margin:calc(env(safe-area-inset-top, 0px) + 6px) 8px 6px; padding:10px 12px;}
+  #wo-live{flex:1; min-height:0; flex-direction:column;}
+
+  .sea{position:relative; flex:1; min-height:270px; overflow:hidden; background:linear-gradient(180deg,#BFEFF4 0%,#59B8D6 34%,#1C6E99 72%,#0E466C 100%); --flow:8s; --beat:1.3s; --tilt:0deg;}
+  .sea::after{content:''; position:absolute; inset:0; background:radial-gradient(circle at 8% 58%, rgba(255,60,50,.42), transparent 62%); opacity:0; transition:opacity .4s; pointer-events:none; z-index:1;}
+  .sea.shark::after{opacity:1;}
+  .sea.paused *{animation-play-state:paused !important;}
+  .sea .rays{position:absolute; inset:0; background:linear-gradient(105deg,transparent 14%,rgba(255,255,255,.18) 19%,transparent 25%), linear-gradient(100deg,transparent 46%,rgba(255,255,255,.13) 52%,transparent 60%), linear-gradient(110deg,transparent 70%,rgba(255,255,255,.12) 74%,transparent 80%); animation:ray 7s ease-in-out infinite alternate;}
+  @keyframes ray{from{transform:translateX(-12px)}to{transform:translateX(14px)}}
+  .sea .bubble{position:absolute; bottom:-20px; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 11%, rgba(255,255,255,.3) 30%, rgba(190,235,255,.12) 65%, rgba(255,255,255,.42) 100%); box-shadow:0 0 6px rgba(210,245,255,.45); animation:rise linear infinite;}
+  @keyframes rise{to{transform:translate(-26px,-85vh)}}
+  .sea .bed{position:absolute; left:0; bottom:0; width:100%; height:52%;}
+  .sea .weeds{position:absolute; left:0; bottom:0; width:200%; height:90px; animation:scroll var(--flow) linear infinite; filter:drop-shadow(0 0 4px rgba(200,255,238,.4));}
+  .sea .fin svg{filter:drop-shadow(0 0 8px rgba(195,228,255,.8));}
+  .sea .chest svg{filter:drop-shadow(0 0 8px rgba(255,205,140,.85));}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .sea .squid{position:absolute; left:38%; top:58%; width:clamp(92px, 30vw, 132px); height:clamp(92px, 30vw, 132px); transform:translate(-50%,-50%) rotate(var(--tilt)); transition:transform .6s, left 1.2s ease-out; z-index:3;}
+  .squid-bob{position:relative; width:100%; height:100%; animation:bob var(--beat) ease-in-out infinite alternate;}
+  .squid-bob img, .squid-bob svg, #gameAcc, #gameAccBack{position:absolute; inset:0; width:100%; height:100%;}
+  .acc{filter:drop-shadow(0 0 4px rgba(255,165,135,.7));} /* the same soft halo the squid has */
+  .squid-bob .main{filter:drop-shadow(0 0 14px rgba(255,190,150,.55));}
+  @keyframes bob{from{transform:translateY(-6px) scale(1,.96)}to{transform:translateY(7px) scale(.96,1.04)}}
+  .sea .shell{position:absolute; left:100%; width:28px; height:28px; z-index:2; animation:drift 4.6s linear infinite; filter:drop-shadow(0 0 6px rgba(255,190,165,.85));}
+  .sea .shell svg{width:100%; height:100%;}
+  @keyframes drift{to{transform:translateX(-120vw) rotate(-30deg)}}
+  .sea.climb .shell, .sea.shark .shell{display:none;}
+  .sea .plus{position:absolute; left:52%; top:46%; z-index:4; font-weight:900; font-size:18px; color:#FFE3A8; text-shadow:0 1px 3px rgba(0,0,0,.45); opacity:0; pointer-events:none;}
+  .sea .plus.go{animation:plusup 1.8s ease-out;}
+  @keyframes plusup{0%{opacity:0; transform:translateY(8px)}15%{opacity:1}70%{opacity:1; transform:translateY(-26px)}100%{opacity:0; transform:translateY(-34px)}}
+  .sea .fin{position:absolute; left:-55%; top:59%; width:49%; max-width:215px; z-index:2; opacity:0; transition:opacity .4s, left 1.2s ease-out; transform:translateY(-50%) rotate(-6deg);}
+  .sea.shark .fin{opacity:1; left:4%; animation:chase 1.8s ease-in-out infinite alternate;}
+  .sea.shark .squid{left:70%;}
+  .sea .fin svg{display:block; width:100%; overflow:visible;}
+  .sea.shark .fin .tail{transform-origin:56px 70px; animation:swish .42s ease-in-out infinite alternate;}
+  @keyframes chase{from{transform:translate(-10px,-46%) rotate(-3deg)}to{transform:translate(12px,-54%) rotate(-9deg)}}
+  @keyframes swish{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+  .sea .chest{position:absolute; right:14px; top:44%; width:60px; z-index:2; opacity:0; transition:opacity .4s;}
+  .sea.climb .chest{opacity:1;}
+
+  .sea .hud{position:absolute; left:10px; right:10px; top:calc(env(safe-area-inset-top, 0px) + 8px); display:flex; justify-content:space-between; align-items:flex-start; gap:8px; z-index:5;}
+  .sea .tag{background:rgba(255,255,255,.92); border-radius:14px; padding:4px 11px; line-height:1.3; min-width:0;}
+  .sea .tag small{display:block; font-size:10.5px; color:var(--text-dim);}
+  .sea .tag b{display:block; font-size:13.5px; white-space:nowrap;}
+  .hud-right{display:flex; gap:6px; align-items:center; flex:none;}
+  .coin{display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,.92); border-radius:99px; padding:6px 12px 6px 9px; font-weight:800; font-size:15px; color:var(--text); font-variant-numeric:tabular-nums;}
+  .coin svg{width:19px; height:19px;}
+  .wake-live{background:rgba(255,255,255,.92); border-radius:99px; padding:7px 11px; font-size:12px; font-weight:700; color:var(--text-dim);}
+  .sea .level-map{position:absolute; left:10px; right:10px; top:calc(env(safe-area-inset-top, 0px) + 54px); margin:0; padding:4px 10px 2px; background:rgba(255,255,255,.88); border-radius:14px; z-index:5;}
+  .sea .level-map svg{display:block; width:100%; height:48px;}
+  .sea .segment-bar, .sea .free-box{position:absolute; left:10px; right:10px; bottom:10px; margin:0; padding:7px 12px 6px; background:rgba(6,40,66,.68); color:#fff; border-radius:14px; z-index:5;}
+  .sea .segment-bar .row1 .now{color:#FFC896;}
+  .sea .segment-bar .track{margin:5px 0 3px; background:rgba(255,255,255,.22);}
+  .sea .segment-bar .row2{color:rgba(255,255,255,.8);}
+  .sea.shark .segment-bar{background:rgba(150,32,30,.82);}
+  .sea .free-box .free-goal-note{background:none; color:#fff; margin:0; padding:0; font-size:13px;}
+  .sea .free-box .track{height:6px; border-radius:99px; background:rgba(255,255,255,.22); overflow:hidden; margin:6px 0 3px;}
+  .sea .free-box .fill{height:100%; width:0; background:var(--accent); border-radius:99px;}
+
+  .count{position:absolute; inset:0; display:none; place-items:center; background:rgba(6,30,52,.5); z-index:8; color:#fff; text-align:center; pointer-events:none;}
+  .count.on{display:grid;}
+  .count .n{width:124px; height:124px; border-radius:50%; margin:0 auto 8px; display:grid; place-items:center; background:var(--accent); color:#2E1400; font:600 68px/1 'IBM Plex Mono', monospace; box-shadow:0 0 0 10px rgba(255,138,61,.3);}
+  .count .n.pop{animation:pop .4s ease-out;}
+  @keyframes pop{from{transform:scale(1.35); opacity:.3}to{transform:scale(1); opacity:1}}
+  .count p{margin:0; font-size:21px; font-weight:700;}
+  .count small{font-size:13px; opacity:.92;}
+
+  .game-panel{flex:none; background:var(--bg); padding:8px 12px calc(env(safe-area-inset-bottom, 0px) + 10px);}
+  .game-panel .nums{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+  .game-panel .num{background:var(--surface); border-radius:16px; box-shadow:var(--shadow-sm); padding:4px 6px 7px; text-align:center; min-width:0;}
+  .game-panel .num .l{font-size:11.5px; color:var(--text-dim);}
+  .game-panel .num .v{font-family:'IBM Plex Mono', monospace; font-size:36px; font-weight:600; line-height:1.1;}
+  .game-panel .num .v .unit{font-size:13px; color:var(--text-dim); margin-left:3px;}
+  .game-panel .num .row{display:flex; justify-content:center; align-items:center; gap:6px; margin-top:2px;}
+  .game-panel .num .row button{width:46px; height:36px; flex:none; border-radius:10px; background:var(--surface-2); color:var(--text); font-size:20px; font-weight:700;}
+  .game-panel .num .row button:active{background:var(--border);}
+  .game-panel .num .val{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim); min-width:48px;}
+  .game-panel .num .val::before{content:'設定 '; font-size:10px;}
+  .game-panel .mini{display:flex; justify-content:space-around; margin:7px 0; font-size:12px; color:var(--text-dim);}
+  .game-panel .mini b{font-family:'IBM Plex Mono', monospace; font-size:14px; color:var(--text); margin-left:4px;}
+  .game-panel .control-row{margin:0;}
+  .game-panel .control-row .btn-pause{flex:1.6; background:var(--accent); color:#2E1400;}
+  .game-panel .control-row .btn-stop{background:var(--surface); color:var(--danger); border:1.5px solid #E4B4B2;}
+
+  /* ---- 過關結算 ---- */
+  .result-head{text-align:center; background:linear-gradient(180deg,#0E466C,#1C6E99 62%,#59B8D6); color:#fff; border-radius:18px; padding:16px 12px 12px; margin:-6px -6px 16px;}
+  .result-head h3{font-size:26px; letter-spacing:.06em; margin:0;}
+  .stars{display:flex; justify-content:center; gap:8px; margin:8px 0 2px;}
+  .stars svg{width:44px; height:44px;}
+  .stars svg.on{animation:star .5s backwards; filter:drop-shadow(0 0 7px rgba(255,212,125,.85));}
+  .stars svg.on:nth-child(2){animation-delay:.25s;}
+  .stars svg.on:nth-child(3){animation-delay:.5s;}
+  @keyframes star{from{transform:scale(0) rotate(-60deg); opacity:0}}
+  .result-head .why{font-size:11.5px; opacity:.9;}
+  .squid-pic{position:relative; flex:none;}
+  .squid-pic img, .squid-pic svg{position:absolute; inset:0; width:100%; height:100%;}
+  .result-head .squid-pic{width:136px; height:136px; margin:4px auto 0;}
+  .result-lines{background:#fff; color:var(--text); border-radius:14px; padding:10px 12px; margin-top:8px; text-align:left; font-size:13.5px;}
+  .result-lines .row{display:flex; justify-content:space-between; gap:10px; padding:2px 0;}
+  .result-lines .row b{text-align:right; font-variant-numeric:tabular-nums;}
+  .result-lines .hl{color:#B8530A; font-weight:700; padding:2px 0;}
+  .result-lines small{display:block; color:var(--text-dim); font-size:11.5px;}
+  .mbar{height:8px; background:var(--surface-2); border-radius:99px; overflow:hidden; margin:6px 0 3px;}
+  .mbar i{display:block; height:100%; background:var(--accent); border-radius:99px;}
+  .share-btn{width:100%; padding:14px; border-radius:12px; background:var(--accent); color:#2E1400; font-weight:700; font-size:14.5px; margin-bottom:10px;}
+  .pic-overlay{position:fixed; inset:0; background:rgba(20,14,8,.85); z-index:120; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px; color:#fff; font-size:14px;}
+  .pic-overlay img{max-width:100%; max-height:72vh; border-radius:14px; -webkit-touch-callout:default;}
+
+  /* ---- 花枝小屋 / 首頁的冒險卡 ---- */
+  .home-game{display:block; width:100%; text-align:left; background:var(--surface); box-shadow:var(--shadow); border-radius:var(--radius); padding:14px 20px; margin-bottom:14px; font-size:13px; color:var(--text);}
+  .home-game .row{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+  .home-game b{font-size:15px;}
+  .home-game small{color:var(--text-dim); font-size:12px;}
+  .squid-hero{display:flex; align-items:center; gap:14px;}
+  .squid-hero .squid-pic{width:108px; height:108px;}
+  .squid-hero .big{font-size:24px; font-weight:700;}
+  .squid-hero .sub{font-size:12.5px; color:var(--text-dim);}
+  .station{display:grid; grid-template-columns:26px 1fr auto; gap:10px; align-items:center; padding:5px 0; font-size:13.5px;}
+  .station .dot{width:22px; height:22px; border-radius:50%; background:var(--surface-2); display:grid; place-items:center; font-size:11px; font-weight:700; color:var(--text-faint);}
+  .station.done .dot{background:var(--teal); color:#fff;}
+  .station.next .dot{background:var(--accent); color:#2E1400;}
+  .station .km{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);}
+  .station.locked .nm{color:var(--text-faint);}
+  .shop{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .shop button{background:var(--surface-2); border-radius:14px; padding:8px 4px; font-size:12px; color:var(--text); display:flex; flex-direction:column; align-items:center; gap:3px;}
+  .shop .squid-pic{width:64px; height:64px;}
+  .shop button.worn{outline:2px solid var(--accent); background:var(--accent-dim);}
+  .shop .price{font-size:11px; color:var(--text-dim);}
+  .reward-row{display:flex; align-items:center; gap:8px; padding:8px 0; border-bottom:1px solid var(--border); font-size:13.5px;}
+  .reward-row .nm{flex:1; min-width:0; word-break:break-word;}
+  .reward-row small{color:var(--text-dim); font-size:11.5px;}
+  .reward-row button{padding:8px 12px; border-radius:10px; font-size:12.5px; font-weight:700; background:var(--accent); color:#2E1400;}
+  .reward-row button:disabled{background:var(--surface-2); color:var(--text-faint);}
+  .reward-row button.x{background:none; color:var(--text-faint); padding:8px 4px;}
+  .reward-add{display:flex; gap:6px; margin-top:10px;}
+  .reward-add input{min-width:0; padding:9px 10px; border-radius:10px; border:1.5px solid var(--border); font-size:14px; font-family:inherit;}
+  .badges{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .badge-card{text-align:center; background:var(--surface-2); border-radius:14px; padding:10px 6px; font-size:11px; color:var(--text-faint);}
+  .badge-card b{display:block; font-size:12.5px; margin:4px 0 1px; color:var(--text-dim);}
+  .badge-card .ic{width:34px; height:34px; margin:0 auto; border-radius:50%; background:#EDE5D8; display:grid; place-items:center;}
+  .badge-card .ic svg{width:23px; height:23px;}
+  .badge-card.on{background:var(--accent-dim); color:var(--text-dim);}
+  .badge-card.on b{color:var(--text);}
+  .badge-card.on .ic{background:#fff; box-shadow:0 0 9px rgba(255,190,100,.7);}
+  @media (prefers-reduced-motion: reduce){ .sea *, .stars svg{animation:none !important;} }
 </style>
 </head>
 <body>
@@ -339,6 +489,8 @@
       </div>
     </div>
 
+    <button type="button" class="home-game" id="homeGameCard"></button>
+
     <button class="cta-start" id="goWorkoutBtn">開始運動</button>
 
     <div class="card" style="margin-top:14px;">
@@ -381,69 +533,55 @@
       <button class="cta-start" id="startWorkoutBtn">開始</button>
     </div>
 
-    <!-- live session -->
+    <!-- live session: 花枝游泳版 -->
     <div id="wo-live" style="display:none;">
-      <div class="card">
-        <div class="live-mode-label" id="liveModeLabel">自由走</div>
-        <div class="live-hero">
-          <div class="hero-box">
-            <div class="label">目前速度</div>
-            <div class="speed mono"><span id="liveSpeed">0.0</span><span class="unit">km/h</span></div>
-          </div>
-          <div class="hero-divider"></div>
-          <div class="hero-box">
-            <div class="label">目前坡度</div>
-            <div class="speed mono"><span id="liveIncline">0</span><span class="unit">%</span></div>
-          </div>
-        </div>
-        <div class="free-goal-note" id="freeGoalLive" style="display:none;"></div>
-        <div id="segmentBar" class="segment-bar" style="display:none;">
-          <div class="row1"><span>目前：<span class="now" id="segNowLabel">—</span></span><span id="segTimeLeft">--:--</span></div>
-          <div class="track"><div class="fill" id="segFill" style="width:0%;"></div></div>
-          <div class="row2"><span id="segNextLabel">接下來：—</span><span id="segTotalTime">00:00 / 00:00</span></div>
-        </div>
+      <div class="sea" id="sea">
+        <div class="rays"></div>
+        <svg class="bed" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true"><path id="gameHill" fill="url(#sandFill)" stroke="#FFF3E4" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 200V188Q90 178 180 182T360 178V200Z"></path></svg>
+        <svg class="weeds" viewBox="0 0 720 96" preserveAspectRatio="none" aria-hidden="true">
+          <g><path d="M30 96C18 80 40 70 30 52C22 38 32 24 40 28C48 32 36 42 44 54C56 72 32 82 42 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 96C46 84 60 78 56 64C53 54 64 50 66 58C70 74 56 82 64 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 84C38 74 42 68 39 59M36 40q-1-6 3-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M122 96V80C122 74 110 76 110 64C110 57 120 57 120 64C120 68 122 68 125 68V54C125 46 137 46 137 54V72C139 72 141 72 141 66C141 59 151 59 151 66C151 78 137 78 137 82V96Z" fill="url(#coralFill)" stroke="#EF7C96" stroke-width="2.5" stroke-linejoin="round"/><path d="M129 66V54M114 64v-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><g transform="translate(184 15) scale(1 .84)"><path d="M30 96C18 80 40 70 30 52C22 38 32 24 40 28C48 32 36 42 44 54C56 72 32 82 42 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 96C46 84 60 78 56 64C53 54 64 50 66 58C70 74 56 82 64 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 84C38 74 42 68 39 59M36 40q-1-6 3-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/></g></g>
+          <g transform="translate(360 0)"><path d="M30 96C18 80 40 70 30 52C22 38 32 24 40 28C48 32 36 42 44 54C56 72 32 82 42 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 96C46 84 60 78 56 64C53 54 64 50 66 58C70 74 56 82 64 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 84C38 74 42 68 39 59M36 40q-1-6 3-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M122 96V80C122 74 110 76 110 64C110 57 120 57 120 64C120 68 122 68 125 68V54C125 46 137 46 137 54V72C139 72 141 72 141 66C141 59 151 59 151 66C151 78 137 78 137 82V96Z" fill="url(#coralFill)" stroke="#EF7C96" stroke-width="2.5" stroke-linejoin="round"/><path d="M129 66V54M114 64v-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><g transform="translate(184 15) scale(1 .84)"><path d="M30 96C18 80 40 70 30 52C22 38 32 24 40 28C48 32 36 42 44 54C56 72 32 82 42 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 96C46 84 60 78 56 64C53 54 64 50 66 58C70 74 56 82 64 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 84C38 74 42 68 39 59M36 40q-1-6 3-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/></g></g>
+        </svg>
+        <div class="chest" aria-hidden="true"><svg viewBox="0 0 64 60"><g stroke="#E8935A" stroke-width="2.6" stroke-linejoin="round"><path d="M7 30C7 15 17 9 32 9s25 6 25 21Z" fill="url(#woodFill)"/><rect x="7" y="30" width="50" height="24" rx="7" fill="url(#woodFill)"/><rect x="5" y="26" width="54" height="9" rx="4.5" fill="url(#accGold)" stroke="#F0A83C"/><rect x="25" y="25" width="14" height="17" rx="5" fill="url(#accGold)" stroke="#F0A83C"/></g><circle cx="32" cy="32" r="2.6" fill="#B26A2E"/><path d="M32 33v4" stroke="#B26A2E" stroke-width="2.4" stroke-linecap="round"/><path d="M15 22q4-8 14-9M12 43v5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M55 3l1.7 4.6 4.6 1.7-4.6 1.7L55 15.600l-1.700-4.600-4.600-1.700 4.600-1.700Z" fill="#FFF3C4"/></svg></div>
+        <div class="fin" aria-hidden="true"><svg viewBox="0 0 220 130"><defs><linearGradient id="skG" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="112"><stop offset="0" stop-color="#62A8E9"/><stop offset=".55" stop-color="#93C6F4"/><stop offset="1" stop-color="#CDE8FD"/></linearGradient><linearGradient id="skP" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="126"><stop offset="0" stop-color="#97C8F4"/><stop offset=".18" stop-color="#9ECCF6"/><stop offset=".43" stop-color="#8EC3F3"/><stop offset="1" stop-color="#B7DCFB"/></linearGradient><linearGradient id="skM" gradientUnits="userSpaceOnUse" x1="172" y1="90" x2="200" y2="70"><stop offset="0" stop-color="#6B2440"/><stop offset="1" stop-color="#A84C68"/></linearGradient><radialGradient id="skHi"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="skSh"><stop offset="0" stop-color="#3876C2" stop-opacity=".6"/><stop offset="1" stop-color="#3876C2" stop-opacity="0"/></radialGradient><clipPath id="skJaw"><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500L147 96L165 86Z" ><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z"/></path></clipPath><clipPath id="skBody"><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87C166 90 157 95.500 150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77Z"/></clipPath><clipPath id="skTail"><path d="M64 69C58 67 54 65 50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77L64 71Z"/></clipPath><clipPath id="skPec"><path d="M155 67L151 77C140 99 125 117 101 126C111 113 117 99 119 80L121 67Z"/></clipPath></defs><g stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M64 69C58 67 54 65 50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77L64 71Z" fill="url(#skG)"/><g clip-path="url(#skTail)" fill="none" stroke="#fff"><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="14" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="13" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="12" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="11" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="10" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="9" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="8" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="7" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="6" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="5" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="4" opacity="0.028"/></g><ellipse cx="25" cy="40" rx="4" ry="15" transform="rotate(-34 25 40)" fill="url(#skHi)" opacity="0.7"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" fill="none" stroke="#72B0E7" stroke-width="3.200"/></g><g class="jaw"><path d="M171 87L184 69L204 68C199 75 196 83 196 92C188 89 179 87 171 87Z" fill="url(#skM)"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z;M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z;M171 87L184 69L204 68C201 70 199 73 197 76C187 78 177 83 171 87Z;M171 87L184 69L204 68C201 70 199 73 197 76C187 78 177 83 171 87Z;M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500L147 96L165 86Z" fill="#E5F3FE"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z"/></path><g clip-path="url(#skJaw)" fill="none" stroke="#fff" stroke-linecap="butt"><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="14" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="11.5" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="9" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="7" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="5" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path></g><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" fill="none" stroke="#72B0E7" stroke-width="3.200"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path></g><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87C166 90 157 95.500 150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77Z" fill="url(#skG)"/><g clip-path="url(#skBody)"><path d="M218 62C204 67 190 68 174 70C156 72 142 79 122 80C100 82 80 78 68 76C61 75 55 76 50 77L46 130H172V96L218 62Z" fill="#E9F6FF" opacity=".9"/><ellipse cx="165" cy="51" rx="27" ry="8" transform="rotate(9 165 51)" fill="url(#skHi)" opacity="0.6"/><ellipse cx="95" cy="61" rx="22" ry="6" transform="rotate(-9 95 61)" fill="url(#skHi)" opacity="0.45"/><ellipse cx="115" cy="27" rx="6" ry="17" transform="rotate(-31 115 27)" fill="url(#skHi)" opacity="0.6"/><g fill="none" stroke="#fff" stroke-linecap="butt"><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="14" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="14" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="13" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="13" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="12" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="12" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="11" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="11" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="10" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="10" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="9" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="9" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="8" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="8" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="7" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="7" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="6" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="6" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="5" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="5" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="4" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="4" opacity="0.028"/></g></g><path d="M204.800 68.300C204.400 71.500 203 74.200 200.900 76.400C200.200 74.200 199.700 71.800 199.200 69ZM198.800 68.800C198.100 73.800 196.200 77.800 193.300 80.800C192.600 77.800 192.400 74.400 192.100 70.800ZM191.600 70.800C190.800 75.800 188.800 80 185.900 83C185.200 80.200 184.900 77.200 184.600 74ZM184.200 74.200C183.600 78.400 182.100 81.600 179.800 83.800C179.300 81.800 179 79.600 178.800 77.400Z" transform="translate(0 .7)" fill="#fff" stroke="#fff" stroke-width=".6"/><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M155 67L151 77C140 99 125 117 101 126C111 113 117 99 119 80L121 67Z" fill="url(#skP)"/><g clip-path="url(#skPec)" fill="none" stroke="#fff"><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="14" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="13" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="12" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="11" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="10" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="9" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="8" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="7" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="6" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="5" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="4" opacity="0.028"/></g><ellipse cx="129" cy="100" rx="4" ry="15" transform="rotate(38 129 100)" fill="url(#skHi)" opacity="0.7"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M139.500 61q-4 8.500 0 16.500M149 59q-4.500 9 0 18M158.500 59q-3.500 7.500 0 14.500" fill="none" stroke="#63A0DC" stroke-width="2.500"/><g fill="#fff"><ellipse cx="160" cy="49" rx="4.200" ry="2" transform="rotate(10 160 49)" opacity=".95"/><circle cx="168.500" cy="50.500" r="1.100" opacity=".9"/><ellipse cx="110" cy="19" rx="1.500" ry="3.200" transform="rotate(-36 110 19)" opacity=".9"/></g><ellipse cx="181" cy="54" rx="12" ry="5" transform="rotate(20 181 54)" fill="url(#skSh)"/><path d="M175.500 55.500C180 55.500 186 57.500 190 60.500C189 64.500 185.500 66.200 182.200 65.800C178 65.200 175.800 61 175.500 55.500Z" fill="#43263A"/><circle cx="184.400" cy="60.300" r="1.600" fill="#fff"/><circle cx="180.400" cy="62.900" r=".750" fill="#fff" opacity=".85"/></g></svg></div>
+        <div class="squid"><div class="squid-bob"><span id="gameAccBack"></span><img class="main" id="gameSquidImg" src="squid-50.png" alt="花枝"><span id="gameAcc"></span></div></div>
+        <span class="plus" id="shellPlus" aria-hidden="true">+1 貝殼</span>
 
-        <div id="manualControls" class="manual-controls" style="display:none;">
-          <div class="stepper">
-            <div class="l">速度 km/h</div>
-            <div class="row">
-              <button id="spdDown">−</button>
-              <div class="val mono" id="spdVal">0.1</div>
-              <button id="spdUp">+</button>
-            </div>
-          </div>
-          <div class="stepper">
-            <div class="l">坡度 %</div>
-            <div class="row">
-              <button id="incDown">−</button>
-              <div class="val mono" id="incVal">1</div>
-              <button id="incUp">+</button>
-            </div>
-          </div>
+        <div class="hud">
+          <div class="tag"><small id="liveModeLabel">自由走</small><b id="stageLabel">出發</b></div>
+          <div class="hud-right"><button type="button" class="wake-live" id="wakeLiveBtn">喚醒</button><span class="coin" id="coinPill"><span id="liveShells">0</span></span></div>
         </div>
-
-        <div class="control-row">
-          <button class="btn-pause" id="pauseBtn">暫停</button>
-          <button class="btn-stop" id="stopBtn">結束運動</button>
-        </div>
-
-        <div id="profileChart" class="profile-chart" style="display:none;">
-          <div class="ptitle">全程速度／坡度剖面</div>
+        <div id="profileChart" class="profile-chart level-map" style="display:none;">
           <svg viewBox="0 0 340 70" preserveAspectRatio="none">
             <path id="profileInclineArea" fill="var(--accent-dim)" stroke="var(--accent)" stroke-width="1"></path>
             <polyline id="profileSpeedLine" fill="none" stroke="var(--badge-blue)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
             <line id="profileNowLine" x1="0" y1="4" x2="0" y2="68" stroke="var(--text)" stroke-width="1" stroke-dasharray="3,3"></line>
-            <circle id="profileNowDot" cx="0" cy="6" r="4" fill="var(--badge-blue)"></circle>
+            <circle id="profileNowDot" cx="0" cy="6" r="5" fill="var(--badge-blue)" stroke="#fff" stroke-width="1.5"></circle>
           </svg>
-          <div class="profile-legend">
-            <span><i class="dot speed"></i>速度</span>
-            <span><i class="dot incline"></i>坡度</span>
-          </div>
         </div>
-        <div class="live-grid">
-          <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.3 7-12a7 7 0 10-14 0c0 4.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.2"/></svg></span><span class="l">距離 km</span></div><div class="v mono" id="liveDist">0.00</div></div>
-          <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></span><span class="l">時間</span></div><div class="v mono" id="liveTime">00:00</div></div>
-          <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3-3 4.5-3 8.5a3 3 0 006 0c0-1.2-1-2-1-3 2 1.2 3 3.3 3 5.5a5 5 0 01-10 0C7 8.5 10 6 12 2z"/></svg></span><span class="l">大卡</span></div><div class="v mono" id="liveCal">--</div></div>
+        <div id="segmentBar" class="segment-bar" style="display:none;">
+          <div class="row1"><span><span class="now" id="segNowLabel">—</span></span><span id="segTimeLeft">--:--</span></div>
+          <div class="track"><div class="fill" id="segFill" style="width:0%;"></div></div>
+          <div class="row2"><span id="segNextLabel">接下來：—</span><span id="segTotalTime">00:00 / 00:00</span></div>
+        </div>
+        <div class="free-box" id="freeBox" style="display:none;">
+          <div class="free-goal-note" id="freeGoalLive" style="display:none;"></div>
+          <div class="track"><div class="fill" id="freeFill"></div></div>
+        </div>
+        <div class="count" id="countOverlay"><div><div class="n" id="countNum">4</div><p id="countText">要加速了！</p><small id="countSub"></small></div></div>
+      </div>
+
+      <div class="game-panel">
+        <div class="nums" id="manualControls">
+          <div class="num"><div class="l">速度</div><div class="v"><span id="liveSpeed">0.0</span><span class="unit">km/h</span></div>
+            <div class="row"><button id="spdDown">−</button><span class="val" id="spdVal">1.0</span><button id="spdUp">+</button></div></div>
+          <div class="num"><div class="l">坡度</div><div class="v"><span id="liveIncline">0</span><span class="unit">%</span></div>
+            <div class="row"><button id="incDown">−</button><span class="val" id="incVal">1</span><button id="incUp">+</button></div></div>
+        </div>
+        <div class="mini"><span>時間<b id="liveTime">00:00</b></span><span>距離<b id="liveDist">0.00</b></span><span>大卡<b id="liveCal">--</b></span></div>
+        <div class="control-row">
+          <button class="btn-pause" id="pauseBtn">暫停</button>
+          <button class="btn-stop" id="stopBtn">結束運動</button>
         </div>
       </div>
     </div>
@@ -451,23 +589,55 @@
     <!-- summary -->
     <div id="wo-summary" style="display:none;">
       <div class="card">
-        <div class="summary-head">
-          <h2 style="margin-bottom:0;">本次運動</h2>
-          <img class="goal-mascot" id="summaryMascot" src="squid-20.png" alt="花枝" style="display:none;">
+        <div class="result-head">
+          <h3 id="resTitle">過關！</h3>
+          <div class="stars" id="resStars"></div>
+          <div class="why" id="resWhy"></div>
+          <div class="squid-pic" id="resSquid"></div>
+          <div class="result-lines" id="resLines"></div>
         </div>
+        <h2 style="margin-bottom:12px;">本次運動</h2>
         <div class="summary-grid">
           <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></span><span class="l">時長</span></div><div class="v" id="sumDuration">--</div></div>
           <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.3 7-12a7 7 0 10-14 0c0 4.7 7 12 7 12z"/><circle cx="12" cy="9" r="2.2"/></svg></span><span class="l">距離 km</span></div><div class="v" id="sumDistance">--</div></div>
           <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span><span class="l">平均速度</span></div><div class="v" id="sumAvgSpeed">--</div></div>
           <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3-3 4.5-3 8.5a3 3 0 006 0c0-1.2-1-2-1-3 2 1.2 3 3.3 3 5.5a5 5 0 01-10 0C7 8.5 10 6 12 2z"/></svg></span><span class="l">大卡</span></div><div class="v" id="sumCal">--</div></div>
-          <div class="stat-tile wide"><div class="top"><span class="badge-sm badge-color-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="6" rx="2.2" ry="3"/><ellipse cx="16" cy="15" rx="2.2" ry="3"/></svg></span><span class="l">約略步數（依距離估算）</span></div><div class="v" id="sumSteps">--</div></div>
+          <div class="stat-tile wide"><div class="top"><span class="badge-sm badge-color-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="8" cy="6" rx="2.2" ry="3"/><ellipse cx="16" cy="15" rx="2.2" ry="3"/></svg></span><span class="l" id="sumStepsLabel">約略步數（依距離估算）</span></div><div class="v" id="sumSteps">--</div></div>
         </div>
         <div class="chart-wrap"><div id="chartHost"></div></div>
+        <button type="button" class="share-btn" id="shareCardBtn">傳成績卡</button>
         <button class="health-btn" id="saveHealthBtn">存入 Apple 健康</button>
         <button class="done-btn" id="doneSummaryBtn">回到首頁</button>
       </div>
     </div>
 
+  </section>
+
+  <!-- 花枝小屋 -->
+  <section class="view" id="view-squid">
+    <div class="card">
+      <div class="squid-hero">
+        <div class="squid-pic" id="houseSquid"></div>
+        <div>
+          <div class="big"><span id="houseShells">0</span> 貝殼</div>
+          <div class="sub" id="houseStreak"></div>
+          <div class="sub" id="houseKm"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card"><h2>花枝裝扮（點一下購買或換穿）</h2><div class="shop" id="shopGrid"></div></div>
+    <div class="card">
+      <h2>獎勵券</h2>
+      <div id="rewardList"></div>
+      <div class="reward-add">
+        <input id="rewardName" placeholder="新增獎勵，例如：看電影" style="flex:1;">
+        <input id="rewardPrice" type="number" inputmode="numeric" placeholder="貝殼" style="width:72px;">
+        <button type="button" class="btn-secondary" id="rewardAddBtn" style="padding:9px 14px;">新增</button>
+      </div>
+      <div id="couponList" style="margin-top:14px;"></div>
+    </div>
+    <div class="card"><h2>航海地圖</h2><div id="mapList"></div></div>
+    <div class="card"><h2>成就徽章</h2><div class="badges" id="badgeGrid"></div></div>
   </section>
 
   <!-- HISTORY -->
@@ -483,8 +653,8 @@
 <nav class="bottom">
   <button data-view="home" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>首頁</button>
   <button data-view="workout"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M6 21l2.5-6 3 2 1.5-4.5 4 2.5"/><path d="M9 15l-3.5 2.5"/></svg></span>運動</button>
+  <button data-view="squid"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 2-6 5.5-6 9.5h12C18 8.5 16 5 12 3z"/><path d="M8 12.5V18M11 12.5V21M13 12.5V21M16 12.5V18"/></svg></span>花枝</button>
   <button data-view="history"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v2.2h6V3.5"/><path d="M8.2 11h7.6M8.2 14.6h7.6M8.2 7.4h4"/></svg></span>記錄</button>
-  <button id="wakeNavBtn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4"/><circle cx="12" cy="12" r="3.5"/></svg></span>喚醒提醒</button>
 </nav>
 
 <!-- settings modal -->
@@ -523,6 +693,11 @@
       <input type="number" id="weightInput" placeholder="50" inputmode="decimal">
     </div>
 
+    <div class="field">
+      <label><input type="checkbox" id="voiceToggle"> 語音提醒（換速度前喊一聲）</label>
+      <label><input type="checkbox" id="sfxToggle"> 遊戲音效（撿到貝殼、過關）</label>
+    </div>
+
     <button class="link-btn" id="showBackup" style="margin-top:18px;">備份／搬移記錄</button>
     <div id="backupBox" style="display:none; margin-top:10px;">
       <div class="field-note">換手機前先在舊手機匯出，再到新手機匯入。記錄只存在這支手機的瀏覽器裡。</div>
@@ -538,11 +713,18 @@
       <input type="file" id="importFileInput" accept=".json,application/json,text/plain" style="display:none;">
     </div>
 
+    <button class="link-btn" id="showDiag" style="margin-top:10px;">藍牙診斷</button>
+    <div id="diagBox" style="display:none; margin-top:10px;">
+      <div class="field-note">看走步機實際傳了什麼資料（含有沒有步數欄位）。連線後讓皮帶動起來，內容會即時更新。</div>
+      <pre id="diagText" style="margin:8px 0; padding:8px; background:var(--surface-2); border-radius:10px; font-size:11px; white-space:pre-wrap; word-break:break-all; user-select:text; -webkit-user-select:text;">還沒收到走步機的即時資料</pre>
+      <button class="btn-secondary" id="diagCopyBtn" style="width:100%;">複製診斷文字</button>
+    </div>
+
     <div style="margin-top:20px; display:flex; gap:10px;">
       <button class="btn-secondary" id="disconnectBtn" style="flex:1;">中斷藍牙連線</button>
       <button class="btn-primary" id="closeSettingsBtn" style="flex:1;">完成</button>
     </div>
-    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v4 · 安全漸速 + 分類菜單 + 客製目標</div>
+    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v7.7 · 花枝游泳版</div>
   </div>
 </div>
 
@@ -752,7 +934,9 @@
   }
   document.addEventListener('visibilitychange', ()=>{
     if(document.visibilityState==='visible' && session && session.running){
-      if(!wakeLock){ requestWakeLock(); }
+      // the system releases the screen lock whenever the page is hidden, but the old (dead)
+      // lock object stays here, so check .released and ask for a new one
+      if(!wakeLock || wakeLock.released){ requestWakeLock(); }
       ensureAudioCtx();
     }
   });
@@ -802,7 +986,19 @@
 
   /* ============ calories & steps (our own estimates) ============ */
   function getWeightKg(){ const w = parseFloat(loadSettings().weightKg); return w>0 ? w : DEFAULT_WEIGHT_KG; }
-  function sessionSteps(s){ return Math.round((s.distanceKm||0)*1000/STEP_STRIDE_M); }
+  // The machine's own step count when it sent one that makes sense against the distance
+  // (a stride between 15cm and 1.2m); otherwise the distance-based estimate.
+  function stepsInfo(s){
+    const est = Math.round((s.distanceKm||0)*1000/STEP_STRIDE_M);
+    const m = s.machineSteps;
+    if(m>0 && s.distanceKm>0){
+      const stride = s.distanceKm*1000/m;
+      if(stride>=0.15 && stride<=1.2) return {value:m, fromMachine:true};
+    }
+    return {value:est, fromMachine:false};
+  }
+  function sessionSteps(s){ return stepsInfo(s).value; }
+  function stepsLabel(s){ return stepsInfo(s).fromMachine ? '步數（機器回報）' : '約略步數（依距離估算）'; }
   // ACSM walking equation (ml O2/kg/min, includes a grade term) -> METs -> kcal.
   // The machine's own kcal figure is far too low at slow speeds, so we estimate our own.
   function kcalPerSecond(speedKmh, inclinePct, kg){
@@ -872,6 +1068,7 @@
       setStatus('connected','已連線');
       isConnected = true;
       $('connectBanner').style.display='none';
+      if(session && session.running && isPaused) alertInline('已重新連線，按「繼續」接著走', 6000);
     }catch(err){
       console.warn('connect failed', err);
       setStatus('idle','未連線');
@@ -883,7 +1080,7 @@
           detail = [err && err.name, err && err.message, (!err || (!err.name && !err.message)) ? String(err) : ''].filter(Boolean).join(' — ');
         }catch(e){ detail = 'stringify失敗'; }
         if(!detail) detail = '(沒有任何錯誤細節，可能是連線在配對/服務探索階段被中斷)';
-        alertInline('連線失敗：'+detail, 9000);
+        alertInline('連線失敗：'+detail+'。走步機同一時間只接受一個藍牙連線，請先把 FitShow App 完全關掉再試', 9000);
       }
     }
   }
@@ -891,10 +1088,30 @@
   function onDisconnected(){
     setStatus('idle','已斷線');
     isConnected = false;
-    releaseWakeLock();
     $('connectBanner').style.display='flex';
+    // mid-workout: keep the workout (and its record) on screen, paused, until we're back
+    if(session && session.running){ pauseForDisconnect(); return; }
+    releaseWakeLock();
+    setGameMode(false);
     $('wo-live').style.display='none';
     $('wo-picker').style.display='block';
+  }
+
+  // Bluetooth dropped mid-workout. The belt may well still be moving and we can't control it,
+  // so freeze the clock from the last reading we got and let the user reconnect.
+  function pauseForDisconnect(){
+    distBeforeDrop = lastRawDist; // to notice if the machine restarted its distance from 0
+    if(!isPaused){
+      isPaused = true;
+      pauseStartedAt = Math.max(session.startedAt, lastLive.speedAt || Date.now());
+      pausedTargetSpeed = manualSpeed;
+      pausedTargetIncline = manualIncline;
+      $('pauseBtn').textContent = '繼續';
+    }
+    cancelRamp();
+    beltSeen = false; beltZeroSince = null;
+    beep();
+    alertCenter('藍牙斷線了，已暫停計時，這次的紀錄還在。走步機可能還在動，程式控制不到，要停請按機器上的按鈕或拉安全扣。', '重新連線', connect);
   }
 
   function setStatus(state, text){
@@ -908,6 +1125,8 @@
     const n=document.createElement('div');
     n.textContent=msg;
     n.style.cssText='position:fixed;left:16px;right:16px;bottom:90px;background:#FCE2E1;color:#8A2320;border:1px solid #F5B8B5;padding:12px 14px;border-radius:12px;font-size:13px;z-index:99;word-break:break-word;box-shadow:0 6px 20px rgba(60,20,15,.12);';
+    // on the game screen the bottom holds the speed buttons, so show notices up top instead
+    if(document.body.classList.contains('in-game')){ n.style.bottom='auto'; n.style.top='calc(env(safe-area-inset-top, 0px) + 112px)'; }
     document.body.appendChild(n);
     setTimeout(()=>n.remove(), duration||6000);
   }
@@ -990,6 +1209,38 @@
       await sleep(1100);
     }
   }
+  // The machine can silently drop or revert a write, and an ACK only means it received the
+  // command, not that it got there. After a ramp phase, compare what the machine reports back
+  // and resend the target (up to 4 times, 1.5s apart) if it never arrived.
+  async function verifyReached(axis, target, gen){
+    target = axis==='speed' ? Math.round(target*10)/10 : Math.round(target);
+    const tol = axis==='speed' ? 0.15 : 0.5;
+    for(let attempt=0; ; attempt++){
+      if(gen!==rampGen) return;
+      const actual = axis==='speed' ? lastLive.speed : lastLive.incline;
+      const at = axis==='speed' ? lastLive.speedAt : lastLive.inclineAt;
+      if(actual==null || !at || Date.now()-at>5000) return; // no fresh readback to compare against
+      if(Math.abs(actual-target)<=tol) return;
+      if(attempt>=4){
+        alertInline(`注意：機器回報的${axis==='speed'?'速度':'坡度'}是 ${actual}，跟目標 ${target} 還是對不上`, 8000);
+        return;
+      }
+      sendControl(axis==='speed' ? buildSpeedCmd(target) : buildInclineCmd(target));
+      await sleep(RAMP_STEP_MS);
+    }
+  }
+  // After START the DD05 counts down ~4s before the belt moves, and speed/incline writes sent
+  // during that countdown can be lost, so hold the ramp until the belt reports real movement.
+  async function waitForBelt(gen, maxMs=10000){
+    const t0 = Date.now();
+    rampStatus = {phase:'waiting'};
+    while(gen===rampGen && Date.now()-t0 < maxMs){
+      if(lastLive.speed>=0.3 && Date.now()-(lastLive.speedAt||0) < 2000){ rampStatus=null; return true; }
+      await sleep(250);
+    }
+    if(gen===rampGen) rampStatus=null;
+    return gen===rampGen;
+  }
   async function countdownBeeps(axis, gen){
     for(let s=4; s>=1; s--){
       if(gen!==rampGen) return false;
@@ -1008,11 +1259,15 @@
       rampStatus = {phase:'moving', axis:'speed'};
       await rampSpeedTo(seg.speed, gen);
       if(gen!==rampGen) return;
+      await verifyReached('speed', seg.speed, gen);
+      if(gen!==rampGen) return;
     }
     if(needIncline){
       if(!(await countdownBeeps('incline', gen))) return;
       rampStatus = {phase:'moving', axis:'incline'};
       await rampInclineTo(seg.incline, gen);
+      if(gen!==rampGen) return;
+      await verifyReached('incline', seg.incline, gen);
       if(gen!==rampGen) return;
     }
     if(gen===rampGen) rampStatus = null;
@@ -1052,6 +1307,34 @@
   }
 
   /* ============ Treadmill data parsing ============ */
+  // what the machine's packets actually look like, shown in settings -> 藍牙診斷
+  const diag = { packets:0, flags:{}, examples:{}, lastHex:'', stepSeen:false, steps:null };
+  function recordDiag(dv, flags, out){
+    diag.packets++;
+    diag.flags[flags] = (diag.flags[flags]||0)+1;
+    const hex = Array.from(new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength)).map(b=>b.toString(16).padStart(2,'0')).join(' ');
+    diag.lastHex = hex;
+    if(!diag.examples[flags]) diag.examples[flags] = hex;
+    if(out.steps!=null){ diag.stepSeen = true; diag.steps = out.steps; }
+    updateDiagBox();
+  }
+  function diagText(){
+    if(!diag.packets) return '還沒收到走步機的即時資料（先連線，並讓皮帶動起來）';
+    const hexFlag = f=>'0x'+Number(f).toString(16).toUpperCase().padStart(4,'0');
+    const lines = [
+      `收到封包：${diag.packets} 個`,
+      `旗標種類：${Object.entries(diag.flags).map(([f,n])=>`${hexFlag(f)} × ${n}`).join('、')}`,
+      `步數欄位：${diag.stepSeen ? '有，最新值 '+diag.steps : '還沒看過'}`,
+    ];
+    if(session && session.machineSteps!=null) lines.push(`本次運動機器步數累計：${session.machineSteps}（距離估算 ${Math.round((lastLive.distance||0)/STEP_STRIDE_M)}）`);
+    Object.entries(diag.examples).forEach(([f,hex])=> lines.push(`${hexFlag(f)} 範例：${hex}`));
+    return lines.join('\n');
+  }
+  function updateDiagBox(){
+    const box = $('diagBox');
+    if(!box || box.style.display==='none') return;
+    $('diagText').textContent = diagText();
+  }
   function onTreadmillData(ev){
     const dv = ev.target.value;
     let off=0;
@@ -1074,22 +1357,50 @@
     if(flags & 0x0100){ if(off+1<=dv.byteLength){ out.heartRate=dv.getUint8(off); off+=1; } }
     if(flags & 0x0200){ off+=1; } // MET
     if(flags & 0x0400){ if(off+2<=dv.byteLength){ out.elapsed=dv.getUint16(off,true); off+=2; } }
+    if(flags & 0x0800){ if(off+2<=dv.byteLength){ off+=2; } } // remaining time
+    if(flags & 0x1000){ if(off+4<=dv.byteLength){ off+=4; } } // force on belt + power output
+    // step count (3 bytes). Not in the base FTMS treadmill layout, but the pyftms library and
+    // another DD05 project both show this machine sending it in some of its alternating packets.
+    if(flags & 0x2000){
+      if(off+3<=dv.byteLength){ out.steps = dv.getUint8(off) | (dv.getUint8(off+1)<<8) | (dv.getUint8(off+2)<<16); off+=3; }
+    }
 
+    recordDiag(dv, flags, out);
     applyLiveData(out);
   }
 
   const SPEED_SANITY_MAX = 12; // DD05's real max is 6km/h; anything past this is a bad BLE reading, not a real speed
   function applyLiveData(d){
     if(d.speed!=null && d.speed>SPEED_SANITY_MAX){ d=Object.assign({},d,{speed:null}); }
-    if(d.speed!=null){ $('liveSpeed').textContent = d.speed.toFixed(1); lastLive.speed=d.speed; }
-    if(d.distance!=null){ $('liveDist').textContent = (d.distance/1000).toFixed(2); lastLive.distance=d.distance; }
-    if(d.incline!=null){ lastLive.incline=d.incline; $('liveIncline').textContent = d.incline.toFixed(0); }
+    if(d.speed!=null){ $('liveSpeed').textContent = d.speed.toFixed(1); lastLive.speed=d.speed; lastLive.speedAt=Date.now(); }
+    if(d.distance!=null){
+      // after a reconnect the machine may have started counting distance from 0 again
+      if(distBeforeDrop!=null){ if(d.distance < distBeforeDrop) distOffset += distBeforeDrop; distBeforeDrop = null; }
+      lastRawDist = d.distance;
+      lastLive.distance = d.distance + distOffset;
+      $('liveDist').textContent = (lastLive.distance/1000).toFixed(2);
+    }
+    if(d.incline!=null){ lastLive.incline=d.incline; lastLive.inclineAt=Date.now(); $('liveIncline').textContent = d.incline.toFixed(0); }
+    if(d.steps!=null) lastLive.steps = d.steps;
+    // The machine's step counter might be cumulative since power-on, or restart from 0 at each
+    // START, so add up only the increases and treat a drop as a restart from 0.
+    if(session && session.running && d.steps!=null){
+      if(stepsPrev==null){ session.machineSteps = 0; }
+      else{ session.machineSteps += (d.steps>=stepsPrev) ? d.steps-stepsPrev : d.steps; }
+      stepsPrev = d.steps;
+    }
+    // belt-stopped watchdog: only armed once the belt has actually been seen moving
+    if(session && session.running && !isPaused && d.speed!=null){
+      if(d.speed>=0.5) beltSeen = true;
+      if(beltSeen && d.speed<0.1){ if(beltZeroSince==null) beltZeroSince = Date.now(); }
+      else beltZeroSince = null;
+    }
     // while paused the workout clock is frozen, so samples taken now would carry a stale,
     // ever-growing time and then jump backwards on resume (the zigzag in the history chart)
     if(session && session.running && !isPaused){
       const t = Math.round((Date.now()-session.startedAt-session.pausedTotal)/1000);
       if(d.speed!=null){
-        session.samples.push({ t, speed:d.speed, distance: d.distance!=null? +(d.distance/1000).toFixed(4) : null, incline: lastLive.incline });
+        session.samples.push({ t, speed:d.speed, distance: d.distance!=null? +(lastLive.distance/1000).toFixed(4) : null, incline: lastLive.incline });
         session.maxSpeed = Math.max(session.maxSpeed||0, d.speed);
         $('liveCal').textContent = Math.round(estimateSessionKcal(session, session.weightKg));
       }
@@ -1097,6 +1408,10 @@
   }
   let lastLive = {};
   let lastGoalPct = 0;
+  let stepsPrev = null;                      // last raw step reading from the machine this session
+  let beltSeen = false, beltZeroSince = null; // belt-stopped watchdog state (reset at start/resume)
+  let lastRawDist = null, distOffset = 0, distBeforeDrop = null; // keeps distance right across a reconnect
+  const BELT_STOP_MS = 3000;
 
   /* ============ session timer / scheduler ============ */
   function startSessionTimer(){
@@ -1109,6 +1424,7 @@
 
   function tick(){
     if(!session || !session.running || isPaused) return;
+    if(beltSeen && beltZeroSince!=null && Date.now()-beltZeroSince>=BELT_STOP_MS){ autoPauseBeltStopped(); return; }
     const elapsed = (Date.now()-session.startedAt-session.pausedTotal)/1000;
     $('liveTime').textContent = fmtTime(elapsed);
     updateFreeGoalLive();
@@ -1123,6 +1439,7 @@
       }
       if(idx===-1){
         // program finished
+        session.completed = true;
         finishSession();
         return;
       }
@@ -1134,7 +1451,9 @@
       const segElapsed = elapsed-segStart;
       const segLeft = seg.duration-segElapsed;
       let label;
-      if(rampStatus && rampStatus.axis==='speed'){
+      if(rampStatus && rampStatus.phase==='waiting'){
+        label = `${seg.label} · 等皮帶重新啟動…`;
+      }else if(rampStatus && rampStatus.axis==='speed'){
         label = rampStatus.phase==='countdown'
           ? `${seg.label} · ${rampStatus.secLeft}秒後調速至 ${seg.speed}km/h`
           : `${seg.label} · 調速中…目前 ${manualSpeed.toFixed(1)}km/h`;
@@ -1163,7 +1482,7 @@
       <div class="program-item${isSel?' selected':''}" id="freeWalkRow">
         <div class="radio"></div>
         <div class="p-icon ${TYPE_META.free.badge}">${TYPE_META.free.icon}</div>
-        <div class="info" style="flex:1;"><div class="t">自由走</div><div class="d">手動控制速度與坡度，從1.3km/h開始</div></div>
+        <div class="info" style="flex:1;"><div class="t">自由走</div><div class="d">手動控制速度與坡度，從1.0km/h開始</div></div>
         <span class="type-tag ${TYPE_META.free.badge}">自由</span>
       </div>
       ${isSel ? `
@@ -1192,7 +1511,7 @@
     const note = $('freeGoalNote');
     if(freeGoal.type==='time'){ note.textContent = '目標：走幾分鐘（時間到不會自動結束，只顯示進度）'; }
     else if(freeGoal.type==='distance'){ note.textContent = '目標：走幾公里'; }
-    else { note.textContent = '目標：約幾步（用距離估算，非機器實測步數）'; }
+    else { note.textContent = '目標：約幾步（機器有回報步數就用機器的，沒有才用距離估算）'; }
   }
   function updateFreeGoalLive(){
     const el = $('freeGoalLive');
@@ -1207,8 +1526,8 @@
       el.textContent = `目標 ${g.target} 公里・已走 ${d.toFixed(2)} 公里`;
     }else{
       const d = lastLive.distance!=null ? lastLive.distance/1000 : 0;
-      const steps = Math.round(d*1000/STEP_STRIDE_M);
-      el.textContent = `目標約 ${g.target} 步・已走約 ${steps} 步（依距離估算）`;
+      const info = stepsInfo({distanceKm:d, machineSteps:session.machineSteps});
+      el.textContent = `目標約 ${g.target} 步・已走${info.fromMachine ? ' ' : '約 '}${info.value} 步${info.fromMachine ? '（機器回報）' : '（依距離估算）'}`;
     }
   }
 
@@ -1312,6 +1631,10 @@
     };
     segmentStartIdx=-1;
     rampGen++; rampStatus=null;
+    stepsPrev=null; beltSeen=false; beltZeroSince=null;
+    lastRawDist=null; distOffset=0; distBeforeDrop=null;
+    // a workout ended while paused must not leave the next one stuck in "paused"
+    isPaused=false; pauseStartedAt=null; pausedTargetSpeed=null; pausedTargetIncline=null;
     ensureAudioCtx();
     // some FTMS treadmills revoke control after a full STOP, so re-request it at the
     // start of every workout, not just once at initial BLE connect
@@ -1319,7 +1642,7 @@
     lastLive={};
 
     $('wo-picker').style.display='none';
-    $('wo-live').style.display='block';
+    $('wo-live').style.display='flex';
     $('wo-summary').style.display='none';
     $('liveModeLabel').textContent = prog.name;
     $('liveSpeed').textContent='0.0';
@@ -1328,11 +1651,11 @@
     $('liveTime').textContent='00:00';
     $('liveCal').textContent='0';
 
-    $('manualControls').style.display='flex';
     if(prog.segments){
       $('segmentBar').style.display='block';
       $('profileChart').style.display='block';
       $('freeGoalLive').style.display='none';
+      $('freeBox').style.display='none';
       renderProfileChart(prog);
       const seg0=prog.segments[0];
       manualSpeed = seg0.speed;
@@ -1344,7 +1667,9 @@
     }else{
       $('segmentBar').style.display='none';
       $('profileChart').style.display='none';
+      $('freeBox').style.display='block';
       manualSpeed = 1.0;
+      manualIncline = 1; // never inherit the incline the last workout happened to end on
       $('spdVal').textContent = manualSpeed.toFixed(1);
       $('incVal').textContent = manualIncline.toFixed(0);
       sendControlChecked(buildSpeedCmd(manualSpeed), '起始速度');
@@ -1356,6 +1681,7 @@
     startSessionTimer();
     requestWakeLock();
     $('pauseBtn').textContent='暫停';
+    startGame();
   }
 
   let isPaused=false, pauseStartedAt=null, pausedTargetSpeed=null, pausedTargetIncline=null;
@@ -1377,11 +1703,18 @@
         $('incVal').textContent = manualIncline.toFixed(0);
       }
     }else{
+      if(!isConnected){ alertCenter('還沒連上走步機，先重新連線再按「繼續」。', '重新連線', connect); return; }
       isPaused=false;
       session.pausedTotal += (Date.now()-pauseStartedAt);
       $('pauseBtn').textContent='暫停';
       const gen = ++rampGen; rampStatus=null;
       sendControl([OP.START]);
+      beltSeen = false; beltZeroSince = null;
+      if(!(await waitForBelt(gen))) return;
+      // start ramping from what the belt is really doing (it can differ after a reconnect),
+      // otherwise the readback check below could jump it straight to the target
+      if(lastLive.speed!=null && Date.now()-lastLive.speedAt<2000){ manualSpeed = Math.max(1.0, Math.round(lastLive.speed*10)/10); $('spdVal').textContent = manualSpeed.toFixed(1); }
+      if(lastLive.incline!=null && Date.now()-lastLive.inclineAt<2000){ manualIncline = Math.round(lastLive.incline); $('incVal').textContent = manualIncline.toFixed(0); }
       // If you paused mid-ramp (speed/incline still climbing toward this segment's real
       // target), manualSpeed/manualIncline at that instant was only a partway value, not
       // the target. For a scheduled program, always resume toward the CURRENT segment's
@@ -1395,10 +1728,33 @@
       // between-segment ramps rather than the fast stop/pause rate — less jerky
       await rampSpeedTo(targetSpeed, gen);
       if(gen!==rampGen) return;
+      await verifyReached('speed', targetSpeed, gen);
+      if(gen!==rampGen) return;
       if(targetIncline!=null){
         await rampInclineTo(targetIncline, gen);
+        if(gen!==rampGen) return;
+        await verifyReached('incline', targetIncline, gen);
       }
     }
+  }
+
+  // The belt stopped on its own (safety key pulled, or the machine's own stop button): keep the
+  // workout from running on without it. Behaves like a manual pause, minus sending a STOP.
+  function autoPauseBeltStopped(){
+    isPaused = true;
+    pauseStartedAt = beltZeroSince || Date.now(); // the belt was already stopped from this moment
+    pausedTargetSpeed = manualSpeed;
+    pausedTargetIncline = manualIncline;
+    cancelRamp();
+    while(session.samples.length && session.samples[session.samples.length-1].speed<0.1) session.samples.pop();
+    manualSpeed = 1.0;
+    manualIncline = lastLive.incline!=null ? Math.round(lastLive.incline) : 0;
+    $('spdVal').textContent = manualSpeed.toFixed(1);
+    $('incVal').textContent = manualIncline.toFixed(0);
+    $('pauseBtn').textContent = '繼續';
+    beltSeen = false; beltZeroSince = null;
+    beep();
+    alertCenter('走步機的皮帶已經停了（可能拉開了安全鎖，或按了機器上的停止），已自動暫停。確認安全後再按「繼續」。');
   }
 
   async function rampDownAndStop(){
@@ -1414,7 +1770,10 @@
   }
 
   async function finishSession(){
-    if(!session) return;
+    if(!session || !session.running) return;
+    // ending while paused: the workout ended when the pause began, not now
+    const pausedAt = isPaused ? pauseStartedAt : null;
+    isPaused=false; pauseStartedAt=null;
     session.running=false;
     stopSessionTimer();
     rampGen++; rampStatus=null;
@@ -1422,24 +1781,35 @@
     $('stopBtn').disabled = true;
     $('stopBtn').textContent = '減速中…';
 
-    await rampDownAndStop();
+    if(isConnected) await rampDownAndStop(); // nothing to send if the link is down
 
-    session.endedAt = Date.now();
+    session.endedAt = pausedAt || Date.now();
     session.durationSec = Math.round((session.endedAt-session.startedAt-session.pausedTotal)/1000);
     session.distanceKm = lastLive.distance!=null ? lastLive.distance/1000 : (session.samples.length ? (session.samples[session.samples.length-1].distance||0) : 0);
     session.calories = Math.round(estimateSessionKcal(session, session.weightKg));
     session.calSource = 'est';
     session.avgSpeed = session.durationSec>0 ? (session.distanceKm/(session.durationSec/3600)) : 0;
     session.steps = sessionSteps(session);
+    if(session.program && !session.completed){
+      // ending during the last (cool-down) segment still counts as finishing
+      const segs = session.program.segments;
+      if(session.durationSec >= session.program.totalSec - segs[segs.length-1].duration) session.completed = true;
+    }
+    // a slip in the game layer must never cost the workout record
+    try{ await applyGameRewards(session); }catch(e){ console.warn('game rewards failed', e); }
 
     await saveSession(session);
     await refreshHome();
     await refreshHistory();
 
+    setGameMode(false);
     $('wo-live').style.display='none';
     $('stopBtn').disabled = false;
     $('stopBtn').textContent = '結束運動';
     showSummary(session);
+    window.scrollTo(0,0);
+    sfx('unlock');
+    speak(clearedWorkout(session) ? '過關！辛苦了' : '辛苦了');
   }
 
   function showSummary(s){
@@ -1449,7 +1819,8 @@
     $('sumAvgSpeed').textContent = s.avgSpeed.toFixed(1)+' km/h';
     $('sumCal').textContent = s.calories!=null ? s.calories : '—';
     $('sumSteps').textContent = s.steps!=null ? s.steps : '—';
-    applyMascot($('summaryMascot'), lastGoalPct);
+    $('sumStepsLabel').textContent = stepsLabel(s);
+    renderResult(s);
     renderChart($('chartHost'), s.samples);
   }
 
@@ -1491,7 +1862,7 @@
 
   async function saveSession(s){
     const body = JSON.parse(JSON.stringify(s)); // drop functions, ensure plain
-    body.samples = thinSamples(body.samples, 400);
+    body.samples = thinSamples(body.samples, 150); // lifetime records feed the game, keep them small
     if(dbNS){
       try{ await dbNS.collection('sessions').doc(s.id).set(body); return; }catch(e){ console.warn('db save failed', e); }
     }
@@ -1499,7 +1870,7 @@
       const all = JSON.parse(localStorage.getItem(LS_KEY)||'{}');
       all[s.id]=body;
       localStorage.setItem(LS_KEY, JSON.stringify(all));
-    }catch(e){}
+    }catch(e){ alertInline('這筆紀錄存不進去（手機網頁空間可能滿了），請到設定做備份', 9000); }
   }
 
   async function loadAllSessions(){
@@ -1578,6 +1949,7 @@
 
     updateGoalRing(monthSessions);
     renderCalendar(y,m,monthSessions);
+    try{ renderHomeGame(allSessionsCache); }catch(e){ console.warn('home game card failed', e); }
 
     const recentHost = $('recentList');
     if(!allSessionsCache.length){
@@ -1648,7 +2020,7 @@
       <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-green">${ICON_DISTANCE}</span><span class="l">距離 km</span></div><div class="v">${(s.distanceKm||0).toFixed(2)}</div></div>
       <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-purple">${ICON_SPEED}</span><span class="l">平均速度</span></div><div class="v">${(s.avgSpeed||0).toFixed(1)} km/h</div></div>
       <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-red">${ICON_CAL}</span><span class="l">大卡</span></div><div class="v">${sessionCalories(s)}</div></div>
-      <div class="stat-tile wide"><div class="top"><span class="badge-sm badge-color-orange">${ICON_STEPS}</span><span class="l">約略步數（依距離估算）</span></div><div class="v">${sessionSteps(s)}</div></div>
+      <div class="stat-tile wide"><div class="top"><span class="badge-sm badge-color-orange">${ICON_STEPS}</span><span class="l">${stepsLabel(s)}</span></div><div class="v">${sessionSteps(s)}</div></div>
     `;
     renderChart($('detailChartHost'), s.samples||[]);
     $('detailSaveHealthBtn').onclick = ()=>sendToHealth(s);
@@ -1700,6 +2072,8 @@
     $('goalRewardInput').value = s.goalReward!=null ? s.goalReward : 1000;
     $('weightInput').value = s.weightKg>0 ? s.weightKg : DEFAULT_WEIGHT_KG;
     setGoalTypeUI(s.goalType || 'count');
+    $('voiceToggle').checked = game.voice;
+    $('sfxToggle').checked = game.sfx;
     $('settingsModal').classList.add('open');
   }
   function closeSettings(){
@@ -1717,11 +2091,457 @@
     if(settingsGoalType==='minutes') next.goalMinutesTarget = targetVal||480;
     else next.goalCountTarget = targetVal||20;
     saveSettings(next);
+    game.voice = $('voiceToggle').checked;
+    game.sfx = $('sfxToggle').checked;
+    saveGame();
     $('settingsModal').classList.remove('open');
     refreshHome();
   }
 
-  const SHORTCUT_GUIDE = `1. 打開「捷徑」App → 右上角「+」新增捷徑\n2. 把捷徑命名為你等一下要填在上面欄位的名字（例如「DD05記錄」）\n3. 加入動作「從輸入取得字典」(Get Dictionary from Input)\n4. 加入動作「記錄健身紀錄」(Log Workout)：\n   - 運動類型：步行\n   - 持續時間：點欄位插入「辭典」變數 → 選鍵 durationMin，單位選分鐘\n   - 距離：點欄位插入「辭典」變數 → 選鍵 distanceKm，單位選公里\n   - 熱量：點欄位插入「辭典」變數 → 選鍵 calories\n5. 想順便把步數也寫進健康App的話，再加一個動作「記錄健康樣本」(Log Health Sample)：\n   - 樣本類型：步數\n   - 數值：點欄位插入「辭典」變數 → 選鍵 steps\n   - 日期：目前的日期\n   （這裡的步數是用距離換算估計出來的，不是機器實測的精確值）\n6. 存檔即可，之後在這個網頁按「存入 Apple 健康」會自動跳出捷徑幫你寫入`;
+  const SHORTCUT_GUIDE = `1. 打開「捷徑」App → 右上角「+」新增捷徑\n2. 把捷徑命名為你等一下要填在上面欄位的名字（例如「DD05記錄」）\n3. 加入動作「從輸入取得字典」(Get Dictionary from Input)\n4. 加入動作「記錄健身紀錄」(Log Workout)：\n   - 運動類型：步行\n   - 持續時間：點欄位插入「辭典」變數 → 選鍵 durationMin，單位選分鐘\n   - 距離：點欄位插入「辭典」變數 → 選鍵 distanceKm，單位選公里\n   - 熱量：點欄位插入「辭典」變數 → 選鍵 calories\n5. 想順便把步數也寫進健康App的話，再加一個動作「記錄健康樣本」(Log Health Sample)：\n   - 樣本類型：步數\n   - 數值：點欄位插入「辭典」變數 → 選鍵 steps\n   - 日期：目前的日期\n   （步數優先用機器回報的數值，機器沒有回報時才用距離換算估計）\n6. 存檔即可，之後在這個網頁按「存入 Apple 健康」會自動跳出捷徑幫你寫入`;
+
+  /* ============ 花枝游泳版：遊戲層 ============ */
+  // This layer only reads workout state to draw and reward. It never sends treadmill commands.
+  const GAME_KEY = 'dd05_game_v1';
+  const MIN_COUNT_SEC = 180; // shorter workouts earn no stars or badges
+  // [name, cumulative km]: about a new station a week at first, further apart later, then it laps
+  const STATIONS = [['花枝灣',0],['貝殼沙灘',5],['珊瑚礁',10],['海草森林',15],['燈塔島',20],['海豚灣',25],['珍珠洞',30],['沉船遺跡',40],['水母花園',50],['鯨魚海溝',60],['海龜島',75],['彩虹礁',90],['寶藏洞',110],['人魚港',130],['極光海',160]];
+  const DEFAULT_REWARDS = [{id:'r1', name:'手搖飲一杯', price:200}, {id:'r2', name:'逛街買一樣小東西', price:600}];
+  // Items sit on the same 200x200 canvas as the squid art. A transparent 200x200 PNG named
+  // acc-<id>.png (and acc-<id>-back.png for a part behind the squid) next to index.html
+  // replaces the drawn version.
+  // Painted like the squid itself: soft gradients, same-hue rims, glossy highlights, no dark lines.
+  // `back` (optional) is drawn behind the squid so the item can wrap around it.
+  const ACC_DEFS = '<linearGradient id="accCream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDFA"/><stop offset="1" stop-color="#FFD9C8"/></linearGradient>'
+    + '<linearGradient id="accSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE9FC"/><stop offset="1" stop-color="#86BEEA"/></linearGradient>'
+    + '<linearGradient id="accGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFC466"/></linearGradient>'
+    + '<linearGradient id="accPink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD3D2"/><stop offset="1" stop-color="#FF8F93"/></linearGradient>'
+    + '<linearGradient id="accCoral" gradientUnits="userSpaceOnUse" x1="0" y1="134" x2="0" y2="180"><stop offset="0" stop-color="#FFC0AC"/><stop offset="1" stop-color="#FB826A"/></linearGradient>'
+    + '<linearGradient id="accFoam" gradientUnits="userSpaceOnUse" x1="0" y1="134" x2="0" y2="180"><stop offset="0" stop-color="#FFFDFB"/><stop offset="1" stop-color="#FFDFD1"/></linearGradient>'
+    + '<radialGradient id="accLens" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#E0A487" stop-opacity="0.5"/><stop offset="1" stop-color="#7A4338" stop-opacity="0.74"/></radialGradient>';
+  const ACCESSORIES = [
+    {id:'bow', name:'蝴蝶結', price:40, svg:'<g transform="translate(133 50) rotate(22)" stroke="#F5858C" stroke-width="2.6" stroke-linejoin="round" fill="url(#accPink)"><path d="M-3 0C-11-17-29-19-29-4C-29 13-13 17-3 3Z"/><path d="M3 0C11-17 29-19 29-4C29 13 13 17 3 3Z"/><circle r="7.5"/></g><g transform="translate(133 50) rotate(22)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity="0.9"><path d="M-23-7q3-6 10-5M13-12q7-1 9 5M-3-3h0.1"/></g>'},
+    {id:'cap', name:'船長帽', price:80, svg:'<path d="M69 48C66 27 80 13 100 13S134 27 131 48Z" fill="url(#accCream)" stroke="#FBAE96" stroke-width="2.8" stroke-linejoin="round"/><path d="M67 45Q100 36 133 45L135 55Q100 46 65 55Z" fill="url(#accSky)" stroke="#7FB6E2" stroke-width="2.4" stroke-linejoin="round"/><path d="M64 54Q100 45 136 54Q129 66 100 64Q71 66 64 54Z" fill="url(#accSky)" stroke="#74ACDC" stroke-width="2.4" stroke-linejoin="round"/><circle cx="100" cy="30" r="8" fill="url(#accGold)" stroke="#F6B257" stroke-width="2"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M77 33q2-10 12-14" stroke-width="4.5"/><path d="M75 57q11-5 25-5" stroke-width="3" opacity="0.8"/></g><circle cx="97.5" cy="27.5" r="2.2" fill="#fff"/>'},
+    {id:'glasses', name:'墨鏡', price:150, svg:'<g fill="url(#accLens)" stroke="#9A5A4A" stroke-width="2.8"><rect x="66" y="126" width="30" height="23" rx="11.5"/><rect x="104" y="126" width="30" height="23" rx="11.5"/></g><path d="M96 135q4-4 8 0M66 135l-14-5M134 135l14-5" fill="none" stroke="#9A5A4A" stroke-width="2.8" stroke-linecap="round"/><path d="M72 133q3-4 10-3.5M110 133q3-4 10-3.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/><g fill="#fff" opacity="0.75"><circle cx="90" cy="143" r="1.8"/><circle cx="128" cy="143" r="1.8"/></g>'},
+    {id:'ring', name:'游泳圈', price:250,
+      back:'<g fill="none"><path d="M42 154A58 14 0 0 1 158 154" stroke="#84B9E6" stroke-width="19"/><path d="M42 154A58 14 0 0 1 158 154" stroke="url(#accFoam)" stroke-width="14.5"/><path d="M42 154A58 14 0 0 1 158 154" stroke="url(#accSky)" stroke-width="14.5" pathLength="100" stroke-dasharray="0 12 15 46 15 12"/></g>',
+      svg:'<g fill="none"><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="#84B9E6" stroke-width="19"/><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="url(#accFoam)" stroke-width="14.5"/><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="url(#accSky)" stroke-width="14.5" pathLength="100" stroke-dasharray="0 17 18 30 18 17"/><path d="M44 151A56 16 0 0 0 156 151" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.95" pathLength="100" stroke-dasharray="11 6 1 82" stroke-dashoffset="-6"/></g>'},
+    {id:'crown', name:'皇冠', price:500, svg:'<path d="M73 50C70 40 68 31 68 23q0-5 4-2l14 11 10-17q4-5 8 0l10 17 14-11q4-3 4 2c0 8-2 17-5 27Q100 43 73 50Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.8" stroke-linejoin="round"/><path d="M72 48q28-8 56 0l-1 8q-27-7-54 0Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.4" stroke-linejoin="round"/><g fill="url(#accPink)" stroke="#F5858C" stroke-width="1.4"><circle cx="69" cy="20" r="4.6"/><circle cx="100" cy="11" r="5"/><circle cx="131" cy="20" r="4.6"/><circle cx="100" cy="37" r="5.8"/></g><g fill="#fff"><circle cx="98" cy="35" r="2"/><circle cx="98.5" cy="9.5" r="1.6"/></g><path d="M77 33q1 7 3 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/>'},
+  ];
+  const SHELL_SVG = '<svg viewBox="0 0 48 48"><path d="M16 39h16l3 6H13Z" fill="url(#shellFill)" stroke="#F99C87" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 22C3 15 7 12 11 13C11 7 17 5 20 9C21 4 27 4 28 9C31 5 37 7 37 13C41 12 45 15 43 22C40 33 33 41 24 41S8 33 5 22Z" fill="url(#shellFill)" stroke="#F99C87" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 36V14M19 35L13 18M29 35l6-17M15 32L9 23M33 32l6-9" stroke="#FCAE98" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M11 19q2-6 8-7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
+  // soft gradients for the sea creatures and stars, same painting style as the squid
+  const SCENE_DEFS = [['shellFill','#FFF4EC','#FFBFAA'], ['woodFill','#FFE6C4','#F2A565'], ['weedFill','#C8F6E6','#48C3A4'], ['coralFill','#FFD4DB','#F98BA2'], ['sandFill','#FFE9D2','#E9B08C'], ['starFill','#FFF4C8','#FFBF55']]
+    .map(([id,top,bottom])=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>`).join('');
+  const STAR_PATH = 'M12 2l3 6.5 7 .8-5.2 4.7 1.4 7L12 17.5 5.8 21l1.4-7L2 9.3l7-.8z';
+  const starSVG = (on, offFill, offLine) => `<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="${STAR_PATH}" fill="${on?'url(#starFill)':offFill}" stroke="${on?'#F6B04E':offLine}" stroke-width="2" stroke-linejoin="round"/>${on?'<path d="M8.3 10.6q1.2-.3 2-2" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>':''}</svg>`;
+
+  function loadGame(){
+    let g=null;
+    try{ g = JSON.parse(localStorage.getItem(GAME_KEY)||'null'); }catch(e){}
+    return Object.assign({spent:0, owned:[], equipped:null, coupons:[], rewards:DEFAULT_REWARDS.slice(), voice:true, sfx:true}, g||{});
+  }
+  let game = loadGame();
+  function saveGame(){
+    try{ localStorage.setItem(GAME_KEY, JSON.stringify(game)); }
+    catch(e){ alertInline('儲存失敗，手機的網頁空間可能滿了，請到設定備份', 9000); }
+  }
+  function escapeHtml(t){ return String(t).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+
+  /* ---- numbers worked out from the saved records ---- */
+  const qualifying = list => list.filter(s=>(s.durationSec||0)>=MIN_COUNT_SEC);
+  const totalKm = list => list.reduce((a,s)=>a+(s.distanceKm||0), 0);
+  // records from before the game existed still count: one shell per minute walked
+  const shellsOf = s => s.shells!=null ? s.shells : Math.floor((s.durationSec||0)/60);
+  const shellBalance = list => Math.max(0, list.reduce((a,s)=>a+shellsOf(s), 0) - (game.spent||0));
+  function stationAt(km){ let i=0; while(i+1<STATIONS.length && km>=STATIONS[i+1][1]) i++; return i; }
+  function mapInfo(km){
+    const lap = STATIONS[STATIONS.length-1][1];
+    const laps = Math.floor(km/lap), k = km - laps*lap;
+    const i = stationAt(k), next = STATIONS[i+1] || STATIONS[1];
+    const nextKm = STATIONS[i+1] ? STATIONS[i+1][1] : lap;
+    return {laps, index:i, name:STATIONS[i][0], next:next[0], left:nextKm-k, pct:(k-STATIONS[i][1])/((nextKm-STATIONS[i][1])||1)};
+  }
+  const stationsPerLap = STATIONS.length-1;
+  const reachedCount = km => { const lap=STATIONS[STATIONS.length-1][1]; return Math.floor(km/lap)*stationsPerLap + stationAt(km % lap); };
+  const stationName = n => n ? STATIONS[((n-1)%stationsPerLap)+1][0] : STATIONS[0][0];
+  const dayNum = ms => { const d=new Date(ms); return Math.round(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()/86400000); };
+  const weekNum = ms => dayNum(ms) - ((new Date(ms).getDay()+6)%7); // Monday of that week
+  // walking days in a row; up to 2 rest days in between don't break the run
+  function streaks(list){
+    const days = [...new Set(qualifying(list).map(s=>dayNum(s.startedAt)))].sort((a,b)=>a-b);
+    let best=0, run=0, prev=null;
+    days.forEach(d=>{ run = (prev!=null && d-prev<=3) ? run+1 : 1; best=Math.max(best,run); prev=d; });
+    return {current: prev!=null && dayNum(Date.now())-prev<=3 ? run : 0, best};
+  }
+  const BADGES = [
+    {id:'first', name:'初次出航', desc:'走完第一次', test:q=>q.length>=1},
+    {id:'ten', name:'見習水手', desc:'運動 10 次', test:q=>q.length>=10},
+    {id:'fifty', name:'老船長', desc:'運動 50 次', test:q=>q.length>=50},
+    {id:'km10', name:'10 公里', desc:'累積游 10 公里', test:q=>totalKm(q)>=10},
+    {id:'km50', name:'50 公里', desc:'累積游 50 公里', test:q=>totalKm(q)>=50},
+    {id:'km100', name:'100 公里', desc:'累積游 100 公里', test:q=>totalKm(q)>=100},
+    {id:'long', name:'耐力王', desc:'一次走滿 30 分鐘', test:q=>q.some(s=>s.durationSec>=1800)},
+    {id:'climb', name:'爬坡高手', desc:'爬到坡度 15%', test:q=>q.some(s=>(s.samples||[]).some(p=>p.incline>=15))},
+    {id:'early', name:'早起花枝', desc:'早上 8 點前出發', test:q=>q.some(s=>new Date(s.startedAt).getHours()<8)},
+    {id:'night', name:'夜游花枝', desc:'晚上 9 點後出發', test:q=>q.some(s=>new Date(s.startedAt).getHours()>=21)},
+    {id:'week3', name:'一週三次', desc:'同一週走 3 次', test:q=>{ const c={}; return q.some(s=>{ const w=weekNum(s.startedAt); c[w]=(c[w]||0)+1; return c[w]>=3; }); }},
+    {id:'streak7', name:'七次不斷', desc:'連續出航 7 次', test:q=>streaks(q).best>=7},
+  ];
+  const earnedBadges = list => { const q=qualifying(list); return BADGES.filter(b=>b.test(q)).map(b=>b.id); };
+
+  /* ---- stars and shells, worked out once when a workout is saved ---- */
+  function goalReached(s){
+    const g = s.goal;
+    if(!g || !(g.target>0)) return false;
+    if(g.type==='time') return s.durationSec >= g.target*60-5;
+    if(g.type==='distance') return (s.distanceKm||0) >= g.target;
+    return sessionSteps(s) >= g.target;
+  }
+  async function applyGameRewards(s){
+    const before = (await loadAllSessions()).filter(x=>x.id!==s.id);
+    const counted = s.durationSec >= MIN_COUNT_SEC;
+    s.completed = s.program ? !!s.completed : goalReached(s);
+    const thisWeek = qualifying(before).filter(x=>weekNum(x.startedAt)===weekNum(s.startedAt)).length + (counted?1:0);
+    // stars reward showing up, never pushing on: pausing or slowing down costs nothing
+    s.starList = [counted, counted && s.completed, counted && thisWeek>=3];
+    s.stars = s.starList.filter(Boolean).length;
+    const kmBefore = totalKm(before), kmAfter = kmBefore + (s.distanceKm||0);
+    s.unlocked = [];
+    for(let n=reachedCount(kmBefore)+1; n<=reachedCount(kmAfter); n++) s.unlocked.push(stationName(n));
+    s.shellParts = {walk:Math.floor(s.durationSec/60), bonus: counted && s.completed ? 5 : 0, station: s.unlocked.length*10};
+    s.shells = s.shellParts.walk + s.shellParts.bonus + s.shellParts.station;
+    const had = earnedBadges(before);
+    s.newBadges = earnedBadges(before.concat([s])).filter(id=>!had.includes(id));
+    s.records = [];
+    const q = qualifying(before);
+    if(counted && q.length){
+      if((s.distanceKm||0) > Math.max(...q.map(x=>x.distanceKm||0))) s.records.push(`最遠紀錄：${s.distanceKm.toFixed(2)} 公里`);
+      if(s.durationSec > Math.max(...q.map(x=>x.durationSec||0))) s.records.push(`最久紀錄：${fmtTime(s.durationSec)}`);
+    }
+  }
+
+  /* ---- squid + accessories ---- */
+  const loadImg = src => new Promise(res=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=src; });
+  const customAcc = {}; // file key -> url of the user's own PNG, when one exists
+  function accessoryHTML(id, layer){
+    const a = ACCESSORIES.find(x=>x.id===id);
+    if(!a) return '';
+    const back = layer==='back';
+    if(back && !a.back) return '';
+    const key = back ? `${id}-back` : id;
+    if(customAcc[key]===undefined){
+      customAcc[key] = null;
+      loadImg(`acc-${key}.png`).then(img=>{
+        if(!img) return;
+        customAcc[key] = img.src;
+        wearOnGameSquid();
+        if($('view-squid').classList.contains('active')) renderSquidView();
+      });
+    }
+    if(customAcc[key]) return `<img src="${customAcc[key]}" alt="">`;
+    if(back && customAcc[id]) return ''; // their own front picture replaces the whole drawn item
+    // no halo on the front half of a wrap-around item: it would draw a seam across the back half
+    return `<svg${!back && a.back ? '' : ' class="acc"'} viewBox="0 0 200 200">${back ? a.back : a.svg}</svg>`;
+  }
+  const squidHTML = (pose, acc) => `${accessoryHTML(acc,'back')}<img src="squid-${pose}.png" alt="花枝">${accessoryHTML(acc)}`;
+  function wearOnGameSquid(){
+    $('gameAccBack').innerHTML = accessoryHTML(game.equipped, 'back');
+    $('gameAcc').innerHTML = accessoryHTML(game.equipped);
+  }
+
+  /* ---- sounds and voice ---- */
+  const SFX = { shell:[[1760,0,.09],[2350,.09,.16]], unlock:[[784,0,.18],[988,.15,.18],[1319,.3,.4]] };
+  async function sfx(name){
+    if(!game.sfx) return;
+    try{
+      await ensureAudioCtx();
+      if(!audioCtx || audioCtx.state!=='running') return;
+      SFX[name].forEach(([freq, at, len])=>{
+        const osc=audioCtx.createOscillator(), gain=audioCtx.createGain(), t=audioCtx.currentTime+at;
+        osc.type='triangle'; osc.frequency.value=freq;
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.3, t+0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t+len);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t+len+0.02);
+      });
+    }catch(e){}
+  }
+  function speak(text){
+    if(!game.voice || !('speechSynthesis' in window)) return;
+    try{
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang='zh-TW'; u.rate=1.05;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ---- the live ocean screen ---- */
+  let gameTimer=null, lastShellMin=0, lastCountKey='', goalCheered=false;
+  function initGameScene(){
+    const sea=$('sea'), hud=sea.querySelector('.hud');
+    for(let i=0;i<12;i++){
+      const b=document.createElement('span'), size=5+(i*7)%13;
+      b.className='bubble';
+      b.style.cssText=`left:${(i*37)%100}%;width:${size}px;height:${size}px;animation-duration:${3.5+(i%5)*0.9}s;animation-delay:-${i*0.6}s`;
+      sea.insertBefore(b, hud);
+    }
+    [[52,0],[64,1.5],[45,3]].forEach(([top,delay])=>{
+      const sh=document.createElement('span');
+      sh.className='shell'; sh.innerHTML=SHELL_SVG; sh.style.top=top+'%'; sh.style.animationDelay=delay+'s';
+      sea.insertBefore(sh, hud);
+    });
+    $('coinPill').insertAdjacentHTML('afterbegin', SHELL_SVG);
+    // the gradients live once in a zero-size (not display:none, which Safari won't paint from) svg
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ACC_DEFS}${SCENE_DEFS}</defs></svg>`);
+  }
+  function setGameMode(on){
+    document.body.classList.toggle('in-game', on);
+    clearInterval(gameTimer); gameTimer=null;
+    if(on){ window.scrollTo(0,0); gameTimer=setInterval(gameFrame, 250); gameFrame(); }
+    else{ $('countOverlay').classList.remove('on'); }
+  }
+  function startGame(){
+    session.completed=false;
+    lastShellMin=0; lastCountKey=''; goalCheered=false;
+    wearOnGameSquid();
+    $('liveShells').textContent='0';
+    $('freeFill').style.width='0%';
+    setGameMode(true);
+    speak('出發！'); // runs inside the tap, which is what lets iOS speak later
+  }
+  function curSegment(){
+    const p = session && session.program;
+    return p && p.segments && segmentStartIdx>=0 ? p.segments[segmentStartIdx] : null;
+  }
+  function goalProgress(){
+    const g = session && session.goal;
+    if(!g || !(g.target>0)) return 0;
+    if(g.type==='time') return ((isPaused?pauseStartedAt:Date.now())-session.startedAt-session.pausedTotal)/60000/g.target;
+    const km = lastLive.distance!=null ? lastLive.distance/1000 : 0;
+    if(g.type==='distance') return km/g.target;
+    return stepsInfo({distanceKm:km, machineSteps:session.machineSteps}).value/g.target;
+  }
+  function countdownText(seg){
+    if(rampStatus.axis==='speed'){
+      const up = seg.speed>manualSpeed;
+      return {title: up ? (/衝刺/.test(seg.label) ? '衝刺關！要加速了' : '要加速了') : '要放慢了', sub:`${manualSpeed.toFixed(1)} → ${seg.speed.toFixed(1)} km/h`};
+    }
+    const up = seg.incline>manualIncline;
+    return {title: up ? '要爬坡了' : '要下坡了', sub:`坡度 ${Math.round(manualIncline)}% → ${Math.round(seg.incline)}%`};
+  }
+  function gameFrame(){
+    if(!session || !session.running){ $('countOverlay').classList.remove('on'); return; }
+    const sea=$('sea'), seg=curSegment();
+    const speed = isPaused ? 0 : (lastLive.speed>0 ? lastLive.speed : manualSpeed);
+    const incline = isPaused ? 0 : (lastLive.incline!=null ? lastLive.incline : manualIncline);
+    const sprint = !isPaused && !!seg && /衝刺/.test(seg.label);
+    const climb = !isPaused && incline>=5;
+    sea.classList.toggle('paused', isPaused);
+    sea.classList.toggle('shark', sprint);
+    const finSvg=sea.querySelector('.fin svg'); // the jaw is an SVG animation: run it only while the shark is chasing
+    if(finSvg.pauseAnimations) sprint ? finSvg.unpauseAnimations() : finSvg.pauseAnimations();
+    sea.classList.toggle('climb', climb);
+    sea.style.setProperty('--flow', (24/Math.max(1,speed)).toFixed(1)+'s');
+    sea.style.setProperty('--beat', (speed>=5 ? 0.55 : speed>=3.5 ? 0.9 : 1.4)+'s');
+    sea.style.setProperty('--tilt', (-Math.min(22, incline*1.5)).toFixed(0)+'deg');
+    const rise = Math.min(150, Math.max(0,incline)*10);
+    $('gameHill').setAttribute('d', `M0 200V188Q90 ${178-rise*0.25} 180 ${182-rise*0.5}T360 ${178-rise}V200Z`);
+    const pose = isPaused ? '20' : sprint ? '70' : '50'; // the pale squid is only for resting
+    const img = $('gameSquidImg');
+    if(img.getAttribute('src')!==`squid-${pose}.png`) img.setAttribute('src', `squid-${pose}.png`);
+    $('stageLabel').textContent = isPaused ? '休息中' : seg ? `第 ${segmentStartIdx+1} 關・${seg.label}` : '自由游';
+    if(isPaused && seg) $('segNowLabel').textContent = '休息中，按「繼續」出發';
+
+    const counting = !isPaused && seg && rampStatus && rampStatus.phase==='countdown';
+    $('countOverlay').classList.toggle('on', !!counting);
+    if(counting){
+      const t = countdownText(seg), n = $('countNum');
+      if(n.textContent!==String(rampStatus.secLeft)){ n.textContent=rampStatus.secLeft; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); }
+      $('countText').textContent=t.title; $('countSub').textContent=t.sub;
+      const key = `${session.id}-${segmentStartIdx}-${rampStatus.axis}`;
+      if(key!==lastCountKey){ lastCountKey=key; setTimeout(()=>speak(t.title), 350); }
+    }
+
+    // one shell for every full minute actually walked
+    const now = isPaused && pauseStartedAt ? pauseStartedAt : Date.now();
+    const mins = Math.max(0, Math.floor((now-session.startedAt-session.pausedTotal)/60000));
+    $('liveShells').textContent = mins;
+    if(mins>lastShellMin){
+      lastShellMin = mins;
+      const p=$('shellPlus'); p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
+      sfx('shell');
+    }
+    if(session.goal){
+      const pct = goalProgress();
+      $('freeFill').style.width = Math.round(Math.min(1,Math.max(0,pct))*100)+'%';
+      if(pct>=1 && !goalCheered){ goalCheered=true; sfx('unlock'); speak('目標達成！'); alertInline('目標達成！想停就按「結束運動」', 6000); }
+    }
+  }
+
+  /* ---- result screen ---- */
+  const clearedWorkout = s => !!s.completed && s.durationSec>=MIN_COUNT_SEC;
+  async function renderResult(s){
+    const list = await loadAllSessions();
+    const m = mapInfo(totalKm(list));
+    const passed = clearedWorkout(s);
+    $('resTitle').textContent = passed ? '過關！' : '辛苦了！';
+    $('resStars').innerHTML = [0,1,2].map(i=>starSVG(s.starList && s.starList[i], 'rgba(255,255,255,.18)', 'rgba(255,255,255,.55)')).join('');
+    const mark = i => s.starList && s.starList[i] ? '✓' : '—';
+    $('resWhy').textContent = s.durationSec>=MIN_COUNT_SEC
+      ? `走滿 3 分鐘 ${mark(0)}　${s.program?'走完整套':'達到目標'} ${mark(1)}　本週第 3 次 ${mark(2)}`
+      : '走滿 3 分鐘才會算星星';
+    $('resSquid').innerHTML = squidHTML(passed?'100':'70', game.equipped);
+    const p = s.shellParts || {walk:s.shells||0, bonus:0, station:0};
+    const parts = [`走路 ${p.walk}`];
+    if(p.bonus) parts.push(`過關 ${p.bonus}`);
+    if(p.station) parts.push(`新站 ${p.station}`);
+    let html = `<div class="row"><span>拿到貝殼</span><b>+${shellsOf(s)}<small>${parts.join('・')}</small></b></div>`;
+    html += `<div class="row"><span>下一站</span><b>${m.next}，再 ${m.left.toFixed(1)} 公里</b></div><div class="mbar"><i style="width:${Math.round(m.pct*100)}%"></i></div>`;
+    (s.unlocked||[]).forEach(n=>{ html += `<div class="hl">解鎖新站：${n}！</div>`; });
+    (s.newBadges||[]).forEach(id=>{ const b=BADGES.find(x=>x.id===id); if(b) html += `<div class="hl">新徽章：${b.name}</div>`; });
+    (s.records||[]).forEach(t=>{ html += `<div class="hl">${t}</div>`; });
+    $('resLines').innerHTML = html;
+    prepareShareCard(s, m);
+  }
+
+  /* ---- score card picture to send to a friend ---- */
+  // drawn as soon as the result shows, so the share tap can hand it over immediately
+  let cardFile=null, cardURL=null;
+  function accessoryImage(id, layer){
+    const a = ACCESSORIES.find(x=>x.id===id), back = layer==='back';
+    if(!a) return Promise.resolve(null);
+    const own = customAcc[back ? `${id}-back` : id];
+    if(own) return loadImg(own);
+    const art = back ? (customAcc[id] ? null : a.back) : a.svg;
+    if(!art) return Promise.resolve(null);
+    return loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 200 200"><defs>${ACC_DEFS}</defs>${art}</svg>`));
+  }
+  function roundRect(x, l, t, w, h, r){ x.beginPath(); x.moveTo(l+r,t); x.arcTo(l+w,t,l+w,t+h,r); x.arcTo(l+w,t+h,l,t+h,r); x.arcTo(l,t+h,l,t,r); x.arcTo(l,t,l+w,t,r); x.closePath(); }
+  async function prepareShareCard(s, m){
+    cardFile=null;
+    const [squid, acc, accBack] = await Promise.all([loadImg(`squid-${clearedWorkout(s)?'100':'70'}.png`), accessoryImage(game.equipped), accessoryImage(game.equipped, 'back')]);
+    const W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H;
+    const x=c.getContext('2d');
+    const bg=x.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#BFEFF4'); bg.addColorStop(.34,'#59B8D6'); bg.addColorStop(.72,'#1C6E99'); bg.addColorStop(1,'#0E466C');
+    x.fillStyle=bg; x.fillRect(0,0,W,H);
+    const font=(w,px)=>`${w} ${px}px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif`;
+    const d=new Date(s.startedAt);
+    x.textAlign='center'; x.fillStyle='#0E466C';
+    x.font=font(800,72); x.fillText('花枝浪', W/2, 118);
+    x.font=font(600,36); x.fillText(`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}　${s.programName||'自由走'}`, W/2, 178);
+    const star=new Path2D(STAR_PATH);
+    [0,1,2].forEach(i=>{
+      const on = s.starList && s.starList[i];
+      x.save(); x.translate(W/2-195+i*140, i===1?200:228); x.scale(4.6,4.6);
+      x.lineJoin='round'; x.lineWidth=3; x.strokeStyle = on ? '#F6B04E' : 'rgba(255,255,255,.7)';
+      if(on){ x.shadowColor='rgba(255,205,110,.9)'; x.shadowBlur=26; }
+      x.stroke(star); x.shadowBlur=0;
+      const fill=x.createLinearGradient(0,2,0,22); fill.addColorStop(0,'#FFF4C8'); fill.addColorStop(1,'#FFBF55');
+      x.fillStyle = on ? fill : 'rgba(255,255,255,.4)'; x.fill(star); x.restore();
+    });
+    if(squid){
+      const wear = img => { if(!img) return; x.save(); x.shadowColor='rgba(255,165,135,.65)'; x.shadowBlur=24; x.drawImage(img, W/2-270, 350, 540, 540); x.restore(); };
+      wear(accBack); x.drawImage(squid, W/2-270, 350, 540, 540);
+      if(acc && accBack) x.drawImage(acc, W/2-270, 350, 540, 540); else wear(acc);
+    }
+    x.fillStyle='#fff'; roundRect(x, 70, 930, W-140, 230, 40); x.fill();
+    [['時間', fmtTime(s.durationSec)], ['公里', (s.distanceKm||0).toFixed(2)], ['大卡', String(sessionCalories(s))]].forEach(([label,val],i)=>{
+      const cx=70+(W-140)*(i+0.5)/3;
+      x.fillStyle='#8B8074'; x.font=font(600,34); x.fillText(label, cx, 1000);
+      x.fillStyle='#241D14'; x.font=font(800,68); x.fillText(val, cx, 1095);
+    });
+    x.fillStyle='#fff'; x.font=font(700,40); x.fillText(`貝殼 +${shellsOf(s)}　下一站 ${m.next}`, W/2, 1235);
+    try{
+      c.toBlob(b=>{
+        if(!b) return;
+        cardFile = new File([b], `花枝浪-${todayStr(d)}.png`, {type:'image/png'});
+        if(cardURL) URL.revokeObjectURL(cardURL);
+        cardURL = URL.createObjectURL(b);
+      }, 'image/png');
+    }catch(e){ console.warn('score card failed', e); }
+  }
+  function showPicture(url){
+    const o=document.createElement('div'); o.className='pic-overlay';
+    o.innerHTML=`<img src="${url}" alt="成績卡"><div>長按圖片可以儲存或傳給朋友</div><button type="button" class="btn-primary">關閉</button>`;
+    o.querySelector('button').onclick=()=>o.remove();
+    document.body.appendChild(o);
+  }
+  async function shareCard(){
+    if(!cardFile){ alertInline('成績卡還在畫，等一下再按', 3000); return; }
+    try{
+      if(navigator.canShare && navigator.canShare({files:[cardFile]})){ await navigator.share({files:[cardFile]}); return; }
+    }catch(e){ if(e && e.name==='AbortError') return; }
+    showPicture(cardURL);
+  }
+
+  /* ---- home card and the squid's house ---- */
+  function renderHomeGame(list){
+    const m=mapInfo(totalKm(list)), st=streaks(list);
+    $('homeGameCard').innerHTML = `<div class="row"><b>下一站：${m.next}</b><small>還差 ${m.left.toFixed(1)} 公里</small></div><div class="mbar"><i style="width:${Math.round(m.pct*100)}%"></i></div><div class="row"><small>貝殼 ${shellBalance(list)}　連續出航 ${st.current} 次</small><small>花枝小屋 ›</small></div>`;
+  }
+  async function renderSquidView(){
+    const list = await loadAllSessions();
+    const km=totalKm(list), m=mapInfo(km), bal=shellBalance(list), st=streaks(list);
+    $('houseSquid').innerHTML = squidHTML(st.current>=3?'70':'50', game.equipped);
+    $('houseShells').textContent = bal;
+    $('houseStreak').textContent = st.current ? `連續出航 ${st.current} 次（休息 1～2 天不會斷）` : '今天走一走，開始新的連續紀錄';
+    $('houseKm').textContent = `累積 ${km.toFixed(1)} 公里，目前在${m.name}`;
+    $('shopGrid').innerHTML = ACCESSORIES.map(a=>{
+      const own=game.owned.includes(a.id), worn=game.equipped===a.id;
+      return `<button type="button" data-acc="${a.id}" class="${worn?'worn':''}"><span class="squid-pic">${squidHTML('50', a.id)}</span><b>${a.name}</b><span class="price">${worn?'穿著中':own?'點一下穿上':a.price+' 貝殼'}</span></button>`;
+    }).join('');
+    $('rewardList').innerHTML = game.rewards.map(r=>`<div class="reward-row"><span class="nm">${escapeHtml(r.name)}<br><small>${Number(r.price)||0} 貝殼</small></span><button type="button" data-redeem="${escapeHtml(r.id)}" ${bal<r.price?'disabled':''}>兌換</button><button type="button" class="x" data-del="${escapeHtml(r.id)}" aria-label="刪除這個獎勵">✕</button></div>`).join('') || '<div class="empty-note">還沒有設定獎勵</div>';
+    $('couponList').innerHTML = game.coupons.length ? '<h2 style="margin:4px 0 2px;">我的獎勵券</h2>' + game.coupons.map(c=>`<div class="reward-row"><span class="nm">${escapeHtml(c.name)}<br><small>${escapeHtml(c.date)} 兌換</small></span><button type="button" data-used="${escapeHtml(c.id)}">用掉了</button></div>`).join('') : '';
+    $('mapList').innerHTML = STATIONS.map(([n,k],i)=>{
+      const state = i<=m.index ? 'done' : i===m.index+1 ? 'next' : 'locked';
+      return `<div class="station ${state}"><span class="dot">${state==='done'?'✓':i}</span><span class="nm">${state==='locked'?'？？？':n}</span><span class="km">${k} km</span></div>`;
+    }).join('') + (m.laps ? `<div class="station done"><span class="dot">${m.laps+1}</span><span class="nm">第 ${m.laps+1} 圈航行中</span><span></span></div>` : '');
+    const got = new Set(earnedBadges(list));
+    $('badgeGrid').innerHTML = BADGES.map(b=>`<div class="badge-card ${got.has(b.id)?'on':''}"><div class="ic">${starSVG(got.has(b.id), '#DDD2C0', '#D2C5B1')}</div><b>${b.name}</b>${b.desc}</div>`).join('');
+  }
+  async function onShopClick(e){
+    const b=e.target.closest('button[data-acc]'); if(!b) return;
+    const a=ACCESSORIES.find(x=>x.id===b.dataset.acc); if(!a) return;
+    if(game.owned.includes(a.id)){ game.equipped = game.equipped===a.id ? null : a.id; saveGame(); renderSquidView(); return; }
+    const bal = shellBalance(await loadAllSessions());
+    if(bal<a.price){ alertInline(`貝殼不夠，還差 ${a.price-bal} 個`, 4000); return; }
+    alertCenter(`用 ${a.price} 貝殼買「${a.name}」？`, '買下來', ()=>{ game.owned.push(a.id); game.spent+=a.price; game.equipped=a.id; saveGame(); sfx('unlock'); renderSquidView(); });
+  }
+  async function onRewardClick(e){
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.redeem){
+      const r=game.rewards.find(x=>x.id===b.dataset.redeem); if(!r) return;
+      if(shellBalance(await loadAllSessions())<r.price) return;
+      alertCenter(`用 ${r.price} 貝殼兌換「${r.name}」？`, '兌換', ()=>{ game.spent+=r.price; game.coupons.unshift({id:'c'+Date.now(), name:r.name, date:todayStr()}); saveGame(); sfx('unlock'); renderSquidView(); });
+    }else if(b.dataset.del){
+      const r=game.rewards.find(x=>x.id===b.dataset.del); if(!r) return;
+      alertCenter(`刪掉獎勵「${r.name}」？`, '刪掉', ()=>{ game.rewards=game.rewards.filter(x=>x.id!==r.id); saveGame(); renderSquidView(); });
+    }else if(b.dataset.used){
+      const c=game.coupons.find(x=>x.id===b.dataset.used); if(!c) return;
+      alertCenter(`「${c.name}」已經用掉了嗎？`, '用掉了', ()=>{ game.coupons=game.coupons.filter(x=>x.id!==c.id); saveGame(); renderSquidView(); });
+    }
+  }
+  function addReward(){
+    const name=$('rewardName').value.trim(), price=parseInt($('rewardPrice').value,10);
+    if(!name || !(price>0)){ alertInline('請填獎勵名稱和需要幾個貝殼', 4000); return; }
+    game.rewards.push({id:'r'+Date.now(), name, price}); saveGame();
+    $('rewardName').value=''; $('rewardPrice').value='';
+    renderSquidView();
+  }
+  // restoring a backup: keep whatever either side already owns
+  function mergeGame(g){
+    if(!g || typeof g!=='object') return;
+    game.owned = [...new Set(game.owned.concat(Array.isArray(g.owned)?g.owned:[]))];
+    game.spent = Math.max(game.spent||0, Number(g.spent)||0);
+    if(!game.equipped && g.equipped) game.equipped = g.equipped;
+    const ids = new Set(game.coupons.map(c=>c.id));
+    (Array.isArray(g.coupons)?g.coupons:[]).forEach(c=>{ if(c && !ids.has(c.id)) game.coupons.push(c); });
+    if(Array.isArray(g.rewards) && g.rewards.length) game.rewards = g.rewards;
+    saveGame();
+  }
 
   /* ============ nav / view switching ============ */
   function switchView(name){
@@ -1730,13 +2550,20 @@
     document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
     if(name==='home') refreshHome();
     if(name==='history') refreshHistory();
+    if(name==='squid') renderSquidView();
   }
 
   /* ============ wire up ============ */
   document.querySelectorAll('nav.bottom button[data-view]').forEach(b=>{
     b.addEventListener('click', ()=>switchView(b.dataset.view));
   });
-  $('wakeNavBtn').addEventListener('click', async ()=>{
+  $('homeGameCard').addEventListener('click', ()=>switchView('squid'));
+  $('shareCardBtn').addEventListener('click', shareCard);
+  $('shopGrid').addEventListener('click', onShopClick);
+  $('rewardList').addEventListener('click', onRewardClick);
+  $('couponList').addEventListener('click', onRewardClick);
+  $('rewardAddBtn').addEventListener('click', addReward);
+  $('wakeLiveBtn').addEventListener('click', async ()=>{
     await requestWakeLock();
     await hardResetAudioCtx();
     beep();
@@ -1746,7 +2573,8 @@
   $('connectBtn').addEventListener('click', connect);
   $('startWorkoutBtn').addEventListener('click', beginWorkout);
   $('pauseBtn').addEventListener('click', togglePause);
-  $('stopBtn').addEventListener('click', finishSession);
+  // one stray tap while walking shouldn't end the workout, so ask first
+  $('stopBtn').addEventListener('click', ()=>alertCenter('要結束這次運動嗎？', '結束', finishSession));
   $('doneSummaryBtn').addEventListener('click', ()=>{ $('wo-summary').style.display='none'; $('wo-picker').style.display='block'; switchView('home'); });
   $('saveHealthBtn').addEventListener('click', ()=>sendToHealth(session));
 
@@ -1777,11 +2605,11 @@
   });
 
   /* ============ backup / restore ============ */
-  const BACKUP_MAX_SAMPLES = 300;
+  const BACKUP_MAX_SAMPLES = 150;
   async function buildBackupText(){
     const all = await loadAllSessions();
     const sessions = all.map(s=> Object.assign({}, s, {samples: thinSamples(s.samples, BACKUP_MAX_SAMPLES)}));
-    return JSON.stringify({app:'dd05', version:1, exportedAt:Date.now(), sessions});
+    return JSON.stringify({app:'dd05', version:2, exportedAt:Date.now(), sessions, game});
   }
   async function importBackupText(text){
     let data;
@@ -1792,6 +2620,7 @@
     for(const s of list){
       if(s && s.id && s.startedAt){ await saveSession(s); n++; }
     }
+    if(data && data.game) mergeGame(data.game);
     await refreshHome(); await refreshHistory();
     alertInline(n ? `已匯入 ${n} 筆記錄` : '沒有可匯入的記錄', 6000);
   }
@@ -1825,6 +2654,19 @@
       alertInline('無法自動複製，請在下方文字框全選後手動複製', 8000);
     }
   });
+  $('showDiag').addEventListener('click', ()=>{
+    const box = $('diagBox');
+    box.style.display = box.style.display==='none' ? 'block' : 'none';
+    updateDiagBox();
+  });
+  $('diagCopyBtn').addEventListener('click', async ()=>{
+    try{
+      await navigator.clipboard.writeText(diagText());
+      alertInline('診斷文字已複製', 4000);
+    }catch(e){
+      alertInline('無法自動複製，請長按上面的文字手動複製', 6000);
+    }
+  });
   $('importFileBtn').addEventListener('click', ()=> $('importFileInput').click());
   $('importFileInput').addEventListener('change', async (e)=>{
     const f = e.target.files && e.target.files[0];
@@ -1851,6 +2693,7 @@
     await initDB();
     renderFreeWalkCard();
     renderProgramList();
+    initGameScene();
     switchView('home');
   })();
 
