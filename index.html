@@ -128,21 +128,6 @@
   .cal-cell.has3{background:#FFAD66; color:#5C2600;}
   .cal-cell.has4{background:var(--accent); color:#3A1900;}
 
-  .goal-row{display:flex; align-items:center; gap:14px;}
-  .goal-ring-wrap{position:relative; width:72px; height:72px; flex-shrink:0;}
-  .goal-ring{width:100%; height:100%; transform:rotate(-90deg);}
-  .goal-ring .track{fill:none; stroke:var(--surface-2); stroke-width:9;}
-  .goal-ring .fill{fill:none; stroke:var(--accent); stroke-width:9; stroke-linecap:round; stroke-dasharray:263.9; stroke-dashoffset:263.9; transition:stroke-dashoffset .5s ease;}
-  .goal-ring-text{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:15px; color:var(--text);}
-  .goal-ring-text small{font-size:10px; color:var(--text-dim); font-weight:500; margin-left:1px;}
-  .goal-mascot{width:76px; height:76px; flex-shrink:0;}
-  .goal-mascot.sm{width:34px; height:34px;}
-  .card h2 .goal-mascot{vertical-align:middle; margin-left:6px;}
-  .goal-info{flex:1;}
-  .goal-info .t{font-weight:700; font-size:14.5px; margin-bottom:3px;}
-  .goal-info .d{font-size:12.5px; color:var(--text-dim); line-height:1.5;}
-  .goal-info .d.met{color:var(--badge-green); font-weight:600;}
-
   .cta-start{
     width:100%; padding:16px; border-radius:var(--radius); background:var(--accent); color:#2E1400;
     font-size:16px; font-weight:700; margin-top:4px; box-shadow:0 8px 20px rgba(255,138,61,.35);
@@ -417,12 +402,48 @@
   .squid-hero .squid-pic{width:108px; height:108px;}
   .squid-hero .big{font-size:24px; font-weight:700;}
   .squid-hero .sub{font-size:12.5px; color:var(--text-dim);}
-  .station{display:grid; grid-template-columns:26px 1fr auto; gap:10px; align-items:center; padding:5px 0; font-size:13.5px;}
-  .station .dot{width:22px; height:22px; border-radius:50%; background:var(--surface-2); display:grid; place-items:center; font-size:11px; font-weight:700; color:var(--text-faint);}
-  .station.done .dot{background:var(--teal); color:#fff;}
-  .station.next .dot{background:var(--accent); color:#2E1400;}
-  .station .km{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--text-dim);}
-  .station.locked .nm{color:var(--text-faint);}
+  /* ---- money chest (home) ---- */
+  .chest-card{padding:16px 18px 12px;}
+  .chest-card.open{box-shadow:0 0 0 3px var(--accent), 0 8px 24px rgba(255,138,61,.35);}
+  .chest-row{display:flex; align-items:center; gap:14px;}
+  .chest-pic{width:80px; height:80px; flex:none;}
+  .chest-pic svg{width:100%; height:100%;}
+  .chest-info{flex:1; min-width:0;}
+  .chest-info b{display:block; font-size:22px;}
+  .chest-info p{margin:2px 0; font-size:15px; color:var(--text-dim);}
+  .chest-info strong{color:#C2621F; font-size:19px;}
+  .chest-info button{margin-top:6px; width:100%; padding:11px; border-radius:12px; background:var(--accent); color:#2E1400; font-weight:700; font-size:15px;}
+  .chest-foot{display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--text-dim); margin-top:8px;}
+  .chest-note{font-size:11px; color:var(--text-faint); margin-top:3px;}
+  /* ---- sea map and stickers ---- */
+  .map-card{padding:16px 10px 10px;}
+  .map-card h2{padding:0 8px;}
+  .sea-map{height:520px; overflow-y:auto; border-radius:16px; -webkit-overflow-scrolling:touch;}
+  .sea-inner{position:relative; background:linear-gradient(180deg,#2F6E92 0%,#4C9CBE 18%,#86CFE2 45%,#C9F0F4 100%);}
+  .sea-inner>svg{position:absolute; left:0; top:0; width:100%;}
+  .stk{display:block; flex:none; border-radius:50%; overflow:hidden;}
+  .stk svg{width:100%; height:100%;}
+  .node{position:absolute; width:0; height:0; padding:0; background:none; color:inherit;}
+  .node .stk{position:absolute; left:-35px; top:-35px; width:70px; height:70px; border:4px solid #fff; box-shadow:0 4px 12px rgba(14,70,108,.35);}
+  .node.next .stk{filter:grayscale(1) brightness(.6); border-style:dashed;}
+  .node.locked .stk{filter:grayscale(1) brightness(.6) contrast(.55);}
+  .node.gold .stk{border-color:#FFD36B;}
+  .node em{position:absolute; left:-20px; top:-23px; width:40px; font-style:normal; font-size:30px; font-weight:800; color:#fff; text-align:center; text-shadow:0 2px 6px rgba(0,0,0,.45);}
+  .node .lb{position:absolute; top:-19px; white-space:nowrap; font-size:11.5px; line-height:1.35; text-align:left; color:#14506F; background:rgba(255,255,255,.92); border-radius:10px; padding:3px 9px;}
+  .node .lb b{display:block; font-size:13px; color:var(--text);}
+  .node.left .lb{left:42px;}
+  .node.right .lb{right:42px; text-align:right;}
+  .node.locked .lb{opacity:.65;}
+  .me{position:absolute; transform:translate(-50%,-50%); text-align:center; pointer-events:none; z-index:2;}
+  .me>span{display:inline-block; white-space:nowrap; background:var(--accent); color:#2E1400; font-size:11px; font-weight:700; border-radius:9px; padding:2px 8px;}
+  .me .squid-pic{width:62px; height:62px; margin:0 auto; filter:drop-shadow(0 0 8px rgba(255,255,255,.95));}
+  .mid{position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px;}
+  .mid svg{width:100%; height:100%;}
+  .mid span{position:absolute; left:25px; top:4px; white-space:nowrap; font-size:10px; font-weight:700; color:#fff; text-shadow:0 1px 3px rgba(14,70,108,.95);}
+  .result-lines .got{display:flex; align-items:center; gap:10px; padding:4px 0; font-weight:700; color:#B8530A;}
+  .result-lines .got .stk{width:58px; height:58px; box-shadow:0 0 12px rgba(255,185,90,.8); animation:star .6s ease-out;}
+  .pic-overlay .stk{width:min(72vw,300px); height:min(72vw,300px); border:6px solid #fff;}
+  .pic-overlay b{font-size:20px;}
   .shop{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
   .shop button{background:var(--surface-2); border-radius:14px; padding:8px 4px; font-size:12px; color:var(--text); display:flex; flex-direction:column; align-items:center; gap:3px;}
   .shop .squid-pic{width:64px; height:64px;}
@@ -436,7 +457,15 @@
   .reward-row button.x{background:none; color:var(--text-faint); padding:8px 4px;}
   .reward-add{display:flex; gap:6px; margin-top:10px;}
   .reward-add input{min-width:0; padding:9px 10px; border-radius:10px; border:1.5px solid var(--border); font-size:14px; font-family:inherit;}
-  .badges{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+  .medals{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;}
+  .medal{background:var(--surface-2); border-radius:14px; padding:10px 8px; text-align:center;}
+  .medal.on{background:var(--accent-dim);}
+  .medal svg{width:50px; height:54px; margin:0 auto 2px;}
+  .medal b{display:block; font-size:13px;}
+  .medal small{display:block; font-size:11px; color:var(--text-dim);}
+  .medal .mbar{background:#fff; height:7px; margin:6px 0 4px;}
+  .medal small.nx{color:#C2621F; font-weight:700;}
+  .badges{display:grid; grid-template-columns:repeat(2,1fr); gap:8px;}
   .badge-card{text-align:center; background:var(--surface-2); border-radius:14px; padding:10px 6px; font-size:11px; color:var(--text-faint);}
   .badge-card b{display:block; font-size:12.5px; margin:4px 0 1px; color:var(--text-dim);}
   .badge-card .ic{width:34px; height:34px; margin:0 auto; border-radius:50%; background:#EDE5D8; display:grid; place-items:center;}
@@ -461,6 +490,8 @@
 
   <!-- HOME -->
   <section class="view" id="view-home">
+    <div class="card chest-card" id="chestCard"></div>
+
     <div class="card">
       <div class="month-summary">
         <div>
@@ -470,23 +501,6 @@
         <div class="sub" id="monthLabel">—</div>
       </div>
       <div class="cal-grid" id="calGrid"></div>
-    </div>
-
-    <div class="card" id="goalCard">
-      <div class="goal-row">
-        <div class="goal-ring-wrap">
-          <svg class="goal-ring" viewBox="0 0 100 100">
-            <circle class="track" cx="50" cy="50" r="42"></circle>
-            <circle class="fill" id="goalRingFill" cx="50" cy="50" r="42"></circle>
-          </svg>
-          <div class="goal-ring-text"><span id="goalRingCount">0</span><small id="goalRingTarget">/20</small></div>
-        </div>
-        <div class="goal-info">
-          <div class="t" id="goalCardTitle">麻麻の零用錢</div>
-          <div class="d" id="goalDesc">這個月才剛開始，麻麻加油！</div>
-        </div>
-        <img class="goal-mascot" id="goalMascot" src="squid-20.png" alt="花枝" style="display:none;">
-      </div>
     </div>
 
     <button type="button" class="home-game" id="homeGameCard"></button>
@@ -636,8 +650,8 @@
       </div>
       <div id="couponList" style="margin-top:14px;"></div>
     </div>
-    <div class="card"><h2>航海地圖</h2><div id="mapList"></div></div>
-    <div class="card"><h2>成就徽章</h2><div class="badges" id="badgeGrid"></div></div>
+    <div class="card map-card"><h2>航海地圖（到站收貼紙，點一下看大圖）</h2><div class="sea-map" id="mapScroll"><div class="sea-inner" id="mapList"></div></div></div>
+    <div class="card"><h2>成就徽章（銅 → 銀 → 金）</h2><div class="medals" id="medalGrid"></div><div class="badges" id="badgeGrid"></div></div>
   </section>
 
   <!-- HISTORY -->
@@ -670,25 +684,6 @@
     <div id="shortcutGuideBox" style="display:none; margin-top:14px;" class="field-note"></div>
 
     <div class="field" style="margin-top:20px;">
-      <label>目標卡片標題</label>
-      <input type="text" id="goalTitleInput" placeholder="麻麻の零用錢">
-    </div>
-    <div class="field">
-      <label>計算方式</label>
-      <div class="seg-toggle" id="goalTypeToggle">
-        <button type="button" data-val="count" class="seg-btn">次數</button>
-        <button type="button" data-val="minutes" class="seg-btn">分鐘數</button>
-      </div>
-    </div>
-    <div class="field">
-      <label id="goalTargetLabel">目標次數</label>
-      <input type="number" id="goalTargetInput" placeholder="20">
-    </div>
-    <div class="field">
-      <label>達成後的獎勵金額（純顯示用，不會自動轉帳）</label>
-      <input type="number" id="goalRewardInput" placeholder="1000">
-    </div>
-    <div class="field">
       <label>體重 kg（用來估算熱量）</label>
       <input type="number" id="weightInput" placeholder="50" inputmode="decimal">
     </div>
@@ -724,7 +719,7 @@
       <button class="btn-secondary" id="disconnectBtn" style="flex:1;">中斷藍牙連線</button>
       <button class="btn-primary" id="closeSettingsBtn" style="flex:1;">完成</button>
     </div>
-    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v7.7 · 花枝游泳版</div>
+    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v8.1 · 花枝游泳版</div>
   </div>
 </div>
 
@@ -966,7 +961,6 @@
   let dbNS = null;
   const LS_KEY = 'dd05_sessions_v1';
   const LS_SETTINGS = 'dd05_settings_v1';
-  const GOAL_RING_CIRC = 2*Math.PI*42;
   const STEP_STRIDE_M = 0.40;
   const DEFAULT_WEIGHT_KG = 50;
 
@@ -1407,7 +1401,6 @@
     }
   }
   let lastLive = {};
-  let lastGoalPct = 0;
   let stepsPrev = null;                      // last raw step reading from the machine this session
   let beltSeen = false, beltZeroSince = null; // belt-stopped watchdog state (reset at start/resume)
   let lastRawDist = null, distOffset = 0, distBeforeDrop = null; // keeps distance right across a reconnect
@@ -1809,7 +1802,7 @@
     showSummary(session);
     window.scrollTo(0,0);
     sfx('unlock');
-    speak(clearedWorkout(session) ? '過關！辛苦了' : '辛苦了');
+    speak((clearedWorkout(session) ? '過關！辛苦了' : '辛苦了') + (session.chestOpened ? '。寶箱開了！' : ''));
   }
 
   function showSummary(s){
@@ -1886,54 +1879,8 @@
     }catch(e){ return []; }
   }
 
-  /* ============ home / calendar / goal ============ */
+  /* ============ home / calendar ============ */
   let allSessionsCache = [];
-
-  function updateGoalRing(monthSessions){
-    const s = loadSettings();
-    const goalType = s.goalType || 'count';
-    const title = s.goalTitle || '麻麻の零用錢';
-    $('goalCardTitle').textContent = title;
-
-    const count = monthSessions.length;
-    const totalMin = Math.round(monthSessions.reduce((a,x)=>a+(x.durationSec||0),0)/60);
-    const target = goalType==='minutes' ? (s.goalMinutesTarget||480) : (s.goalCountTarget||20);
-    const current = goalType==='minutes' ? totalMin : count;
-    const unit = goalType==='minutes' ? '分鐘' : '次';
-    const reward = s.goalReward!=null ? s.goalReward : 1000;
-    const pct = target>0 ? Math.min(1, current/target) : 0;
-
-    $('goalRingFill').style.strokeDashoffset = String(GOAL_RING_CIRC*(1-pct));
-    $('goalRingCount').textContent = current;
-    $('goalRingTarget').textContent = '/'+target;
-
-    const descEl = $('goalDesc');
-    const pctNum = pct*100;
-    let msg;
-    if(pctNum>=100) msg = reward>0 ? `🎉 達成了！麻麻的 $${reward} 到手～` : '🎉 達成了！';
-    else if(pctNum>=70) msg = '只差一點點，快點站起來走走一下！';
-    else if(pctNum>=40) msg = '過半啦！零用錢走一半了';
-    else if(pctNum>=1) msg = `已經運動 ${current} ${unit}，慢慢來～`;
-    else msg = '這個月才剛開始，麻麻加油！';
-    descEl.textContent = msg;
-    descEl.classList.toggle('met', pctNum>=100);
-
-    lastGoalPct = pctNum;
-    applyMascot($('goalMascot'), pctNum);
-  }
-
-  function mascotFileForPct(pct){
-    if(pct>=100) return 'squid-100.png';
-    if(pct>=70) return 'squid-70.png';
-    if(pct>=40) return 'squid-50.png';
-    if(pct>=1) return 'squid-20.png';
-    return null;
-  }
-  function applyMascot(imgEl, pct){
-    const file = mascotFileForPct(pct);
-    if(file){ imgEl.src = file; imgEl.style.display = 'block'; }
-    else{ imgEl.style.display = 'none'; }
-  }
 
   async function refreshHome(){
     allSessionsCache = await loadAllSessions();
@@ -1947,9 +1894,8 @@
     $('monthCount').textContent = monthSessions.length ? `本月共 ${monthSessions.length} 次運動` : '本月尚無紀錄';
     $('monthLabel').textContent = `${y}年${m+1}月`;
 
-    updateGoalRing(monthSessions);
     renderCalendar(y,m,monthSessions);
-    try{ renderHomeGame(allSessionsCache); }catch(e){ console.warn('home game card failed', e); }
+    try{ renderChest(allSessionsCache); renderHomeGame(allSessionsCache); }catch(e){ console.warn('home game card failed', e); }
 
     const recentHost = $('recentList');
     if(!allSessionsCache.length){
@@ -2052,26 +1998,10 @@
   }
 
   /* ============ settings modal ============ */
-  let settingsGoalType = 'count';
-  function setGoalTypeUI(type){
-    settingsGoalType = type;
-    document.querySelectorAll('#goalTypeToggle .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.val===type));
-    const s = loadSettings();
-    if(type==='minutes'){
-      $('goalTargetLabel').textContent = '目標分鐘數';
-      $('goalTargetInput').value = s.goalMinutesTarget || 480;
-    }else{
-      $('goalTargetLabel').textContent = '目標次數';
-      $('goalTargetInput').value = s.goalCountTarget || 20;
-    }
-  }
   function openSettings(){
     const s=loadSettings();
     $('shortcutNameInput').value = s.shortcutName || '';
-    $('goalTitleInput').value = s.goalTitle || '麻麻の零用錢';
-    $('goalRewardInput').value = s.goalReward!=null ? s.goalReward : 1000;
     $('weightInput').value = s.weightKg>0 ? s.weightKg : DEFAULT_WEIGHT_KG;
-    setGoalTypeUI(s.goalType || 'count');
     $('voiceToggle').checked = game.voice;
     $('sfxToggle').checked = game.sfx;
     $('settingsModal').classList.add('open');
@@ -2079,17 +2009,8 @@
   function closeSettings(){
     const name = $('shortcutNameInput').value.trim();
     const s = loadSettings();
-    const goalTitle = $('goalTitleInput').value.trim() || '麻麻の零用錢';
-    const goalReward = parseInt($('goalRewardInput').value,10) || 0;
-    const targetVal = parseInt($('goalTargetInput').value,10);
     const weightVal = parseFloat($('weightInput').value);
-    const next = {
-      shortcutName:name, goalTitle, goalReward, goalType:settingsGoalType,
-      goalCountTarget: s.goalCountTarget||20, goalMinutesTarget: s.goalMinutesTarget||480,
-      weightKg: weightVal>0 ? weightVal : DEFAULT_WEIGHT_KG
-    };
-    if(settingsGoalType==='minutes') next.goalMinutesTarget = targetVal||480;
-    else next.goalCountTarget = targetVal||20;
+    const next = Object.assign({}, s, {shortcutName:name, weightKg: weightVal>0 ? weightVal : DEFAULT_WEIGHT_KG});
     saveSettings(next);
     game.voice = $('voiceToggle').checked;
     game.sfx = $('sfxToggle').checked;
@@ -2120,13 +2041,13 @@
     + '<linearGradient id="accFoam" gradientUnits="userSpaceOnUse" x1="0" y1="134" x2="0" y2="180"><stop offset="0" stop-color="#FFFDFB"/><stop offset="1" stop-color="#FFDFD1"/></linearGradient>'
     + '<radialGradient id="accLens" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#E0A487" stop-opacity="0.5"/><stop offset="1" stop-color="#7A4338" stop-opacity="0.74"/></radialGradient>';
   const ACCESSORIES = [
-    {id:'bow', name:'蝴蝶結', price:40, svg:'<g transform="translate(133 50) rotate(22)" stroke="#F5858C" stroke-width="2.6" stroke-linejoin="round" fill="url(#accPink)"><path d="M-3 0C-11-17-29-19-29-4C-29 13-13 17-3 3Z"/><path d="M3 0C11-17 29-19 29-4C29 13 13 17 3 3Z"/><circle r="7.5"/></g><g transform="translate(133 50) rotate(22)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity="0.9"><path d="M-23-7q3-6 10-5M13-12q7-1 9 5M-3-3h0.1"/></g>'},
-    {id:'cap', name:'船長帽', price:80, svg:'<path d="M69 48C66 27 80 13 100 13S134 27 131 48Z" fill="url(#accCream)" stroke="#FBAE96" stroke-width="2.8" stroke-linejoin="round"/><path d="M67 45Q100 36 133 45L135 55Q100 46 65 55Z" fill="url(#accSky)" stroke="#7FB6E2" stroke-width="2.4" stroke-linejoin="round"/><path d="M64 54Q100 45 136 54Q129 66 100 64Q71 66 64 54Z" fill="url(#accSky)" stroke="#74ACDC" stroke-width="2.4" stroke-linejoin="round"/><circle cx="100" cy="30" r="8" fill="url(#accGold)" stroke="#F6B257" stroke-width="2"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M77 33q2-10 12-14" stroke-width="4.5"/><path d="M75 57q11-5 25-5" stroke-width="3" opacity="0.8"/></g><circle cx="97.5" cy="27.5" r="2.2" fill="#fff"/>'},
-    {id:'glasses', name:'墨鏡', price:150, svg:'<g fill="url(#accLens)" stroke="#9A5A4A" stroke-width="2.8"><rect x="66" y="126" width="30" height="23" rx="11.5"/><rect x="104" y="126" width="30" height="23" rx="11.5"/></g><path d="M96 135q4-4 8 0M66 135l-14-5M134 135l14-5" fill="none" stroke="#9A5A4A" stroke-width="2.8" stroke-linecap="round"/><path d="M72 133q3-4 10-3.5M110 133q3-4 10-3.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/><g fill="#fff" opacity="0.75"><circle cx="90" cy="143" r="1.8"/><circle cx="128" cy="143" r="1.8"/></g>'},
-    {id:'ring', name:'游泳圈', price:250,
+    {id:'bow', name:'蝴蝶結', price:100, svg:'<g transform="translate(133 50) rotate(22)" stroke="#F5858C" stroke-width="2.6" stroke-linejoin="round" fill="url(#accPink)"><path d="M-3 0C-11-17-29-19-29-4C-29 13-13 17-3 3Z"/><path d="M3 0C11-17 29-19 29-4C29 13 13 17 3 3Z"/><circle r="7.5"/></g><g transform="translate(133 50) rotate(22)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity="0.9"><path d="M-23-7q3-6 10-5M13-12q7-1 9 5M-3-3h0.1"/></g>'},
+    {id:'cap', name:'船長帽', price:200, svg:'<path d="M69 48C66 27 80 13 100 13S134 27 131 48Z" fill="url(#accCream)" stroke="#FBAE96" stroke-width="2.8" stroke-linejoin="round"/><path d="M67 45Q100 36 133 45L135 55Q100 46 65 55Z" fill="url(#accSky)" stroke="#7FB6E2" stroke-width="2.4" stroke-linejoin="round"/><path d="M64 54Q100 45 136 54Q129 66 100 64Q71 66 64 54Z" fill="url(#accSky)" stroke="#74ACDC" stroke-width="2.4" stroke-linejoin="round"/><circle cx="100" cy="30" r="8" fill="url(#accGold)" stroke="#F6B257" stroke-width="2"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M77 33q2-10 12-14" stroke-width="4.5"/><path d="M75 57q11-5 25-5" stroke-width="3" opacity="0.8"/></g><circle cx="97.5" cy="27.5" r="2.2" fill="#fff"/>'},
+    {id:'glasses', name:'墨鏡', price:350, svg:'<g fill="url(#accLens)" stroke="#9A5A4A" stroke-width="2.8"><rect x="66" y="126" width="30" height="23" rx="11.5"/><rect x="104" y="126" width="30" height="23" rx="11.5"/></g><path d="M96 135q4-4 8 0M66 135l-14-5M134 135l14-5" fill="none" stroke="#9A5A4A" stroke-width="2.8" stroke-linecap="round"/><path d="M72 133q3-4 10-3.5M110 133q3-4 10-3.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/><g fill="#fff" opacity="0.75"><circle cx="90" cy="143" r="1.8"/><circle cx="128" cy="143" r="1.8"/></g>'},
+    {id:'ring', name:'游泳圈', price:600,
       back:'<g fill="none"><path d="M42 154A58 14 0 0 1 158 154" stroke="#84B9E6" stroke-width="19"/><path d="M42 154A58 14 0 0 1 158 154" stroke="url(#accFoam)" stroke-width="14.5"/><path d="M42 154A58 14 0 0 1 158 154" stroke="url(#accSky)" stroke-width="14.5" pathLength="100" stroke-dasharray="0 12 15 46 15 12"/></g>',
       svg:'<g fill="none"><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="#84B9E6" stroke-width="19"/><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="url(#accFoam)" stroke-width="14.5"/><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="url(#accSky)" stroke-width="14.5" pathLength="100" stroke-dasharray="0 17 18 30 18 17"/><path d="M44 151A56 16 0 0 0 156 151" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.95" pathLength="100" stroke-dasharray="11 6 1 82" stroke-dashoffset="-6"/></g>'},
-    {id:'crown', name:'皇冠', price:500, svg:'<path d="M73 50C70 40 68 31 68 23q0-5 4-2l14 11 10-17q4-5 8 0l10 17 14-11q4-3 4 2c0 8-2 17-5 27Q100 43 73 50Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.8" stroke-linejoin="round"/><path d="M72 48q28-8 56 0l-1 8q-27-7-54 0Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.4" stroke-linejoin="round"/><g fill="url(#accPink)" stroke="#F5858C" stroke-width="1.4"><circle cx="69" cy="20" r="4.6"/><circle cx="100" cy="11" r="5"/><circle cx="131" cy="20" r="4.6"/><circle cx="100" cy="37" r="5.8"/></g><g fill="#fff"><circle cx="98" cy="35" r="2"/><circle cx="98.5" cy="9.5" r="1.6"/></g><path d="M77 33q1 7 3 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/>'},
+    {id:'crown', name:'皇冠', price:1000, svg:'<path d="M73 50C70 40 68 31 68 23q0-5 4-2l14 11 10-17q4-5 8 0l10 17 14-11q4-3 4 2c0 8-2 17-5 27Q100 43 73 50Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.8" stroke-linejoin="round"/><path d="M72 48q28-8 56 0l-1 8q-27-7-54 0Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.4" stroke-linejoin="round"/><g fill="url(#accPink)" stroke="#F5858C" stroke-width="1.4"><circle cx="69" cy="20" r="4.6"/><circle cx="100" cy="11" r="5"/><circle cx="131" cy="20" r="4.6"/><circle cx="100" cy="37" r="5.8"/></g><g fill="#fff"><circle cx="98" cy="35" r="2"/><circle cx="98.5" cy="9.5" r="1.6"/></g><path d="M77 33q1 7 3 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/>'},
   ];
   const SHELL_SVG = '<svg viewBox="0 0 48 48"><path d="M16 39h16l3 6H13Z" fill="url(#shellFill)" stroke="#F99C87" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 22C3 15 7 12 11 13C11 7 17 5 20 9C21 4 27 4 28 9C31 5 37 7 37 13C41 12 45 15 43 22C40 33 33 41 24 41S8 33 5 22Z" fill="url(#shellFill)" stroke="#F99C87" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 36V14M19 35L13 18M29 35l6-17M15 32L9 23M33 32l6-9" stroke="#FCAE98" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M11 19q2-6 8-7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
   // soft gradients for the sea creatures and stars, same painting style as the squid
@@ -2138,7 +2059,7 @@
   function loadGame(){
     let g=null;
     try{ g = JSON.parse(localStorage.getItem(GAME_KEY)||'null'); }catch(e){}
-    return Object.assign({spent:0, owned:[], equipped:null, coupons:[], rewards:DEFAULT_REWARDS.slice(), voice:true, sfx:true}, g||{});
+    return Object.assign({spent:0, owned:[], equipped:null, coupons:[], claimed:[], rewards:DEFAULT_REWARDS.slice(), voice:true, sfx:true}, g||{});
   }
   let game = loadGame();
   function saveGame(){
@@ -2173,21 +2094,65 @@
     days.forEach(d=>{ run = (prev!=null && d-prev<=3) ? run+1 : 1; best=Math.max(best,run); prev=d; });
     return {current: prev!=null && dayNum(Date.now())-prev<=3 ? run : 0, best};
   }
+  /* ---- money chest: every CHEST_SHELLS shells ever earned is worth CHEST_MONEY ---- */
+  const CHEST_SHELLS = 1500, CHEST_MONEY = 1000, CHEST_DAY_MAX = 60;
+  // lifetime shells, not the spendable balance: buying a costume never pushes the chest away
+  function chestTotal(list){
+    const days = {};
+    list.forEach(s=>{ const d=dayNum(s.startedAt); days[d]=(days[d]||0)+shellsOf(s); });
+    return Object.values(days).reduce((a,n)=>a+Math.min(CHEST_DAY_MAX, n), 0);
+  }
+  function chestInfo(list){
+    const total = chestTotal(list), claimed = game.claimed.length;
+    const ready = Math.max(0, Math.floor(total/CHEST_SHELLS) - claimed);
+    const into = Math.max(0, total - claimed*CHEST_SHELLS);
+    return {total, claimed, ready, left: Math.max(0, CHEST_SHELLS-into), pct: Math.min(1, into/CHEST_SHELLS)};
+  }
+
+  /* ---- small chests every 5 km where two stations are far apart ---- */
+  const LAP_KM = STATIONS[STATIONS.length-1][1], MID_SHELLS = 5;
+  const midsBetween = (a, b) => { const out=[]; for(let k=a+5; k<b; k+=5) out.push(k); return out; };
+  const MID_KMS = STATIONS.slice(1).flatMap(([,b], i)=>midsBetween(STATIONS[i][1], b));
+  const midCount = km => Math.floor(km/LAP_KM)*MID_KMS.length + MID_KMS.filter(k=>k<=km%LAP_KM).length;
+
+  /* ---- medals (three levels) and one-off badges ---- */
+  const TIER_NAMES = ['銅牌','銀牌','金牌'];
+  const weeksOfThree = q => { const c={}; q.forEach(s=>{ const w=weekNum(s.startedAt); c[w]=(c[w]||0)+1; }); return Object.values(c).filter(n=>n>=3).length; };
+  const MEDALS = [
+    {id:'km', name:'航海里程', tiers:[10,50,100], unit:'公里', desc:n=>`累積游 ${n} 公里`, val:q=>totalKm(q)},
+    {id:'times', name:'出航次數', tiers:[10,50,100], unit:'次', desc:n=>`運動 ${n} 次`, val:q=>q.length},
+    {id:'long', name:'耐力王', tiers:[30,45,60], unit:'分鐘', desc:n=>`一次走滿 ${n} 分鐘`, val:q=>q.reduce((a,s)=>Math.max(a, s.durationSec||0), 0)/60},
+    {id:'hours', name:'航行時數', tiers:[10,30,60], unit:'小時', desc:n=>`累積走 ${n} 小時`, val:q=>q.reduce((a,s)=>a+(s.durationSec||0), 0)/3600},
+    {id:'streak', name:'連續出航', tiers:[7,14,30], unit:'次', desc:n=>`連續出航 ${n} 次`, val:q=>streaks(q).best},
+    {id:'week', name:'熱血一週', tiers:[1,4,12], unit:'週', desc:n=>`${n} 週走滿 3 次`, val:q=>weeksOfThree(q)},
+  ];
   const BADGES = [
     {id:'first', name:'初次出航', desc:'走完第一次', test:q=>q.length>=1},
-    {id:'ten', name:'見習水手', desc:'運動 10 次', test:q=>q.length>=10},
-    {id:'fifty', name:'老船長', desc:'運動 50 次', test:q=>q.length>=50},
-    {id:'km10', name:'10 公里', desc:'累積游 10 公里', test:q=>totalKm(q)>=10},
-    {id:'km50', name:'50 公里', desc:'累積游 50 公里', test:q=>totalKm(q)>=50},
-    {id:'km100', name:'100 公里', desc:'累積游 100 公里', test:q=>totalKm(q)>=100},
-    {id:'long', name:'耐力王', desc:'一次走滿 30 分鐘', test:q=>q.some(s=>s.durationSec>=1800)},
     {id:'climb', name:'爬坡高手', desc:'爬到坡度 15%', test:q=>q.some(s=>(s.samples||[]).some(p=>p.incline>=15))},
     {id:'early', name:'早起花枝', desc:'早上 8 點前出發', test:q=>q.some(s=>new Date(s.startedAt).getHours()<8)},
     {id:'night', name:'夜游花枝', desc:'晚上 9 點後出發', test:q=>q.some(s=>new Date(s.startedAt).getHours()>=21)},
-    {id:'week3', name:'一週三次', desc:'同一週走 3 次', test:q=>{ const c={}; return q.some(s=>{ const w=weekNum(s.startedAt); c[w]=(c[w]||0)+1; return c[w]>=3; }); }},
-    {id:'streak7', name:'七次不斷', desc:'連續出航 7 次', test:q=>streaks(q).best>=7},
   ];
-  const earnedBadges = list => { const q=qualifying(list); return BADGES.filter(b=>b.test(q)).map(b=>b.id); };
+  const tierOf = (b, q) => { const v=b.val(q); return b.tiers.filter(n=>v>=n).length; };
+  const earnedBadges = list => { const q=qualifying(list); return BADGES.filter(b=>b.test(q)).map(b=>b.id).concat(MEDALS.flatMap(b=>b.tiers.slice(0, tierOf(b,q)).map((n,i)=>`${b.id}:${i}`))); };
+  function badgeName(id){
+    const [key, tier] = id.split(':');
+    if(tier===undefined){ const b=BADGES.find(x=>x.id===key); return b ? b.name : ''; }
+    const m=MEDALS.find(x=>x.id===key); return m ? `${m.name} ${TIER_NAMES[tier]}` : '';
+  }
+  function medalHTML(b, q){
+    const v=b.val(q), t=tierOf(b,q), shown=b.tiers[Math.max(0,t-1)], next=b.tiers[t];
+    const fill = t ? `url(#st-${['bronze','silver','gold'][t-1]})` : '#EDE5D8';
+    const edge = t ? ['#B0673C','#8C9BB0','#D9932F'][t-1] : '#CDBFAB';
+    const svg = `<svg viewBox="0 0 60 64"><path d="M16 2h11l6 18-12 4ZM44 2H33l-6 18 12 4Z" fill="#FF9C93" opacity="${t?1:.35}"/><circle cx="30" cy="40" r="21" fill="${fill}" stroke="${edge}" stroke-width="3"/><circle cx="30" cy="40" r="15" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><text x="30" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#6B4A2A">${shown}</text></svg>`;
+    let todo = '金牌到手！';
+    if(next!==undefined){
+      const verb = (t?'升':'拿')+TIER_NAMES[t];
+      if(b.id==='long') todo = `一次走 ${next} 分鐘${verb}`;
+      else if(b.id==='streak') todo = `連續 ${next} 次${verb}`;
+      else todo = `再 ${b.unit==='公里' ? (next-v).toFixed(1) : Math.ceil(next-v)} ${b.unit}${verb}`;
+    }
+    return `<div class="medal ${t?'on':''}">${svg}<b>${b.name}</b><small>${b.desc(shown)}</small><div class="mbar"><i style="width:${Math.round(Math.min(1, next?v/next:1)*100)}%"></i></div><small class="nx">${todo}</small></div>`;
+  }
 
   /* ---- stars and shells, worked out once when a workout is saved ---- */
   function goalReached(s){
@@ -2208,8 +2173,10 @@
     const kmBefore = totalKm(before), kmAfter = kmBefore + (s.distanceKm||0);
     s.unlocked = [];
     for(let n=reachedCount(kmBefore)+1; n<=reachedCount(kmAfter); n++) s.unlocked.push(stationName(n));
-    s.shellParts = {walk:Math.floor(s.durationSec/60), bonus: counted && s.completed ? 5 : 0, station: s.unlocked.length*10};
-    s.shells = s.shellParts.walk + s.shellParts.bonus + s.shellParts.station;
+    s.shellParts = {walk:Math.floor(s.durationSec/60), bonus: counted && s.completed ? 5 : 0, station: s.unlocked.length*10,
+      chest: (midCount(kmAfter)-midCount(kmBefore))*MID_SHELLS};
+    s.shells = s.shellParts.walk + s.shellParts.bonus + s.shellParts.station + s.shellParts.chest;
+    s.chestOpened = Math.floor(chestTotal(before.concat([s]))/CHEST_SHELLS) > Math.floor(chestTotal(before)/CHEST_SHELLS);
     const had = earnedBadges(before);
     s.newBadges = earnedBadges(before.concat([s])).filter(id=>!had.includes(id));
     s.records = [];
@@ -2248,6 +2215,55 @@
     $('gameAccBack').innerHTML = accessoryHTML(game.equipped, 'back');
     $('gameAcc').innerHTML = accessoryHTML(game.equipped);
   }
+
+  /* ---- station stickers and chests, painted like the squid: soft gradients, same-hue rims, no dark lines ---- */
+  const STICKER_DEFS = [['st-sky','#E3F7FB','#9AD9E8'], ['st-deep','#BDEBF2','#63BDD8'], ['st-water','#8FD6EA','#4FA9CC'],
+      ['st-sand','#FFEBD3','#F3BE8F'], ['st-shell','#FFF4EC','#FFB9A2'], ['st-white','#FFFFFF','#F0DFD6'], ['st-red','#FF9C93','#EF6A6A'],
+      ['st-lamp','#FFF6C9','#FFCE5E'], ['st-dolph','#A9D3F5','#5E97CF'], ['st-belly','#FFFFFF','#D8ECFA'], ['st-clam','#E9DCFF','#B59BEA'],
+      ['st-pearl','#FFFFFF','#F4D9E8'], ['st-wood','#FFDDB0','#D98E55'], ['st-gold','#FFF2BC','#F7B84A'], ['st-silver','#FAFCFF','#B4C0D0'],
+      ['st-bronze','#FFDCC0','#D18A5C'], ['st-jelly','#FFE0F4','#D393EA'], ['st-leaf','#C4F0C0','#55B874'], ['st-rock','#C9B8A8','#8D7767'],
+      ['st-tail','#A6EBDD','#3FAE9E'], ['st-dusk','#FFD9C9','#B9A4E6'], ['st-night','#1E3466','#3F6FA3']]
+    .map(([id,top,bottom])=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>`).join('');
+  const bgRect = id => `<rect width="100" height="100" fill="url(#${id})"/>`;
+  const waveLine = y => `<path d="M-4 ${y}q14-8 27 0t27 0t27 0t27 0V104H-4Z" fill="url(#st-water)"/><path d="M-4 ${y+12}q14-7 27 0t27 0t27 0t27 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+  const STICKERS = {
+    '花枝灣': bgRect('st-sky') + waveLine(66)
+      + '<path d="M18 74Q50 50 82 74Z" fill="url(#st-sand)" stroke="#E6A877" stroke-width="2.4"/><path d="M48 64V24" stroke="#B9744A" stroke-width="3.4" stroke-linecap="round"/><path d="M50 25Q66 27 76 34Q63 37 50 43Z" fill="url(#st-red)" stroke="#E45F63" stroke-width="2.2" stroke-linejoin="round"/><circle cx="55" cy="31" r="2" fill="#fff"/>',
+    '貝殼沙灘': bgRect('st-sky')
+      + '<path d="M-4 66Q30 54 62 66T104 62V104H-4Z" fill="url(#st-sand)" stroke="#E6A877" stroke-width="2.4"/><g transform="translate(20 24) scale(1.15)" stroke="#F2917C" stroke-linejoin="round" stroke-linecap="round"><path d="M16 39h16l3 6H13Z" fill="url(#st-shell)" stroke-width="2.4"/><path d="M5 22C3 15 7 12 11 13C11 7 17 5 20 9C21 4 27 4 28 9C31 5 37 7 37 13C41 12 45 15 43 22C40 33 33 41 24 41S8 33 5 22Z" fill="url(#st-shell)" stroke-width="2.6"/><path d="M24 36V14M19 35L13 18M29 35l6-17M15 32L9 23M33 32l6-9" fill="none" stroke-width="2.2"/><circle cx="14" cy="16" r="2.4" fill="#fff" stroke="none"/></g><path d="M76 66l3.6 7.6 8.4 1-6.2 5.6 1.7 8.2-7.5-4.1-7.5 4.1 1.7-8.2-6.2-5.6 8.4-1Z" fill="url(#st-lamp)" stroke="#F2A24C" stroke-width="2.2" stroke-linejoin="round"/>',
+    '珊瑚礁': bgRect('st-deep')
+      + '<path d="M-4 82Q28 70 52 82T104 78V104H-4Z" fill="url(#st-sand)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M38 84V56M38 66L24 52V40M38 58L48 44V30M38 74L54 62" stroke="#E4607F" stroke-width="11"/><path d="M38 84V56M38 66L24 52V40M38 58L48 44V30M38 74L54 62" stroke="#FF9FAE" stroke-width="7"/><path d="M72 84V66M72 72L64 62M72 70L82 58" stroke="#F09A55" stroke-width="9"/><path d="M72 84V66M72 72L64 62M72 70L82 58" stroke="#FFC78C" stroke-width="5.4"/></g><path d="M62 30q9-10 19 0q-10 10-19 0ZM81 30l9-7v14Z" fill="url(#st-lamp)" stroke="#F2A24C" stroke-width="2" stroke-linejoin="round"/><circle cx="68" cy="28" r="2" fill="#6B4A2A"/>',
+    '海草森林': bgRect('st-deep')
+      + '<g fill="none" stroke-linecap="round"><path d="M26 92C14 74 36 64 24 46S30 24 28 18" stroke="#2F9F83" stroke-width="11"/><path d="M26 92C14 74 36 64 24 46S30 24 28 18" stroke="#7ED9BC" stroke-width="6"/><path d="M52 92C66 72 40 58 54 38S50 16 56 10" stroke="#2F9F83" stroke-width="12"/><path d="M52 92C66 72 40 58 54 38S50 16 56 10" stroke="#96E4C9" stroke-width="7"/><path d="M76 92C66 78 86 68 76 54S78 38 80 32" stroke="#2F9F83" stroke-width="10"/><path d="M76 92C66 78 86 68 76 54S78 38 80 32" stroke="#7ED9BC" stroke-width="5.4"/></g><path d="M-4 88Q30 80 55 88T104 85V104H-4Z" fill="url(#st-sand)"/><g fill="#fff" opacity=".85"><circle cx="70" cy="22" r="4"/><circle cx="39" cy="31" r="2.6"/><circle cx="68" cy="39" r="2"/></g>',
+    '燈塔島': bgRect('st-sky')
+      + '<path d="M50 29L2 14V44ZM50 29L98 14V44Z" fill="#FFF3B0" opacity=".75"/>' + waveLine(74)
+      + '<path d="M20 80Q50 62 80 80Z" fill="url(#st-sand)" stroke="#E6A877" stroke-width="2.4"/><path d="M40 75L44 36H56L60 75Z" fill="url(#st-white)" stroke="#D9A08C" stroke-width="2.4" stroke-linejoin="round"/><path d="M42.7 49H57.3L58.4 59H41.6Z" fill="url(#st-red)"/><rect x="43" y="23" width="14" height="13" rx="2" fill="url(#st-lamp)" stroke="#E9A441" stroke-width="2.2"/><path d="M40 24Q50 8 60 24Z" fill="url(#st-red)" stroke="#E45F63" stroke-width="2.2" stroke-linejoin="round"/><circle cx="47" cy="27" r="2" fill="#fff"/>',
+    '海豚灣': bgRect('st-sky')
+      + '<g transform="translate(2 -2) rotate(-6 50 45)"><path d="M90 47C83 46 79 44 76 39C71 30 61 27 53 28C51 20 45 15 36 14C40 19 42 25 41 32C32 37 26 45 23 55C19 52 12 52 7 56C13 58 17 61 19 63C18 68 19 73 22 77C26 72 28 68 28 63C32 58 38 55 45 54C48 54 51 54 54 55C53 60 50 65 45 68C54 69 61 63 63 55C69 53 74 51 77 50C81 50 87 49 90 47Z" fill="url(#st-dolph)" stroke="#4E86BF" stroke-width="2.4" stroke-linejoin="round"/><path d="M88 48C80 47 76 47 72 49C60 54 44 52 29 61C38 58 56 58 66 54C73 52 82 51 88 48Z" fill="url(#st-belly)"/><circle cx="71" cy="39" r="2.8" fill="#24415F"/><circle cx="72" cy="38" r="1" fill="#fff"/><circle cx="55" cy="33" r="2.2" fill="#fff" opacity=".9"/></g>'
+      + waveLine(76) + '<g fill="#fff"><circle cx="17" cy="74" r="2.6"/><circle cx="27" cy="69" r="1.8"/></g>',
+    '珍珠洞': bgRect('st-deep')
+      + '<path d="M-4 84Q28 74 52 84T104 80V104H-4Z" fill="url(#st-sand)"/><path d="M20 58C10 40 20 24 32 30C34 17 48 15 50 27C52 15 66 17 68 30C80 24 90 40 80 58Q50 70 20 58Z" fill="url(#st-clam)" stroke="#9A7FD6" stroke-width="2.6" stroke-linejoin="round"/><path d="M50 62V30M36 60L31 35M64 60l5-25" stroke="#A98FE0" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M17 62Q50 76 83 62C80 80 66 86 50 86S20 80 17 62Z" fill="url(#st-clam)" stroke="#9A7FD6" stroke-width="2.6" stroke-linejoin="round"/><circle cx="50" cy="62" r="13" fill="url(#st-pearl)" stroke="#D9A9C6" stroke-width="2"/><circle cx="45.5" cy="57.5" r="3.4" fill="#fff"/>',
+    '沉船遺跡': bgRect('st-deep')
+      + '<path d="M43 58L37 16M66 52L71 30" stroke="#B9744A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M39 21Q58 25 60 45L43 49Z" fill="url(#st-white)" stroke="#D9B7A0" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="35" r="3.6" fill="#8FCFE2"/><path d="M12 58L88 45Q86 66 74 76Q52 86 28 79Q17 71 12 58Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 63L84 51" stroke="#B96F3C" stroke-width="2" fill="none"/><g fill="url(#st-lamp)" stroke="#B96F3C" stroke-width="2"><circle cx="34" cy="70" r="4.6"/><circle cx="51" cy="68" r="4.6"/><circle cx="68" cy="65" r="4.6"/></g><path d="M-4 82Q28 72 55 82T104 78V104H-4Z" fill="url(#st-sand)"/><g transform="translate(-10 5)"><path d="M78 20q7-7 14 0q-7 7-14 0ZM92 20l6-5v10Z" fill="url(#st-lamp)" stroke="#F2A24C" stroke-width="1.6"/><circle cx="82" cy="19" r="1.5" fill="#6B4A2A"/></g><g fill="#fff" opacity=".85"><circle cx="18" cy="30" r="3"/><circle cx="23" cy="20" r="2"/></g>',
+    '水母花園': bgRect('st-clam')
+      + '<g stroke="#C07FDA" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M32 52q-6 10 1 18t-1 17M44 54q6 10-1 20t1 15M57 54q-6 10 1 20t-1 15M68 52q6 10-1 18t1 17"/></g><path d="M22 50C22 28 35 15 50 15S78 28 78 50Q71 57 64 50Q57 57 50 50Q43 57 36 50Q29 57 22 50Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="2.6" stroke-linejoin="round"/><g fill="#6B3B7A"><circle cx="42" cy="37" r="2.8"/><circle cx="58" cy="37" r="2.8"/></g><path d="M45 43q5 4 10 0" stroke="#6B3B7A" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#FF9FC0" opacity=".7"><circle cx="35" cy="43" r="3.4"/><circle cx="65" cy="43" r="3.4"/></g><circle cx="38" cy="25" r="3" fill="#fff" opacity=".9"/><g transform="translate(-6 -7)"><path d="M80 82q0-9 8-9t8 9q-8 3-16 0Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="1.8"/><path d="M84 85q-2 5 1 10M92 85q2 5-1 10" stroke="#C07FDA" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><path transform="translate(8 6)" d="M6 24q0-8 7-8t7 8q-7 3-14 0Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="1.6"/>',
+    '鯨魚海溝': bgRect('st-deep')
+      + '<path d="M-4 84Q14 70 26 80Q37 96 52 96Q66 96 76 83Q88 70 104 74V104H-4Z" fill="#3E7FA8"/><path d="M36 33C35 23 29 20 23 24M36 33C38 21 46 17 52 22" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="21" cy="30" r="2.2"/><circle cx="55" cy="28" r="2.2"/></g><path d="M10 57C10 41 25 33 43 34C61 35 70 45 77 49C78 41 84 35 93 34C92 40 88 43 87 47C91 48 96 51 97 57C90 55 84 55 80 58C74 71 60 77 42 77C23 77 10 70 10 57Z" fill="url(#st-dolph)" stroke="#4E86BF" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 63C22 70 44 72 60 68C68 66 76 62 80 58C74 71 60 77 42 77C26 77 14 72 12 63Z" fill="url(#st-belly)"/><circle cx="27" cy="54" r="3.2" fill="#24415F"/><circle cx="28.2" cy="52.8" r="1.1" fill="#fff"/><path d="M13 61Q22 67 34 64" stroke="#4E86BF" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45" cy="41" r="2.6" fill="#fff" opacity=".9"/>',
+    '海龜島': bgRect('st-sky') + waveLine(60)
+      + '<path d="M12 62Q38 42 68 62Z" fill="url(#st-sand)" stroke="#E6A877" stroke-width="2.4"/><path d="M38 56Q43 40 39 25" stroke="#B9744A" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="url(#st-leaf)" stroke="#3F9C5E" stroke-width="1.8" stroke-linejoin="round"><path d="M39 25Q27 17 15 27Q29 22 39 29Z"/><path d="M39 25Q52 13 65 21Q51 19 41 29Z"/><path d="M39 25Q31 9 19 10Q30 16 36 28Z"/><path d="M39 25Q46 9 60 8Q49 15 43 28Z"/></g><g transform="translate(-6 -6)"><g fill="url(#st-leaf)" stroke="#3F8E66" stroke-width="2" stroke-linejoin="round"><path d="M47 84q-9 9-17 8q5-9 12-11Z"/><path d="M70 85q4 10 13 10q-1-9-7-13Z"/><circle cx="84" cy="77" r="8"/><path d="M36 82Q39 62 58 62T80 82Q58 91 36 82Z"/></g><path d="M50 65l-4 15h24l-4-15M46 80l-5 4M70 80l5 4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round" opacity=".8"/><circle cx="87" cy="75" r="1.8" fill="#24503A"/><circle cx="47" cy="71" r="2" fill="#fff"/></g>',
+    '彩虹礁': bgRect('st-sky')
+      + '<g fill="none" stroke-width="5.6"><path d="M8 68A42 42 0 0 1 92 68" stroke="#FF9AA2"/><path d="M13.6 68A36.4 36.4 0 0 1 86.4 68" stroke="#FFC27A"/><path d="M19.2 68A30.8 30.8 0 0 1 80.8 68" stroke="#FFE58A"/><path d="M24.8 68A25.2 25.2 0 0 1 75.2 68" stroke="#A8E6A1"/><path d="M30.4 68A19.6 19.6 0 0 1 69.6 68" stroke="#9AD3F5"/><path d="M36 68A14 14 0 0 1 64 68" stroke="#C7B3F0"/></g>' + waveLine(66)
+      + '<path d="M2 100Q4 72 18 76Q22 62 32 72Q44 70 42 100Z" fill="url(#st-red)" stroke="#E4607F" stroke-width="2.2" stroke-linejoin="round"/><path d="M58 100Q60 76 70 80Q78 66 86 78Q98 74 98 100Z" fill="url(#st-gold)" stroke="#F09A55" stroke-width="2.2" stroke-linejoin="round"/><g fill="#fff"><circle cx="18" cy="84" r="2.6"/><circle cx="30" cy="80" r="1.8"/><circle cx="74" cy="86" r="2.6"/><circle cx="86" cy="84" r="1.8"/></g><path d="M44 90q6-6 12 0q-6 6-12 0ZM55 90l6-4v8Z" fill="url(#st-lamp)" stroke="#F2A24C" stroke-width="1.4"/>',
+    '寶藏洞': bgRect('st-rock')
+      + '<path d="M10 92C8 46 24 20 50 20S92 46 90 92Z" fill="#5A4538"/><ellipse cx="50" cy="70" rx="34" ry="20" fill="#FFD36B" opacity=".35"/><path d="M26 58Q26 42 50 42T74 58Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.4" transform="rotate(-9 50 52)"/><ellipse cx="50" cy="63" rx="24" ry="9" fill="url(#st-gold)" stroke="#D9932F" stroke-width="2"/><rect x="26" y="63" width="48" height="21" rx="4" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.6"/><path d="M36 63v21M64 63v21" stroke="url(#st-gold)" stroke-width="5"/><g fill="url(#st-gold)" stroke="#D9932F" stroke-width="1.6"><circle cx="20" cy="86" r="5.5"/><circle cx="30" cy="91" r="5.5"/><circle cx="79" cy="88" r="5.5"/><circle cx="42" cy="58" r="5"/><circle cx="56" cy="56" r="5"/></g><path d="M62 52l6 6-6 8-6-8Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="1.6" stroke-linejoin="round"/><path d="M-4 92Q30 84 55 92T104 88V104H-4Z" fill="url(#st-sand)"/><g fill="#fff"><circle cx="38" cy="55" r="1.8"/><circle cx="23" cy="83" r="1.6"/><circle cx="68" cy="34" r="1.6"/></g>',
+    '人魚港': bgRect('st-dusk') + waveLine(70)
+      + '<path d="M17 76V48" stroke="#B9744A" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="42" r="10" fill="#FFF3B0" opacity=".6"/><rect x="12" y="37" width="10" height="11" rx="3" fill="url(#st-lamp)" stroke="#E9A441" stroke-width="1.8"/><path d="M50 78C45 64 46 50 55 40C50 33 41 30 32 33C38 23 52 23 60 31C66 22 80 20 89 27C78 29 71 34 67 41C62 52 63 66 68 78Z" fill="url(#st-tail)" stroke="#2F9285" stroke-width="2.6" stroke-linejoin="round"/><path d="M54 52q5 4 10 0M51 62q6 4 13 0M52 71q6 4 12 0M40 31q8 1 14 6M80 27q-8 2-14 8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".75"/><path d="M34 80q9-10 16-4q8 6 18 0q9-6 16 4q-25 8-50 0Z" fill="url(#st-belly)"/><g fill="#fff"><circle cx="38" cy="68" r="2.4"/><circle cx="80" cy="66" r="2.8"/><circle cx="74" cy="58" r="1.8"/></g>',
+    '極光海': bgRect('st-night')
+      + '<path d="M-6 44C14 20 30 52 52 30S86 12 106 24V38C86 30 72 44 54 52S18 40 -6 62Z" fill="#7EF2C0" opacity=".55"/><path d="M-6 26C18 6 34 34 56 18S88 2 106 8V18C88 14 74 30 56 34S20 22 -6 40Z" fill="#C7A6FF" opacity=".55"/><g fill="#fff"><circle cx="16" cy="14" r="1.6"/><circle cx="42" cy="10" r="1.1"/><circle cx="74" cy="44" r="1.4"/><circle cx="88" cy="52" r="1.1"/><circle cx="28" cy="58" r="1.2"/></g><path d="M-4 72Q50 66 104 72V104H-4Z" fill="#24507F"/><path d="M14 82h26M56 88h30M30 94h22" stroke="#7EF2C0" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><path d="M52 72Q60 57 64 55Q67 55 70 61Q73 57 76 57Q80 59 86 72Z" fill="url(#st-belly)" stroke="#A9C8E8" stroke-width="2" stroke-linejoin="round"/>',
+  };
+  const CHEST_CLOSED = '<path d="M14 46Q14 20 50 20T86 46Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="46" width="72" height="36" rx="6" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="3"/><path d="M14 46H86M30 24V82M70 24V82" stroke="url(#st-gold)" stroke-width="6"/><rect x="41" y="40" width="18" height="20" rx="5" fill="url(#st-gold)" stroke="#D9932F" stroke-width="2.6"/><circle cx="50" cy="49" r="3" fill="#A8661E"/><g fill="#fff"><circle cx="24" cy="33" r="2.6"/><circle cx="46" cy="43" r="1.8"/></g>';
+  const CHEST_OPEN = '<circle cx="50" cy="48" r="44" fill="#FFE9A8" opacity=".55"/><path d="M14 34Q14 8 50 8T86 34Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="3" stroke-linejoin="round"/><path d="M30 12V34M70 12V34" stroke="url(#st-gold)" stroke-width="6"/><g fill="url(#st-gold)" stroke="#D9932F" stroke-width="2"><circle cx="30" cy="50" r="9"/><circle cx="70" cy="50" r="9"/><circle cx="43" cy="44" r="10"/><circle cx="59" cy="45" r="10"/><circle cx="51" cy="52" r="10"/></g><rect x="14" y="54" width="72" height="34" rx="6" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="3"/><path d="M30 54V88M70 54V88" stroke="url(#st-gold)" stroke-width="6"/><rect x="41" y="56" width="18" height="17" rx="5" fill="url(#st-gold)" stroke="#D9932F" stroke-width="2.6"/><g fill="#fff"><circle cx="40" cy="40" r="2.6"/><circle cx="67" cy="46" r="2"/><circle cx="12" cy="22" r="2.4"/><circle cx="90" cy="18" r="3"/></g>';
+  const sticker = name => `<span class="stk"><svg viewBox="0 0 100 100">${STICKERS[name]||''}</svg></span>`;
 
   /* ---- sounds and voice ---- */
   const SFX = { shell:[[1760,0,.09],[2350,.09,.16]], unlock:[[784,0,.18],[988,.15,.18],[1319,.3,.4]] };
@@ -2294,7 +2310,7 @@
     });
     $('coinPill').insertAdjacentHTML('afterbegin', SHELL_SVG);
     // the gradients live once in a zero-size (not display:none, which Safari won't paint from) svg
-    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ACC_DEFS}${SCENE_DEFS}</defs></svg>`);
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ACC_DEFS}${SCENE_DEFS}${STICKER_DEFS}</defs></svg>`);
   }
   function setGameMode(on){
     document.body.classList.toggle('in-game', on);
@@ -2397,10 +2413,14 @@
     const parts = [`走路 ${p.walk}`];
     if(p.bonus) parts.push(`過關 ${p.bonus}`);
     if(p.station) parts.push(`新站 ${p.station}`);
+    if(p.chest) parts.push(`小寶箱 ${p.chest}`);
     let html = `<div class="row"><span>拿到貝殼</span><b>+${shellsOf(s)}<small>${parts.join('・')}</small></b></div>`;
     html += `<div class="row"><span>下一站</span><b>${m.next}，再 ${m.left.toFixed(1)} 公里</b></div><div class="mbar"><i style="width:${Math.round(m.pct*100)}%"></i></div>`;
-    (s.unlocked||[]).forEach(n=>{ html += `<div class="hl">解鎖新站：${n}！</div>`; });
-    (s.newBadges||[]).forEach(id=>{ const b=BADGES.find(x=>x.id===id); if(b) html += `<div class="hl">新徽章：${b.name}</div>`; });
+    const c = chestInfo(list);
+    html += c.ready ? `<div class="hl">${s.chestOpened?'寶箱開了！':'寶箱還沒領，'}首頁可以領 $${c.ready*CHEST_MONEY}</div>`
+      : `<div class="row"><span>$${CHEST_MONEY} 寶箱</span><b>再 ${c.left} 個貝殼</b></div>`;
+    (s.unlocked||[]).forEach(n=>{ html += `<div class="got">${sticker(n)}<div>解鎖新站：${n}！<small>收到一張新貼紙</small></div></div>`; });
+    (s.newBadges||[]).forEach(id=>{ const n=badgeName(id); if(n) html += `<div class="hl">新徽章：${n}</div>`; });
     (s.records||[]).forEach(t=>{ html += `<div class="hl">${t}</div>`; });
     $('resLines').innerHTML = html;
     prepareShareCard(s, m);
@@ -2478,6 +2498,71 @@
   }
 
   /* ---- home card and the squid's house ---- */
+  function renderChest(list){
+    const c=chestInfo(list), open=c.ready>0;
+    $('chestCard').classList.toggle('open', open);
+    $('chestCard').innerHTML = `<div class="chest-row"><div class="chest-pic"><svg viewBox="0 0 100 100">${open?CHEST_OPEN:CHEST_CLOSED}</svg></div><div class="chest-info">`
+      + (open ? `<b>寶箱開了！</b><p><strong>$${c.ready*CHEST_MONEY}</strong> 可以領了</p><button type="button" id="claimBtn">領到了</button>`
+        : `<b>$${CHEST_MONEY} 寶箱</b><p>再 <strong>${c.left}</strong> 個貝殼就打開</p><div class="mbar"><i style="width:${Math.round(c.pct*100)}%"></i></div>`)
+      + `</div></div><div class="chest-foot"><span>累積 ${c.total} 個</span><span>${c.claimed ? `已領 ${c.claimed} 次，共 $${c.claimed*CHEST_MONEY}` : '還沒領過'}</span></div>`
+      + `<div class="chest-note">每 ${CHEST_SHELLS} 個開一箱・一天最多算 ${CHEST_DAY_MAX} 個・買造型不扣進度</div>`;
+  }
+  async function onChestClick(e){
+    if(!e.target.closest('#claimBtn')) return;
+    if(chestInfo(await loadAllSessions()).ready<1) return;
+    alertCenter(`寶箱的 $${CHEST_MONEY} 拿到手了嗎？`, '拿到了', ()=>{ game.claimed.push({id:'m'+Date.now(), date:todayStr()}); saveGame(); sfx('unlock'); refreshHome(); });
+  }
+
+  // the sea map runs from the bottom (start) to the top; the stretch being swum is drawn longer
+  const MAP_W = 320, NODE_X = [70, 250];
+  function renderMap(km){
+    const m=mapInfo(km), cur=m.index, lapKm=km-m.laps*LAP_KM;
+    const ys=[]; let y=52;
+    for(let i=STATIONS.length-1;i>=0;i--){ ys[i]=y; if(i>0) y += (i-1===cur ? 170 : 98); }
+    const H=y+56;
+    const ends = i => [NODE_X[i%2], ys[i], NODE_X[(i+1)%2], ys[i+1], (ys[i]+ys[i+1])/2];
+    const curve = i => { const [,,x2,y2,ym]=ends(i); return `C${NODE_X[i%2]} ${ym} ${x2} ${ym} ${x2} ${y2}`; };
+    const path = (from, to) => { let d=`M${NODE_X[from%2]} ${ys[from]}`; for(let i=from;i<to;i++) d+=curve(i); return d; };
+    const at = (i, t) => { const [x1,y1,x2,y2,ym]=ends(i), u=1-t, a=u*u*u, b=3*u*u*t, c=3*u*t*t, e=t*t*t;
+      return [a*x1+b*x1+c*x2+e*x2, a*y1+b*ym+c*ym+e*y2]; };
+    const place = (x, y) => `left:${(x/MAP_W*100).toFixed(2)}%;top:${y.toFixed(0)}px`;
+    let svg = `<svg height="${H}" viewBox="0 0 ${MAP_W} ${H}" preserveAspectRatio="none" fill="none" stroke-linecap="round">`;
+    svg += `<path d="${path(cur, STATIONS.length-1)}" stroke="#fff" stroke-width="5" stroke-dasharray="2 13" opacity=".75"/>`;
+    const swum = [];
+    if(cur>0) swum.push([path(0, cur), '']);
+    if(m.pct>0) swum.push([path(cur, cur+1), `pathLength="100" stroke-dasharray="${(Math.min(.6, Math.max(.4, m.pct))*100).toFixed(1)} 100"`]);
+    swum.forEach(([d, attr])=>{ svg += `<path d="${d}" stroke="#FFB25C" stroke-width="8" ${attr}/>`; });
+    svg += '</svg>';
+    const nodes = STATIONS.map(([n,k], i)=>{
+      const state = i<=cur ? 'done' : m.laps ? 'seen' : i===cur+1 ? 'next' : 'locked';
+      const sub = i===cur+1 ? `${k} km・還差 ${(k-lapKm).toFixed(1)} 公里` : `${k} km`;
+      return `<button type="button" class="node ${state} ${i%2?'right':'left'}${m.laps && i<=cur?' gold':''}" style="${place(NODE_X[i%2], ys[i])}" data-st="${i}">${sticker(n)}${state==='next'?'<em>？</em>':''}<span class="lb"><b>${state==='locked'?'？？？':n}</b>${sub}</span></button>`;
+    }).join('');
+    const t = Math.min(.6, Math.max(.4, m.pct)), [sx, sy] = at(cur, t);
+    // small chests: the next one on this stretch, then all of those further on
+    let mids = '';
+    for(let i=cur;i<STATIONS.length-1;i++){
+      let list = midsBetween(STATIONS[i][1], STATIONS[i+1][1]);
+      if(i===cur) list = list.filter(k=>k>lapKm).slice(0,1);
+      list.forEach((k, j)=>{
+        const [x, y] = at(i, i===cur ? Math.min(.82, t+.24) : .2+.6*(j+1)/(list.length+1));
+        mids += `<div class="mid" style="${place(x, y)}"><svg viewBox="0 0 100 100">${CHEST_CLOSED}</svg>${i===cur?`<span>${k} km 小寶箱</span>`:''}</div>`;
+      });
+    }
+    const me = `<div class="me" style="${place(sx, sy)}"><span>你在這裡 ${lapKm.toFixed(1)} km</span><div class="squid-pic">${squidHTML('50', game.equipped)}</div></div>`;
+    $('mapList').style.height = H+'px';
+    $('mapList').innerHTML = svg + nodes + mids + me;
+    $('mapScroll').scrollTop = sy - $('mapScroll').clientHeight*0.55;
+  }
+  async function onMapClick(e){
+    const b=e.target.closest('.node'); if(!b) return;
+    const i=Number(b.dataset.st), [n,k]=STATIONS[i];
+    if(b.classList.contains('next') || b.classList.contains('locked')){ alertInline(`還沒到喔，這一圈游到 ${k} 公里就拿得到`, 3000); return; }
+    const o=document.createElement('div'); o.className='pic-overlay';
+    o.innerHTML=`${sticker(n)}<b>${n}</b><div>${k ? `游到 ${k} 公里收下的貼紙` : '出發的地方'}</div><button type="button" class="btn-primary">關閉</button>`;
+    o.querySelector('button').onclick=()=>o.remove();
+    document.body.appendChild(o);
+  }
   function renderHomeGame(list){
     const m=mapInfo(totalKm(list)), st=streaks(list);
     $('homeGameCard').innerHTML = `<div class="row"><b>下一站：${m.next}</b><small>還差 ${m.left.toFixed(1)} 公里</small></div><div class="mbar"><i style="width:${Math.round(m.pct*100)}%"></i></div><div class="row"><small>貝殼 ${shellBalance(list)}　連續出航 ${st.current} 次</small><small>花枝小屋 ›</small></div>`;
@@ -2495,11 +2580,9 @@
     }).join('');
     $('rewardList').innerHTML = game.rewards.map(r=>`<div class="reward-row"><span class="nm">${escapeHtml(r.name)}<br><small>${Number(r.price)||0} 貝殼</small></span><button type="button" data-redeem="${escapeHtml(r.id)}" ${bal<r.price?'disabled':''}>兌換</button><button type="button" class="x" data-del="${escapeHtml(r.id)}" aria-label="刪除這個獎勵">✕</button></div>`).join('') || '<div class="empty-note">還沒有設定獎勵</div>';
     $('couponList').innerHTML = game.coupons.length ? '<h2 style="margin:4px 0 2px;">我的獎勵券</h2>' + game.coupons.map(c=>`<div class="reward-row"><span class="nm">${escapeHtml(c.name)}<br><small>${escapeHtml(c.date)} 兌換</small></span><button type="button" data-used="${escapeHtml(c.id)}">用掉了</button></div>`).join('') : '';
-    $('mapList').innerHTML = STATIONS.map(([n,k],i)=>{
-      const state = i<=m.index ? 'done' : i===m.index+1 ? 'next' : 'locked';
-      return `<div class="station ${state}"><span class="dot">${state==='done'?'✓':i}</span><span class="nm">${state==='locked'?'？？？':n}</span><span class="km">${k} km</span></div>`;
-    }).join('') + (m.laps ? `<div class="station done"><span class="dot">${m.laps+1}</span><span class="nm">第 ${m.laps+1} 圈航行中</span><span></span></div>` : '');
-    const got = new Set(earnedBadges(list));
+    renderMap(km);
+    const q = qualifying(list), got = new Set(earnedBadges(list));
+    $('medalGrid').innerHTML = MEDALS.map(b=>medalHTML(b, q)).join('');
     $('badgeGrid').innerHTML = BADGES.map(b=>`<div class="badge-card ${got.has(b.id)?'on':''}"><div class="ic">${starSVG(got.has(b.id), '#DDD2C0', '#D2C5B1')}</div><b>${b.name}</b>${b.desc}</div>`).join('');
   }
   async function onShopClick(e){
@@ -2539,6 +2622,8 @@
     if(!game.equipped && g.equipped) game.equipped = g.equipped;
     const ids = new Set(game.coupons.map(c=>c.id));
     (Array.isArray(g.coupons)?g.coupons:[]).forEach(c=>{ if(c && !ids.has(c.id)) game.coupons.push(c); });
+    const paid = new Set(game.claimed.map(c=>c.id));
+    (Array.isArray(g.claimed)?g.claimed:[]).forEach(c=>{ if(c && !paid.has(c.id)) game.claimed.push(c); });
     if(Array.isArray(g.rewards) && g.rewards.length) game.rewards = g.rewards;
     saveGame();
   }
@@ -2560,6 +2645,8 @@
   $('homeGameCard').addEventListener('click', ()=>switchView('squid'));
   $('shareCardBtn').addEventListener('click', shareCard);
   $('shopGrid').addEventListener('click', onShopClick);
+  $('chestCard').addEventListener('click', onChestClick);
+  $('mapList').addEventListener('click', onMapClick);
   $('rewardList').addEventListener('click', onRewardClick);
   $('couponList').addEventListener('click', onRewardClick);
   $('rewardAddBtn').addEventListener('click', addReward);
@@ -2584,10 +2671,6 @@
       document.querySelectorAll('#groupToggle .seg-btn').forEach(x=>x.classList.toggle('active', x===b));
       renderProgramList();
     });
-  });
-
-  document.querySelectorAll('#goalTypeToggle .seg-btn').forEach(b=>{
-    b.addEventListener('click', ()=>setGoalTypeUI(b.dataset.val));
   });
 
   $('settingsBtn').addEventListener('click', openSettings);
