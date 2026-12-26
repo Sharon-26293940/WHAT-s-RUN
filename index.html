@@ -399,16 +399,23 @@
   .home-game b{font-size:15px;}
   .home-game small{color:var(--text-dim); font-size:12px;}
   /* ---- money chest (home) ---- */
-  .chest-card{padding:16px 18px 12px;}
+  .chest-card{padding:10px 16px; cursor:pointer;}
   .chest-card.open{box-shadow:0 0 0 3px var(--accent), 0 8px 24px rgba(255,138,61,.35);}
-  .chest-row{display:flex; align-items:center; gap:14px;}
-  .chest-pic{width:80px; height:80px; flex:none;}
+  .chest-row{display:flex; align-items:center; gap:12px;}
+  .chest-pic{width:46px; height:46px; flex:none;}
   .chest-pic svg{width:100%; height:100%;}
   .chest-info{flex:1; min-width:0;}
-  .chest-info b{display:block; font-size:22px;}
-  .chest-info p{margin:2px 0; font-size:15px; color:var(--text-dim);}
-  .chest-info strong{color:#C2621F; font-size:19px;}
-  .chest-info button{margin-top:6px; width:100%; padding:11px; border-radius:12px; background:var(--accent); color:#2E1400; font-weight:700; font-size:15px;}
+  .chest-line{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+  .chest-line b{font-size:16px;}
+  .chest-line span{font-size:13px; color:var(--text-dim);}
+  .chest-line strong{color:#C2621F; font-size:17px;}
+  .chest-info .mbar{margin:7px 0 2px;}
+  .chest-row button{flex:none; padding:10px 14px; border-radius:12px; background:var(--accent); color:#2E1400; font-weight:700; font-size:14px;}
+  .chest-arrow{flex:none; width:7px; height:7px; margin:0 2px 4px 0; border-right:2px solid var(--text-faint); border-bottom:2px solid var(--text-faint); transform:rotate(45deg); transition:transform .2s;}
+  .chest-card.open .chest-arrow{display:none;}
+  .chest-card.more .chest-arrow{transform:rotate(-135deg); margin-bottom:-4px;}
+  .chest-more{display:none;}
+  .chest-card.more .chest-more{display:block; animation:unfold .22s var(--ease-out);}
   .chest-foot{display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--text-dim); margin-top:8px;}
   .chest-note{font-size:11px; color:var(--text-faint); margin-top:3px;}
   /* ---- sea map and stickers ---- */
@@ -493,6 +500,67 @@
   .shop .tile.tall{padding:20px 0 16px;}
   .shop .tile.tall .squid-pic{width:62px; height:62px;}
   @media (prefers-reduced-motion: reduce){ .sea *, .stars svg, .house-stage .squid-pic{animation:none !important;} }
+
+  /* ---- 智慧菜單 ---- */
+  .coach-card{padding:12px 16px 14px;}
+  .coach-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;}
+  .coach-card .coach-head h2{margin:0; font-size:12.5px; font-weight:700;}
+  .coach-head button{font-size:12px; font-weight:600; color:var(--text-dim); background:var(--surface-2); border-radius:8px; padding:5px 11px;}
+  .coach-main{display:flex; align-items:center; gap:11px;}
+  .coach-main img{width:46px; height:46px; filter:drop-shadow(0 0 8px var(--halo, rgba(255,170,140,.55)));}
+  .coach-main b{display:block; font-size:17px;}
+  .coach-main small{display:block; font-size:12px; line-height:1.5; color:var(--text-dim);}
+  .coach-card .menu-curve{margin:7px 0 8px;}
+  .menu-curve{display:block; width:100%; height:auto; margin:4px 0 8px;}
+  .coach-chip{background:var(--surface-2); border-radius:10px; padding:7px 11px; font-size:12.5px; margin-bottom:6px;}
+  .coach-card .cta-start{padding:11px; margin:0; font-size:15px;}
+  .coach-more{width:100%;}
+  .wave-again{width:100%; padding:10px; margin-top:4px; font-size:13.5px;}
+  .mine-tag{display:inline-block; margin-left:6px; font-size:10px; font-weight:700; color:var(--teal); background:var(--teal-bg); border-radius:7px; padding:2px 7px; vertical-align:1px;}
+  .adjust .chg{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:13.5px; border-top:1px solid var(--border); padding:8px 0 2px;}
+  .adjust .chg small{font-size:11.5px; color:var(--text-dim); text-align:right;}
+  .adjust .ask{border:1.5px dashed var(--accent); border-radius:14px; padding:10px 12px; margin-top:10px; font-size:13px; line-height:1.6;}
+  .ask-row{display:flex; gap:8px; margin-top:8px;}
+  .ask-row button{flex:1; padding:10px 0; border-radius:11px; font-size:13px; font-weight:700; background:var(--surface-2); color:var(--text);}
+  .ask-row button.yes{background:var(--accent); color:#2E1400;}
+  .adjust .link-btn{display:block; margin:12px auto 0;}
+  .feel-card{background:var(--surface-2); border-radius:16px; padding:14px 12px; margin:0 0 16px; text-align:center;}
+  .feel-q{display:block; font-size:16px; margin-bottom:10px;}
+  .feel{display:flex; gap:8px;}
+  .feel button{flex:1; padding:13px 0; border-radius:12px; border:2px solid transparent; background:var(--surface); color:var(--text); font-size:14px; font-weight:700;}
+  .feel button.on{background:var(--accent-dim); border-color:var(--accent);}
+  .feel-card .coach-chip{background:var(--surface); margin:8px 0 0; text-align:left;}
+  .feel-next{margin-top:10px; background:var(--surface); border-radius:12px; padding:9px 11px; font-size:13.5px; text-align:left;}
+  .feel-next small{display:block; font-size:11.5px; color:var(--text-dim);}
+
+  /* ---- 按壓回饋與出現方式：只動位移／大小／透明度，都在 0.3 秒內 ---- */
+  :root{--ease-out:cubic-bezier(.22,1,.36,1);}
+  button, .program-item{transition:scale .15s var(--ease-out), background-color .2s, border-color .2s, opacity .2s;}
+  button:where(:active:not(:disabled)){scale:.95; transition-duration:.08s;}
+  .program-item:active, .cta-start:active, button.home-game:active{scale:.98; transition-duration:.08s;}
+  @keyframes bdIn{from{opacity:0}}
+  @keyframes dlgIn{from{opacity:0; scale:.94}}
+  @keyframes toastIn{from{opacity:0; translate:0 14px; scale:.97}}
+  @keyframes toastDown{from{opacity:0; translate:0 -14px; scale:.97}}
+  @keyframes sheetIn{from{opacity:.6; translate:0 45%}}
+  @keyframes unfold{from{opacity:0; translate:0 -8px}}
+  @keyframes draw{from{stroke-dashoffset:1}}
+  .modal-backdrop.open{animation:bdIn .2s var(--ease-out);}
+  .modal-backdrop.open .modal{animation:sheetIn .3s cubic-bezier(.32,.72,0,1);}
+  .pic-overlay{animation:bdIn .2s var(--ease-out);}
+  .pic-overlay img{animation:dlgIn .28s var(--ease-out);}
+  .enter{animation:unfold .22s var(--ease-out);}
+  .menu-curve.draw .now{stroke-dasharray:1; animation:draw .55s var(--ease-out);}
+  @media (prefers-reduced-motion: reduce){
+    button, .program-item{transition:none;}
+    button:where(:active:not(:disabled)), .program-item:active, .cta-start:active, button.home-game:active{scale:none;}
+    @keyframes dlgIn{from{opacity:0}}
+    @keyframes toastIn{from{opacity:0}}
+    @keyframes toastDown{from{opacity:0}}
+    @keyframes sheetIn{from{opacity:0}}
+    @keyframes unfold{from{opacity:0}}
+    .menu-curve.draw .now{animation:none;}
+  }
 </style>
 </head>
 <body>
@@ -511,6 +579,8 @@
   <section class="view" id="view-home">
     <div class="card chest-card" id="chestCard"></div>
 
+    <div class="card coach-card" id="coachCard"></div>
+
     <div class="card">
       <div class="month-summary">
         <div>
@@ -524,7 +594,7 @@
 
     <button type="button" class="home-game" id="homeGameCard"></button>
 
-    <button class="cta-start" id="goWorkoutBtn">開始運動</button>
+    <button type="button" class="btn-secondary coach-more" id="goWorkoutBtn">自己選菜單</button>
 
     <div class="card" style="margin-top:14px;">
       <h2>最近紀錄</h2>
@@ -553,6 +623,10 @@
       <div class="card">
         <h2>自由走</h2>
         <div id="freeWalkCard"></div>
+      </div>
+      <div class="card">
+        <h2>海浪菜單</h2>
+        <div id="waveCard"></div>
       </div>
       <div class="card">
         <h2>選擇菜單</h2>
@@ -630,6 +704,7 @@
           <div class="squid-pic" id="resSquid"></div>
           <div class="result-lines" id="resLines"></div>
         </div>
+        <div id="feelBox"></div>
         <h2 style="margin-bottom:12px;">本次運動</h2>
         <div class="summary-grid">
           <div class="stat-tile"><div class="top"><span class="badge-sm badge-color-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg></span><span class="l">時長</span></div><div class="v" id="sumDuration">--</div></div>
@@ -751,7 +826,7 @@
       <button class="btn-secondary" id="disconnectBtn" style="flex:1;">中斷藍牙連線</button>
       <button class="btn-primary" id="closeSettingsBtn" style="flex:1;">完成</button>
     </div>
-    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v9 · 花枝游泳版</div>
+    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v10 · 花枝游泳版</div>
   </div>
 </div>
 
@@ -1153,15 +1228,16 @@
     n.style.cssText='position:fixed;left:16px;right:16px;bottom:90px;background:#FCE2E1;color:#8A2320;border:1px solid #F5B8B5;padding:12px 14px;border-radius:12px;font-size:13px;z-index:99;word-break:break-word;box-shadow:0 6px 20px rgba(60,20,15,.12);';
     // on the game screen the bottom holds the speed buttons, so show notices up top instead
     if(document.body.classList.contains('in-game')){ n.style.bottom='auto'; n.style.top='calc(env(safe-area-inset-top, 0px) + 112px)'; }
+    n.style.animation=(document.body.classList.contains('in-game')?'toastDown':'toastIn')+' .3s cubic-bezier(.22,1,.36,1)';
     document.body.appendChild(n);
     setTimeout(()=>n.remove(), duration||6000);
   }
 
   function alertCenter(msg, actionLabel, actionFn){
     const backdrop=document.createElement('div');
-    backdrop.style.cssText='position:fixed;inset:0;background:rgba(30,20,10,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:28px;';
+    backdrop.style.cssText='position:fixed;inset:0;background:rgba(30,20,10,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:28px;animation:bdIn .2s;';
     const card=document.createElement('div');
-    card.style.cssText='background:#fff;border-radius:18px;padding:22px 20px;max-width:320px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.22);';
+    card.style.cssText='background:#fff;border-radius:18px;padding:22px 20px;max-width:320px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.22);animation:dlgIn .25s cubic-bezier(.22,1,.36,1);';
     const p=document.createElement('div');
     p.textContent=msg;
     p.style.cssText='font-size:15px;font-weight:700;color:#241D14;margin-bottom:16px;line-height:1.5;';
@@ -1521,7 +1597,7 @@
         <div class="field-note" id="freeGoalNote"></div>
       </div>` : ''}
     `;
-    $('freeWalkRow').addEventListener('click', ()=>{ selectedProgramId='free'; renderFreeWalkCard(); renderProgramList(); });
+    $('freeWalkRow').addEventListener('click', ()=>{ selectedProgramId='free'; renderFreeWalkCard(); renderProgramList(); renderWaveCard(); });
     if(isSel){
       document.querySelectorAll('#freeGoalTypeToggle .seg-btn').forEach(b=>{
         b.addEventListener('click', ()=>{ freeGoal.type=b.dataset.val; syncFreeGoalUI(); });
@@ -1630,9 +1706,11 @@
       const el=document.createElement('div');
       el.className='program-item'+(p.id===selectedProgramId?' selected':'');
       const meta = TYPE_META[p.type];
-      el.innerHTML = `<div class="radio"></div><div class="p-icon ${meta.badge}">${meta.icon}</div><div class="info" style="flex:1;"><div class="t">${p.name}</div><div class="d">${p.desc}</div><span class="spark ${meta.badge}">${programSparkline(p)}</span></div><div class="right-meta"><span class="type-tag ${meta.badge}">${meta.label}</span><span class="len">${fmtTime(p.totalSec)}</span></div>`;
-      el.addEventListener('click', ()=>{ selectedProgramId=p.id; renderProgramList(); renderFreeWalkCard(); });
+      const mine = personalize(p, allSessionsCache);
+      el.innerHTML = `<div class="radio"></div><div class="p-icon ${meta.badge}">${meta.icon}</div><div class="info" style="flex:1;"><div class="t">${p.name}${mine.personalized?'<span class="mine-tag">已照你調整</span>':''}</div><div class="d">${p.desc}</div><span class="spark ${meta.badge}">${programSparkline(mine)}</span></div><div class="right-meta"><span class="type-tag ${meta.badge}">${meta.label}</span><span class="len">${fmtTime(p.totalSec)}</span></div>`;
+      el.addEventListener('click', ()=>{ panelFresh = selectedProgramId!==p.id; selectedProgramId=p.id; renderProgramList(); renderFreeWalkCard(); renderWaveCard(); });
       host.appendChild(el);
+      if(p.id===selectedProgramId){ const panel=adjustPanel(p); if(panel){ if(panelFresh) panel.classList.add('enter'); host.appendChild(panel); } panelFresh=false; }
     });
   }
 
@@ -1640,7 +1718,9 @@
     if(!isConnected){ alertCenter('請先連接走步機才能開始運動', '去連線', connect); return; }
     if(!selectedProgramId){ alertCenter('請先選一個菜單或自由走'); return; }
     const isFree = selectedProgramId==='free';
-    const prog = isFree ? { id:'free', name:'自由走', segments:null } : PROGRAMS.find(p=>p.id===selectedProgramId);
+    const prog = isFree ? { id:'free', name:'自由走', segments:null }
+      : selectedProgramId==='wave' ? currentWave()
+      : personalize(PROGRAMS.find(p=>p.id===selectedProgramId), allSessionsCache);
     session = {
       id: uid(),
       date: todayStr(),
@@ -1653,6 +1733,8 @@
       samples: [],
       maxSpeed: 0,
       weightKg: getWeightKg(),
+      presses: [],
+      pauses: [],
     };
     segmentStartIdx=-1;
     rampGen++; rampStatus=null;
@@ -1713,6 +1795,7 @@
   async function togglePause(){
     if(!session) return;
     if(!isPaused){
+      (session.pauses = session.pauses||[]).push({t:walked()});
       isPaused=true;
       pauseStartedAt=Date.now();
       pausedTargetSpeed = manualSpeed;
@@ -1768,6 +1851,7 @@
   function autoPauseBeltStopped(){
     isPaused = true;
     pauseStartedAt = beltZeroSince || Date.now(); // the belt was already stopped from this moment
+    (session.pauses = session.pauses||[]).push({t:Math.round((pauseStartedAt-session.startedAt-session.pausedTotal)/1000), auto:true});
     pausedTargetSpeed = manualSpeed;
     pausedTargetIncline = manualIncline;
     cancelRamp();
@@ -1824,6 +1908,7 @@
     try{ await applyGameRewards(session); }catch(e){ console.warn('game rewards failed', e); }
 
     await saveSession(session);
+    coachPick = 0; waveNow = null;
     await refreshHome();
     await refreshHistory();
 
@@ -1846,6 +1931,7 @@
     $('sumSteps').textContent = s.steps!=null ? s.steps : '—';
     $('sumStepsLabel').textContent = stepsLabel(s);
     renderResult(s);
+    renderFeel(s);
     renderChart($('chartHost'), s.samples);
   }
 
@@ -1927,7 +2013,7 @@
     $('monthLabel').textContent = `${y}年${m+1}月`;
 
     renderCalendar(y,m,monthSessions);
-    try{ renderChest(allSessionsCache); renderHomeGame(allSessionsCache); }catch(e){ console.warn('home game card failed', e); }
+    try{ renderChest(allSessionsCache); renderHomeGame(allSessionsCache); renderCoachCard(); }catch(e){ console.warn('home game card failed', e); }
 
     const recentHost = $('recentList');
     if(!allSessionsCache.length){
@@ -2711,13 +2797,14 @@
     const c=chestInfo(list), open=c.ready>0;
     $('chestCard').classList.toggle('open', open);
     $('chestCard').innerHTML = `<div class="chest-row"><div class="chest-pic"><svg viewBox="0 0 100 100">${open?CHEST_OPEN:CHEST_CLOSED}</svg></div><div class="chest-info">`
-      + (open ? `<b>寶箱開了！</b><p><strong>$${c.ready*CHEST_MONEY}</strong> 可以領了</p><button type="button" id="claimBtn">領到了</button>`
-        : `<b>$${CHEST_MONEY} 寶箱</b><p>再 <strong>${c.left}</strong> 個貝殼就打開</p><div class="mbar"><i style="width:${Math.round(c.pct*100)}%"></i></div>`)
-      + `</div></div><div class="chest-foot"><span>累積 ${c.total} 個</span><span>${c.claimed ? `已領 ${c.claimed} 次，共 $${c.claimed*CHEST_MONEY}` : '還沒領過'}</span></div>`
-      + `<div class="chest-note">每 ${CHEST_SHELLS} 個開一箱・一天最多算 ${CHEST_DAY_MAX} 個・買造型不扣進度</div>`;
+      + (open ? `<div class="chest-line"><b>寶箱開了！</b></div><div class="chest-line"><span><strong>$${c.ready*CHEST_MONEY}</strong> 可以領了</span></div></div><button type="button" id="claimBtn">領到了</button>`
+        : `<div class="chest-line"><b>$${CHEST_MONEY} 寶箱</b><span>再 <strong>${c.left}</strong> 個貝殼</span></div><div class="mbar"><i style="width:${Math.round(c.pct*100)}%"></i></div></div>`)
+      + `<i class="chest-arrow" aria-hidden="true"></i></div><div class="chest-more"><div class="chest-foot"><span>累積 ${c.total} 個</span><span>${c.claimed ? `已領 ${c.claimed} 次，共 $${c.claimed*CHEST_MONEY}` : '還沒領過'}</span></div>`
+      + `<div class="chest-note">每 ${CHEST_SHELLS} 個開一箱・一天最多算 ${CHEST_DAY_MAX} 個・買造型不扣進度</div></div>`;
   }
   async function onChestClick(e){
-    if(!e.target.closest('#claimBtn')) return;
+    // a tap anywhere but the claim button shows or hides the details
+    if(!e.target.closest('#claimBtn')){ $('chestCard').classList.toggle('more'); return; }
     if(chestInfo(await loadAllSessions()).ready<1) return;
     alertCenter(`寶箱的 $${CHEST_MONEY} 拿到手了嗎？`, '拿到了', ()=>{ game.claimed.push({id:'m'+Date.now(), date:todayStr()}); saveGame(); sfx('unlock'); refreshHome(); });
   }
@@ -2888,12 +2975,506 @@
     saveGame();
   }
 
+  /* ============ 智慧菜單：依走路紀錄調整、推薦、海浪菜單 ============ */
+  // Everything is worked out on the phone from the saved records. The stored part is only the
+  // decisions the user made (reset / accepted or declined increases).
+  // Safety rules: nothing ever gets harder without a tap on the confirm button; speed stays
+  // within 1.3–5.3 and non-warm-up incline within 1–15, warm-up and cool-down are never touched.
+  const COACH_KEY = 'dd05_coach_v1';
+  const COACH_MAX_SPEED = 5.3, COACH_MIN_SPEED = 1.3;
+  function loadCoach(){
+    let c=null;
+    try{ c = JSON.parse(localStorage.getItem(COACH_KEY)||'null'); }catch(e){}
+    return Object.assign({reset:{}, up:{}, no:{}, waveMin:20}, c||{});
+  }
+  let coach = loadCoach();
+  var panelFresh = false; // 剛點開的調整面板才播展開動畫
+  function saveCoach(){ try{ localStorage.setItem(COACH_KEY, JSON.stringify(coach)); }catch(e){} }
+
+  const isAdjustable = seg => !/暖身|緩和/.test(seg.label);
+  const isRestSeg = seg => /恢復|平緩|喘息|退潮/.test(seg.label);
+  const round1 = v => Math.round(v*10)/10;
+  const coachMedian = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
+  const countedRuns = list => list.filter(s=>(s.durationSec||0)>=MIN_COUNT_SEC && (!s.program || Array.isArray(s.program.segments))).sort((a,b)=>b.startedAt-a.startedAt);
+  const programRuns = (id, list) => countedRuns(list).filter(s=>s.program && s.program.id===id && s.startedAt>(coach.reset[id]||0));
+  // same rule as finishSession: stopping during the last (cool-down) segment still counts as finished
+  const endedEarly = r => !!(r.program && r.program.segments) && !r.completed && r.durationSec < r.program.totalSec - r.program.segments[r.program.segments.length-1].duration;
+  const segStarts = segs => { let t=0; return segs.map(s=>{ const a=t; t+=s.duration; return a; }); };
+  // how long the app itself needs to move from one segment's target to the next one's
+  function rampSeconds(prev, seg){
+    if(!prev) return 15;
+    const ds = Math.abs(seg.speed-prev.speed), di = Math.abs(seg.incline-prev.incline);
+    return (ds>=0.05 ? 4+ds*15 : 0) + (di ? 4+di*1.5 : 0) + 10;
+  }
+
+  // What one workout says about each part of its menu.
+  // press = the user's own +/- taps (clear intent, acts at once)
+  // guess = the belt ran clearly below plan with no tap (old records, or the machine's own buttons)
+  function runSignals(run){
+    const segs = run.program.segments, starts = segStarts(segs), out = {};
+    const get = label => out[label] || (out[label] = {ds:0, di:0, gs:0, gi:0, hs:0, hi:0, minus:0, plus:0, imin:0, iplus:0});
+    const presses = run.presses || [];
+    segs.forEach((seg, i)=>{
+      if(!isAdjustable(seg)) return;
+      const mine = presses.filter(p=>p.i===i);
+      if(mine.length){
+        const o = get(seg.label);
+        ['s','i'].forEach(k=>{
+          const ps = mine.filter(p=>p.k===k);
+          if(!ps.length) return;
+          const minus = ps.filter(p=>p.d<0).length, plus = ps.length-minus, last = ps[ps.length-1].v;
+          if(k==='s'){
+            o.minus += minus; o.plus += plus;
+            if(minus>plus && last<seg.speed-0.05) o.ds = Math.min(o.ds, -Math.min(0.3, round1(seg.speed-last)));
+            if(plus>minus && last>seg.speed+0.05) o.hs = Math.max(o.hs, Math.min(0.3, round1(last-seg.speed)));
+          }else{
+            o.imin += minus; o.iplus += plus;
+            if(minus>plus && last<seg.incline-0.5) o.di = Math.min(o.di, -Math.min(2, Math.round(seg.incline-last)));
+            if(plus>minus && last>seg.incline+0.5) o.hi = Math.max(o.hi, Math.min(2, Math.round(last-seg.incline)));
+          }
+        });
+        return; // a tap stops the ramp, so what the belt did afterwards says nothing more
+      }
+      const from = starts[i] + rampSeconds(segs[i-1], seg), to = starts[i] + seg.duration;
+      const smp = (run.samples||[]).filter(p=>p.t>from && p.t<=to && p.speed>=0.5
+        && !(run.pauses||[]).some(z=>p.t>=z.t && p.t<=z.t+60));
+      if(smp.length<3) return;
+      const o = get(seg.label);
+      const slow = seg.speed - coachMedian(smp.map(p=>p.speed));
+      if(slow>=0.25) o.gs = Math.min(o.gs, -Math.min(0.3, round1(slow)));
+      const inc = coachMedian(smp.filter(p=>p.incline!=null).map(p=>p.incline));
+      if(inc!=null && seg.incline-inc>=1) o.gi = Math.min(o.gi, -Math.min(2, Math.round(seg.incline-inc)));
+    });
+    return out;
+  }
+
+  // limits relative to the original menu
+  const fitSpeed = (seg, ds) => ds ? round1(Math.max(COACH_MIN_SPEED, Math.min(Math.max(COACH_MAX_SPEED, seg.speed), seg.speed + Math.max(-1, Math.min(0.5, ds))))) : seg.speed;
+  const fitIncline = (seg, di) => di && seg.incline>=1 ? Math.round(Math.max(1, Math.min(15, seg.incline + Math.max(-6, Math.min(3, di))))) : seg.incline;
+
+  // {label: {ds, di, why}} = how far this person's version is from the original menu
+  function offsetsFor(base, list){
+    const runs = programRuns(base.id, list), out = {};
+    if(!runs.length) return out;
+    const latest = runs[0];
+    const recent = runs.slice(0,3).map(runSignals);
+    base.segments.filter(isAdjustable).forEach(bseg=>{
+      if(out[bseg.label]) return;
+      const planned = latest.program.segments.find(s=>s.label===bseg.label);
+      const was = planned && planned.base || planned;
+      let ds = planned ? round1(planned.speed - was.speed) : 0;
+      let di = planned ? Math.round(planned.incline - was.incline) : 0;
+      let why = planned && planned.why || '';
+      const sig = recent[0][bseg.label];
+      let dS=0, dI=0, note='';
+      if(sig){
+        if(sig.ds<0 || sig.di<0){ dS=sig.ds; dI=sig.di; note='你上次自己調慢／調低'; }
+        // a guess from the belt alone needs to show up twice in the last three tries
+        const again = k => recent.slice(1).some(r=>r[bseg.label] && (r[bseg.label][k]<0 || r[bseg.label][k==='gs'?'ds':'di']<0));
+        if(sig.gs<0 && again('gs')){ dS=Math.min(dS, sig.gs); note=note||'最近幾次都走不到這麼快'; }
+        if(sig.gi<0 && again('gi')){ dI=Math.min(dI, sig.gi); note=note||'最近幾次坡度都比菜單低'; }
+      }
+      if(latest.feel==='hard'){ dS=Math.min(dS, -0.2); dI=Math.min(dI, -1); note = note || '上次你覺得太累'; }
+      if(dS || dI){ ds = round1(ds+dS); di += dI; why = note; }
+      (coach.up[base.id]||[]).filter(u=>u.label===bseg.label && u.at>latest.startedAt).forEach(u=>{ ds=round1(ds+(u.ds||0)); di+=(u.di||0); why='你答應加一點'; });
+      ds = round1(fitSpeed(bseg, ds) - bseg.speed);
+      di = fitIncline(bseg, di) - bseg.incline;
+      if(ds || di) out[bseg.label] = {ds, di, why};
+    });
+    return out;
+  }
+
+  // a slip in here must never stop a workout from starting: fall back to the original menu
+  function personalize(base, list){
+    try{ return adjusted(base, list); }catch(e){ console.warn('coach failed', e); return base; }
+  }
+  function adjusted(base, list){
+    const off = offsetsFor(base, list);
+    if(!Object.keys(off).length) return base;
+    const segments = base.segments.map(seg=>{
+      const o = off[seg.label];
+      if(!o || !isAdjustable(seg)) return seg;
+      const speed = fitSpeed(seg, o.ds), incline = fitIncline(seg, o.di);
+      if(speed===seg.speed && incline===seg.incline) return seg;
+      return Object.assign({}, seg, {speed, incline, why:o.why, base:{speed:seg.speed, incline:seg.incline}});
+    });
+    return Object.assign({}, base, {segments, personalized:segments.some(s=>s.base)});
+  }
+
+  // Offer (never apply) a small step up.
+  function suggestionFor(base, list){
+    const runs = programRuns(base.id, list);
+    if(!runs.length) return null;
+    const latest = runs[0];
+    if(coach.no[base.id]!=null && runs.length < coach.no[base.id]+5) return null;
+    if((coach.up[base.id]||[]).some(u=>u.at>latest.startedAt)) return null;
+    if(latest.feel==='hard') return null;
+    const mine = personalize(base, list).segments;
+    const cur = label => mine.find(s=>s.label===label);
+    const make = (label, ds, di, reason) => {
+      const b = base.segments.find(s=>s.label===label), c = cur(label);
+      if(!b || !c) return null;
+      const speed = fitSpeed(b, round1(c.speed-b.speed+ds)), incline = fitIncline(b, c.incline-b.incline+di);
+      if(speed<=c.speed && incline<=c.incline) return null;
+      return {label, ds: round1(speed-c.speed), di: incline-c.incline, from:c, to:{speed, incline}, reason};
+    };
+    const sig = runSignals(latest);
+    for(const label of Object.keys(sig)){
+      const g = sig[label], seg = base.segments.find(s=>s.label===label);
+      if(!seg || isRestSeg(seg) || !(g.hs>0 || g.hi>0)) continue;
+      const s = make(label, g.hs, g.hi, '上次你自己加上去了');
+      if(s) return s;
+    }
+    const three = runs.slice(0,3);
+    const calm = three.length===3 && three.every(r=>!endedEarly(r) && r.feel!=='hard' && !Object.values(runSignals(r)).some(g=>g.ds<0||g.di<0||g.gs<0||g.gi<0))
+      && three.filter(r=>r.feel==='easy').length>=2;
+    if(!calm) return null;
+    const time = {};
+    base.segments.forEach(s=>{ if(isAdjustable(s) && !isRestSeg(s)) time[s.label]=(time[s.label]||0)+s.duration; });
+    const order = Object.keys(time).sort((a,b)=>time[b]-time[a]);
+    for(const label of order){ const s = make(label, 0.1, 0, '最近 3 次都走得很輕鬆'); if(s) return s; }
+    for(const label of order){ const s = make(label, 0, 1, '最近 3 次都走得很輕鬆'); if(s) return s; }
+    return null;
+  }
+
+  /* ---- 海浪菜單：每次重新組合，強度照這支手機走得舒服的範圍 ---- */
+  function comfortOf(list){
+    const speeds=[], inclines=[];
+    countedRuns(list).slice(0,20).forEach(r=>{
+      if(!r.program){
+        const s=(r.samples||[]).map(p=>p.speed).filter(v=>v>=1).sort((a,b)=>a-b);
+        if(s.length>5) speeds.push(s[Math.floor(s.length*0.8)]);
+        return;
+      }
+      const starts = segStarts(r.program.segments);
+      r.program.segments.forEach((seg,i)=>{
+        if(!isAdjustable(seg) || isRestSeg(seg)) return;
+        const from = starts[i]+rampSeconds(r.program.segments[i-1], seg);
+        const smp = (r.samples||[]).filter(p=>p.t>from && p.t<=starts[i]+seg.duration && p.speed>=0.5);
+        if(smp.length<3) return;
+        speeds.push(coachMedian(smp.map(p=>p.speed)));
+        const inc = coachMedian(smp.filter(p=>p.incline!=null).map(p=>p.incline));
+        if(inc!=null) inclines.push(inc);
+      });
+    });
+    speeds.sort((a,b)=>a-b); inclines.sort((a,b)=>a-b);
+    let high = speeds.length ? speeds[Math.floor((speeds.length-1)*0.8)] : 2.8;
+    const last = countedRuns(list).find(r=>r.program && r.program.id==='wave' && r.feel);
+    if(last) high += last.feel==='hard' ? -0.3 : last.feel==='easy' ? 0.1 : 0;
+    let hill = inclines.length ? inclines[Math.floor((inclines.length-1)*0.8)] : 4;
+    if(last && last.feel==='hard') hill -= 1;
+    return {high: round1(Math.max(2.2, Math.min(COACH_MAX_SPEED, high))), hill: Math.round(Math.max(3, Math.min(10, hill)))};
+  }
+  function makeWave(minutes, comfort, rand){
+    const R = rand || Math.random;
+    const at = v => round1(Math.max(COACH_MIN_SPEED, Math.min(comfort.high, v)));
+    const high = comfort.high, mid = at(high-0.9), low = at(high-1.6), start = at(high*0.55), hill = comfort.hill;
+    const S = (label, duration, speed, incline) => ({label, duration, speed, incline});
+    const warm = minutes===10
+      ? [S('暖身',40,1.0,0), S('暖身加速',40,1.3,1), S('暖身加速',40,start,1)]
+      : [S('暖身',60,1.0,0), S('暖身加速',60,1.3,1), S('暖身加速',60,start,1)];
+    const cool = minutes===10 ? [S('緩和',60,low,1), S('緩和收操',60,1.3,1)]
+      : minutes===20 ? [S('緩和',90,low,1), S('緩和',60,at(1.5),1), S('緩和收操',60,1.3,1)]
+      : [S('緩和',100,low,1), S('緩和',80,at(1.5),1), S('緩和收操',60,1.3,1)];
+    const sum = a => a.reduce((n,s)=>n+s.duration,0);
+    let left = minutes*60 - sum(warm) - sum(cool);
+    // ten-minute waves use shorter blocks, so there is still more than one thing happening
+    const d = (short, long) => minutes===10 ? short : long;
+    const BLOCKS = {
+      wave: n=>[S(high>=4.5 ? `衝刺浪頭 ${n}` : `浪頭 ${n}`, d(60,90), high, 2), S('退潮', d(60,90), low, 1)],
+      hill: ()=>[S('上小山', d(60,90), mid, Math.max(2, Math.round(hill*0.6))), S('山頂', d(60,90), mid, hill), S('下山', d(20,30), mid, 1)],
+      step: ()=>[S('階梯一', d(40,60), at(low+0.3), 1), S('階梯二', d(40,60), mid, 1), S('階梯三', d(40,60), high, 1), S('退潮', d(40,60), low, 1)],
+      long: ()=>[S('長浪', d(120,180), at(high-0.3), 1), S('退潮', d(40,60), low, 1)],
+    };
+    const body=[], used={};
+    let bag=[], last='';
+    while(left>=d(120,180)){
+      if(!bag.length) bag = Object.keys(BLOCKS).map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+      let k = bag.shift();
+      if(k===last && bag.length) k = bag.shift();
+      if(sum(BLOCKS[k](1))>left) k = 'wave';
+      // every wave menu gets at least one real wave crest (that is where the shark shows up)
+      if(!used.wave && left-sum(BLOCKS[k](1))<d(120,180)) k = 'wave';
+      used[k] = (used[k]||0)+1; last = k;
+      const block = BLOCKS[k](used[k]);
+      body.push(...block);
+      left -= sum(block);
+    }
+    // spread what is left over the blocks instead of adding a flat filler at the end
+    const total = sum(body);
+    let given = 0;
+    body.forEach((seg,i)=>{ const add = i===body.length-1 ? left-given : Math.round(left*seg.duration/total/5)*5; seg.duration += add; given += add; });
+    const unit = {wave:'個浪頭', hill:'座小山', step:'段階梯', long:'段長浪'};
+    const desc = Object.keys(used).map(k=>`${used[k]} ${unit[k]}`).join('＋');
+    const segments = warm.concat(body, cool);
+    return {id:'wave', name:'海浪菜單', desc, group:'wave', type:'interval', minutes, segments, totalSec: sum(segments)};
+  }
+  let waveNow = null;
+  function currentWave(){
+    let c = {high:2.8, hill:4};
+    try{ c = comfortOf(allSessionsCache); }catch(e){ console.warn('coach failed', e); }
+    const key = [coach.waveMin, c.high, c.hill].join('|');
+    if(!waveNow || waveNow.key!==key){ waveNow = makeWave(coach.waveMin, c); waveNow.key = key; }
+    return waveNow;
+  }
+
+  /* ---- 今天走這個 ---- */
+  const DEFAULT_ORDER = ['eatwalk10','recover15','hua10','gentle35'];
+  function rankPrograms(list, now){
+    now = now || new Date();
+    const all = countedRuns(list);
+    const word = p => TYPE_META[p.type].label;
+    if(!all.length){
+      return DEFAULT_ORDER.map((id,i)=>({p:PROGRAMS.find(x=>x.id===id), why:[i ? '也很適合剛開始' : '第一次用，先從輕鬆的開始']}));
+    }
+    const last = all[0], recent = all.slice(0,30);
+    const runs = recent.filter(r=>r.program);
+    const days = dayNum(now.getTime())-dayNum(last.startedAt);
+    const hourGap = r => { const d=Math.abs(new Date(r.startedAt).getHours()-now.getHours()); return Math.min(d, 24-d); };
+    const near = recent.filter(r=>hourGap(r)<=3);
+    const typical = Math.round(coachMedian((near.length>=3 ? near : recent).map(r=>Math.min(r.durationSec, r.program ? r.program.totalSec : r.durationSec)/60)));
+    const count = {}; runs.forEach(r=>count[r.program.id]=(count[r.program.id]||0)+1);
+    const done = new Set(runs.map(r=>r.program.type));
+    const hua = runs.length ? runs.filter(r=>r.program.group==='hua').length/runs.length : 0;
+    const lastRun = runs[0];
+    const lastType = last.program ? last.program.type : null;
+    const hard = last.feel==='hard' || endedEarly(last);
+    const scored = PROGRAMS.map(p=>{
+      const mins = p.totalSec/60, gentle = p.type==='gentle', why=[];
+      let score = Math.log(1+(count[p.id]||0))*1.2 - Math.abs(mins-typical)/8;
+      if(lastType && p.type===lastType) score -= 1.2;
+      if(lastRun && p.id===lastRun.program.id) score -= 1.8;
+      if(days>=4) score += gentle ? 2 : -1.5;
+      if(hard) score += (gentle ? 1.5 : -1.5) + (mins<typical ? 0.5 : 0);
+      if(days===0) score += mins<=15 ? 1.5 : -2.5;
+      if(!gentle && !done.has(p.type)) score -= 2;
+      if(p.group==='hua' && !hua) score -= 3;
+      if(hua>0.6 && p.group!=='hua' && !gentle) score -= 2;
+      if(days>=4 && gentle) why.push(`${days} 天沒走了，先從輕鬆的開始`);
+      else if(hard && gentle) why.push('上次比較吃力，今天走輕鬆一點');
+      if(days===0 && mins<=15) why.push('今天走過了，想再走就挑短的');
+      if(TYPE_META[lastType] && p.type!==lastType) why.push(`上次走${TYPE_META[lastType].label}，今天換${word(p)}`);
+      if(near.length>=3 && Math.abs(mins-typical)<=5) why.push(`你這個時間多半走 ${typical} 分鐘`);
+      if((count[p.id]||0)>=3) why.push('這是你常走的菜單');
+      if(!why.length) why.push('依你最近的紀錄挑的');
+      return {p, score, why:why.slice(0,2)};
+    }).sort((a,b)=>b.score-a.score);
+    // the same menu three times running is the "it's getting dull" case
+    if(all.length>=3 && all.slice(0,3).every(r=>r.program && r.program.id===all[0].program.id)){
+      scored.unshift({p:null, wave:true, why:['最近三次都走一樣的，換個花樣']});
+    }else{
+      scored.splice(2, 0, {p:null, wave:true, why:['想換口味就抽一套新的']});
+    }
+    return scored;
+  }
+
+  /* ---- drawing ---- */
+  // speed line + incline area, like the map on the workout screen; "ghost" is the original menu
+  function menuCurve(p, ghost, draw, H=74){
+    const W=320, X=t=>(4+(W-8)*t/p.totalSec).toFixed(1), Y=v=>(H-6-(H-16)*(v-0.8)/(5.5-0.8)).toFixed(1);
+    const line = segs => {
+      let t=0; const pts=[`${X(0)},${Y(segs[0].speed)}`];
+      segs.forEach(s=>{ const r=Math.min(s.duration*0.4, 30); pts.push(`${X(t+r)},${Y(s.speed)}`); t+=s.duration; pts.push(`${X(t)},${Y(s.speed)}`); });
+      return pts.join(' ');
+    };
+    let t=0; const area=[`M${X(0)},${H-4}`];
+    p.segments.forEach(s=>{ const y=(H-4-Math.min(15,s.incline)*3*H/74).toFixed(1); area.push(`L${X(t)},${y}`); t+=s.duration; area.push(`L${X(t)},${y}`); });
+    area.push(`L${X(p.totalSec)},${H-4}Z`);
+    return `<svg class="menu-curve${draw?' draw':''}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${area.join(' ')}" fill="var(--accent-dim)" stroke="#FFB27A" stroke-width="1"/>`
+      + (ghost ? `<polyline points="${line(ghost.segments)}" fill="none" stroke="#BBAF9F" stroke-width="2" stroke-dasharray="4 4"/>` : '')
+      + `<polyline class="now" pathLength="1" points="${line(p.segments)}" fill="none" stroke="var(--badge-blue)" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
+  }
+  const changeText = (label, from, to) => [
+    from.speed!==to.speed ? `${label} <b>${from.speed.toFixed(1)} → ${to.speed.toFixed(1)}</b> km/h` : '',
+    from.incline!==to.incline ? `${label} 坡度 <b>${from.incline} → ${to.incline}</b>%` : ''
+  ].filter(Boolean);
+
+  function askText(g){
+    const inc = `坡度從 ${g.from.incline}% 改成 <b>${g.to.incline}%</b>`;
+    if(!g.ds) return '的' + inc;
+    return `從 ${g.from.speed.toFixed(1)} 改成 <b>${g.to.speed.toFixed(1)} km/h</b>` + (g.di ? `、${inc}` : '');
+  }
+
+  /* ---- home card ---- */
+  let coachPick = 0;
+  function pickedMenu(){
+    const ranked = rankPrograms(allSessionsCache);
+    const r = ranked[coachPick % ranked.length];
+    return {r, menu: r.wave ? currentWave() : personalize(r.p, allSessionsCache)};
+  }
+  function renderCoachCard(draw){
+    const {r, menu} = pickedMenu();
+    const meta = TYPE_META[menu.type];
+    $('coachCard').innerHTML = `
+      <div class="coach-head"><h2>今天走這個</h2><button type="button" data-act="next">換一個</button></div>
+      <div class="coach-main"><img src="${squidSrc('50')}" alt="">
+        <div><b>${menu.name}</b><small>${Math.round(menu.totalSec/60)} 分鐘・${r.wave ? menu.desc : meta.label}${menu.personalized ? '・已照你調整' : ''}</small><small>${r.why[0]}</small></div></div>
+      ${menuCurve(menu, null, draw===true, 46)}
+      <button type="button" class="cta-start" data-act="go">開始</button>`;
+  }
+  function onCoachClick(e){
+    const b = e.target.closest('button[data-act]');
+    if(!b) return;
+    if(b.dataset.act==='next'){ coachPick++; renderCoachCard(true); return; }
+    if(session && session.running){ switchView('workout'); return; }
+    const {menu} = pickedMenu();
+    $('wo-summary').style.display='none'; $('wo-picker').style.display='block';
+    selectedProgramId = menu.id;
+    if(menu.group!=='wave'){
+      selectedGroup = menu.group;
+      document.querySelectorAll('#groupToggle .seg-btn').forEach(x=>x.classList.toggle('active', x.dataset.val===selectedGroup));
+    }
+    switchView('workout');
+    // one extra confirm, so a stray tap on the home page can never start the belt
+    if(isConnected) alertCenter(`要開始「${menu.name}」嗎？站上走步機再按開始。`, '開始', beginWorkout);
+    else beginWorkout();
+  }
+
+  /* ---- wave card on the workout page ---- */
+  function renderWaveCard(how){
+    const w = currentWave(), sel = selectedProgramId==='wave', host = $('waveCard');
+    host.innerHTML = `
+      <div class="program-item${sel?' selected':''}" data-act="pick">
+        <div class="radio"></div>
+        <div class="p-icon badge-color-blue">${ICON_INTERVAL}</div>
+        <div class="info" style="flex:1;"><div class="t">海浪菜單</div><div class="d">每次都不一樣・這次是 ${w.desc}</div></div>
+        <span class="len">${fmtTime(w.totalSec)}</span>
+      </div>
+      ${sel ? `<div class="goal-config${how==='open'?' enter':''}">
+        <div class="seg-toggle">${[10,20,30].map(n=>`<button type="button" class="seg-btn${coach.waveMin===n?' active':''}" data-min="${n}">${n} 分</button>`).join('')}</div>
+        ${menuCurve(w, null, how==='draw'||how==='open')}
+        <button type="button" class="btn-secondary wave-again" data-act="again">換一個浪</button>
+      </div>` : ''}`;
+  }
+  function onWaveClick(e){
+    const min = e.target.closest('button[data-min]');
+    if(min){ coach.waveMin = +min.dataset.min; saveCoach(); renderWaveCard('draw'); return; }
+    const act = e.target.closest('[data-act]');
+    if(!act) return;
+    if(act.dataset.act==='again'){ waveNow = null; renderWaveCard('draw'); return; }
+    const fresh = selectedProgramId!=='wave';
+    selectedProgramId = 'wave';
+    renderWaveCard(fresh ? 'open' : ''); renderProgramList(); renderFreeWalkCard();
+  }
+
+  /* ---- the panel under a chosen menu that has been adjusted ---- */
+  function adjustPanel(base){
+    try{ return buildAdjustPanel(base); }catch(e){ console.warn('coach failed', e); return null; }
+  }
+  function buildAdjustPanel(base){
+    const mine = personalize(base, allSessionsCache), sug = suggestionFor(base, allSessionsCache);
+    if(!mine.personalized && !sug) return null;
+    const el = document.createElement('div');
+    el.className = 'goal-config adjust';
+    const rows = [], seen = new Set();
+    mine.segments.forEach(seg=>{
+      if(!seg.base || seen.has(seg.label)) return;
+      seen.add(seg.label);
+      changeText(seg.label, seg.base, seg).forEach(t=>rows.push(`<div class="chg"><span>${t}</span><small>${seg.why||''}</small></div>`));
+    });
+    el.innerHTML = (mine.personalized ? menuCurve(mine, base) + '<div class="field-note">虛線＝原本，實線＝你的版本</div>' + rows.join('') : '')
+      + (sug ? `<div class="ask"><div>${sug.reason}，要把「${sug.label}」${askText(sug)} 嗎？</div>
+          <div class="ask-row"><button type="button" class="yes" data-act="yes">好，加一點</button><button type="button" data-act="no">先不要</button></div></div>` : '')
+      + (mine.personalized ? '<button type="button" class="link-btn" data-act="reset">改回原本</button>' : '');
+    el.addEventListener('click', e=>{
+      const b = e.target.closest('button[data-act]');
+      if(!b) return;
+      if(b.dataset.act==='yes'){
+        (coach.up[base.id] = coach.up[base.id]||[]).push({label:sug.label, ds:sug.ds, di:sug.di, at:Date.now()});
+      }else if(b.dataset.act==='no'){
+        coach.no[base.id] = programRuns(base.id, allSessionsCache).length;
+      }else{
+        coach.reset[base.id] = Date.now(); delete coach.up[base.id]; delete coach.no[base.id];
+      }
+      saveCoach(); renderProgramList();
+    });
+    return el;
+  }
+
+  /* ---- while walking: remember taps and pauses ---- */
+  const walked = () => Math.round((Date.now()-session.startedAt-session.pausedTotal)/1000);
+  function logPress(k, d, v){
+    if(!session || !session.running || !session.program || isPaused || segmentStartIdx<0) return;
+    (session.presses = session.presses||[]).push({t:walked(), i:segmentStartIdx, k, d, v});
+  }
+
+  /* ---- after walking: how did it feel ---- */
+  function observedLines(s){
+    const out = [];
+    const by = {};
+    (s.presses||[]).forEach(p=>{
+      const seg = s.program.segments[p.i]; if(!seg) return;
+      const key = seg.label+'|'+p.k+'|'+(p.d<0?'-':'+');
+      by[key] = (by[key]||0)+1;
+    });
+    Object.entries(by).slice(0,3).forEach(([key,n])=>{
+      const [label,k,d] = key.split('|');
+      out.push(`${label}時你按了 ${n} 次${k==='s'?'速度':'坡度'}「${d==='-'?'−':'＋'}」`);
+    });
+    if((s.pauses||[]).length) out.push(`中途暫停 ${s.pauses.length} 次`);
+    if(endedEarly(s)) out.push(`比菜單早 ${Math.max(1, Math.round((s.program.totalSec-s.durationSec)/60))} 分鐘結束`);
+    return out;
+  }
+  let feelFor = null;
+  function renderFeel(s){
+    try{ drawFeel(s); }catch(e){ console.warn('coach failed', e); $('feelBox').innerHTML=''; }
+  }
+  function drawFeel(s){
+    const host = $('feelBox');
+    feelFor = s;
+    if(!s || !s.program || s.durationSec<MIN_COUNT_SEC){ host.innerHTML=''; return; }
+    const base = PROGRAMS.find(p=>p.id===s.program.id);
+    const next = [];
+    if(base){
+      const mine = personalize(base, allSessionsCache), seen = new Set();
+      mine.segments.forEach((seg,i)=>{
+        const was = s.program.segments[i];
+        if(!was || seen.has(seg.label)) return;
+        seen.add(seg.label);
+        changeText(seg.label, was, seg).forEach(t=>next.push(t));
+      });
+    }else if(s.feel){
+      next.push(s.feel==='hard' ? '下一道海浪會放慢一點' : s.feel==='easy' ? '下一道海浪會快一點點' : '下一道海浪照這個強度');
+    }
+    const sug = base && suggestionFor(base, allSessionsCache);
+    if(sug) next.push(`下次選這個菜單時，會問你要不要把「${sug.label}」加一點`);
+    const seen = observedLines(s);
+    host.innerHTML = `<div class="feel-card">
+      <b class="feel-q">剛剛走起來覺得？</b>
+      <div class="feel">${[['easy','太輕鬆'],['ok','剛剛好'],['hard','太累']].map(([v,t])=>`<button type="button" data-feel="${v}" class="${s.feel===v?'on':''}">${t}</button>`).join('')}</div>
+      ${seen.map(t=>`<div class="coach-chip">${t}</div>`).join('')}
+      ${next.length ? `<div class="feel-next"><small>下次這樣調整</small>${next.slice(0,4).map(t=>`<div>${t}</div>`).join('')}</div>` : (s.feel ? '<div class="feel-next"><small>記下來了，下次照這次這樣走</small></div>' : '')}
+    </div>`;
+  }
+  async function onFeelClick(e){
+    const b = e.target.closest('button[data-feel]');
+    const s = feelFor;
+    if(!b || !s) return;
+    s.feel = s.feel===b.dataset.feel ? null : b.dataset.feel;
+    await saveSession(s);
+    allSessionsCache = await loadAllSessions();
+    renderFeel(s);
+  }
+
+  /* ---- backup ---- */
+  function mergeCoach(c){
+    if(!c || typeof c!=='object') return;
+    Object.entries(c.reset||{}).forEach(([k,v])=>{ coach.reset[k] = Math.max(coach.reset[k]||0, v); });
+    Object.entries(c.up||{}).forEach(([k,list])=>{
+      const have = new Set((coach.up[k]||[]).map(u=>u.at));
+      coach.up[k] = (coach.up[k]||[]).concat((list||[]).filter(u=>u && !have.has(u.at)));
+    });
+    Object.entries(c.no||{}).forEach(([k,v])=>{ coach.no[k] = Math.max(coach.no[k]||0, v); });
+    saveCoach();
+  }
+
   /* ============ nav / view switching ============ */
   function switchView(name){
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
     $('view-'+name).classList.add('active');
     document.querySelectorAll('nav.bottom button').forEach(b=>b.classList.toggle('active', b.dataset.view===name));
     if(name==='home') refreshHome();
+    if(name==='workout'){ renderFreeWalkCard(); renderProgramList(); renderWaveCard(); }
     if(name==='history') refreshHistory();
     if(name==='squid') renderSquidView();
   }
@@ -2903,6 +3484,9 @@
     b.addEventListener('click', ()=>switchView(b.dataset.view));
   });
   $('homeGameCard').addEventListener('click', ()=>switchView('squid'));
+  $('coachCard').addEventListener('click', onCoachClick);
+  $('waveCard').addEventListener('click', onWaveClick);
+  $('feelBox').addEventListener('click', onFeelClick);
   $('shareCardBtn').addEventListener('click', shareCard);
   $('shopGrid').addEventListener('click', onShopClick);
   $('shopTabs').addEventListener('click', onShopTab);
@@ -2953,7 +3537,7 @@
   async function buildBackupText(){
     const all = await loadAllSessions();
     const sessions = all.map(s=> Object.assign({}, s, {samples: thinSamples(s.samples, BACKUP_MAX_SAMPLES)}));
-    return JSON.stringify({app:'dd05', version:2, exportedAt:Date.now(), sessions, game});
+    return JSON.stringify({app:'dd05', version:2, exportedAt:Date.now(), sessions, game, coach});
   }
   async function importBackupText(text){
     let data;
@@ -2964,6 +3548,7 @@
     for(const s of list){
       if(s && s.id && s.startedAt){ await saveSession(s); n++; }
     }
+    if(data && data.coach) mergeCoach(data.coach);
     if(data && data.game){ mergeGame(data.game); await applyLook(); }
     await refreshHome(); await refreshHistory();
     alertInline(n ? `已匯入 ${n} 筆記錄` : '沒有可匯入的記錄', 6000);
@@ -3026,10 +3611,10 @@
   $('detailModal').addEventListener('click', (e)=>{ if(e.target.id==='detailModal') $('detailModal').classList.remove('open'); });
   $('closeDetailBtn').addEventListener('click', ()=>$('detailModal').classList.remove('open'));
 
-  $('spdUp').addEventListener('click', ()=>{ cancelRamp(); manualSpeed=Math.min(6.0,Math.round((manualSpeed+0.1)*10)/10); $('spdVal').textContent=manualSpeed.toFixed(1); sendControlChecked(buildSpeedCmd(manualSpeed), '速度調整'); });
-  $('spdDown').addEventListener('click', ()=>{ cancelRamp(); manualSpeed=Math.max(1.0,Math.round((manualSpeed-0.1)*10)/10); $('spdVal').textContent=manualSpeed.toFixed(1); sendControlChecked(buildSpeedCmd(manualSpeed), '速度調整'); });
-  $('incUp').addEventListener('click', ()=>{ cancelRamp(); manualIncline=Math.min(15,manualIncline+1); $('incVal').textContent=manualIncline.toFixed(0); sendControlChecked(buildInclineCmd(manualIncline), '坡度調整'); });
-  $('incDown').addEventListener('click', ()=>{ cancelRamp(); manualIncline=Math.max(0,manualIncline-1); $('incVal').textContent=manualIncline.toFixed(0); sendControlChecked(buildInclineCmd(manualIncline), '坡度調整'); });
+  $('spdUp').addEventListener('click', ()=>{ cancelRamp(); manualSpeed=Math.min(6.0,Math.round((manualSpeed+0.1)*10)/10); $('spdVal').textContent=manualSpeed.toFixed(1); logPress('s', 1, manualSpeed); sendControlChecked(buildSpeedCmd(manualSpeed), '速度調整'); });
+  $('spdDown').addEventListener('click', ()=>{ cancelRamp(); manualSpeed=Math.max(1.0,Math.round((manualSpeed-0.1)*10)/10); $('spdVal').textContent=manualSpeed.toFixed(1); logPress('s', -1, manualSpeed); sendControlChecked(buildSpeedCmd(manualSpeed), '速度調整'); });
+  $('incUp').addEventListener('click', ()=>{ cancelRamp(); manualIncline=Math.min(15,manualIncline+1); $('incVal').textContent=manualIncline.toFixed(0); logPress('i', 1, manualIncline); sendControlChecked(buildInclineCmd(manualIncline), '坡度調整'); });
+  $('incDown').addEventListener('click', ()=>{ cancelRamp(); manualIncline=Math.max(0,manualIncline-1); $('incVal').textContent=manualIncline.toFixed(0); logPress('i', -1, manualIncline); sendControlChecked(buildInclineCmd(manualIncline), '坡度調整'); });
 
   /* ============ init ============ */
   (async function init(){
@@ -3038,7 +3623,7 @@
     renderFreeWalkCard();
     renderProgramList();
     initGameScene();
-    applyLook();
+    applyLook().then(renderCoachCard);
     switchView('home');
   })();
 
