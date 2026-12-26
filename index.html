@@ -398,10 +398,6 @@
   .home-game .row{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
   .home-game b{font-size:15px;}
   .home-game small{color:var(--text-dim); font-size:12px;}
-  .squid-hero{display:flex; align-items:center; gap:14px;}
-  .squid-hero .squid-pic{width:108px; height:108px;}
-  .squid-hero .big{font-size:24px; font-weight:700;}
-  .squid-hero .sub{font-size:12.5px; color:var(--text-dim);}
   /* ---- money chest (home) ---- */
   .chest-card{padding:16px 18px 12px;}
   .chest-card.open{box-shadow:0 0 0 3px var(--accent), 0 8px 24px rgba(255,138,61,.35);}
@@ -473,7 +469,30 @@
   .badge-card.on{background:var(--accent-dim); color:var(--text-dim);}
   .badge-card.on b{color:var(--text);}
   .badge-card.on .ic{background:#fff; box-shadow:0 0 9px rgba(255,190,100,.7);}
-  @media (prefers-reduced-motion: reduce){ .sea *, .stars svg{animation:none !important;} }
+  /* ---- 收集品：風景、花枝顏色、特效 ---- */
+  .sea .backdrop, .house-stage .backdrop{position:absolute; inset:0; background-size:cover; background-repeat:no-repeat;}
+  .sea.has-bg .rays{opacity:.45;}
+  .sea.has-bg #gameHill{fill:var(--hill); stroke:var(--hill-line); fill-opacity:.9; stroke-opacity:.75;}
+  .sea.has-bg .weeds{filter:var(--weed) drop-shadow(0 0 4px rgba(200,255,238,.25));}
+  .squid-bob .main, .house-stage img[alt="花枝"]{filter:drop-shadow(0 0 14px var(--halo, rgba(255,190,150,.55)));}
+  .squid-bob svg.fx, .squid-pic svg.fx{inset:auto; left:-30%; top:-30%; width:160%; height:160%; overflow:visible; pointer-events:none;}
+  .result-head .squid-pic.has-fx{margin:34px auto 28px;}
+  .house-card{padding:0; overflow:hidden;}
+  .house-stage{position:relative; height:310px; overflow:hidden; background:linear-gradient(180deg,#BFEFF4 0%,#59B8D6 34%,#1C6E99 72%,#0E466C 100%);}
+  .house-stage .squid-pic{position:absolute; left:50%; top:54%; width:150px; height:150px; margin:-75px 0 0 -75px; animation:bob 1.4s ease-in-out infinite alternate;}
+  .house-stats{padding:12px 18px 14px;}
+  .house-stats .big{font-size:24px; font-weight:700;}
+  .house-stats .sub{font-size:12.5px; color:var(--text-dim);}
+  .shop-head{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+  .shop-head small{font-size:12px; font-weight:700; color:#C2621F; white-space:nowrap;}
+  #shopTabs{margin-bottom:10px;}
+  .shop.two{grid-template-columns:1fr 1fr;}
+  .shop .thumb{display:block; width:100%; aspect-ratio:4/3; border-radius:10px; background:linear-gradient(180deg,#BFEFF4,#59B8D6 40%,#1C6E99 80%,#0E466C); background-size:cover;}
+  .shop button.locked .thumb{filter:grayscale(.85) brightness(.6);}
+  .shop .tile{display:grid; place-items:center; width:100%; padding:6px 0; border-radius:10px; background:linear-gradient(180deg,#59B8D6,#17608A);}
+  .shop .tile.tall{padding:20px 0 16px;}
+  .shop .tile.tall .squid-pic{width:62px; height:62px;}
+  @media (prefers-reduced-motion: reduce){ .sea *, .stars svg, .house-stage .squid-pic{animation:none !important;} }
 </style>
 </head>
 <body>
@@ -550,6 +569,7 @@
     <!-- live session: 花枝游泳版 -->
     <div id="wo-live" style="display:none;">
       <div class="sea" id="sea">
+        <div class="backdrop" id="seaBackdrop"></div>
         <div class="rays"></div>
         <svg class="bed" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true"><path id="gameHill" fill="url(#sandFill)" stroke="#FFF3E4" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 200V188Q90 178 180 182T360 178V200Z"></path></svg>
         <svg class="weeds" viewBox="0 0 720 96" preserveAspectRatio="none" aria-hidden="true">
@@ -558,7 +578,7 @@
         </svg>
         <div class="chest" aria-hidden="true"><svg viewBox="0 0 64 60"><g stroke="#E8935A" stroke-width="2.6" stroke-linejoin="round"><path d="M7 30C7 15 17 9 32 9s25 6 25 21Z" fill="url(#woodFill)"/><rect x="7" y="30" width="50" height="24" rx="7" fill="url(#woodFill)"/><rect x="5" y="26" width="54" height="9" rx="4.5" fill="url(#accGold)" stroke="#F0A83C"/><rect x="25" y="25" width="14" height="17" rx="5" fill="url(#accGold)" stroke="#F0A83C"/></g><circle cx="32" cy="32" r="2.6" fill="#B26A2E"/><path d="M32 33v4" stroke="#B26A2E" stroke-width="2.4" stroke-linecap="round"/><path d="M15 22q4-8 14-9M12 43v5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M55 3l1.7 4.6 4.6 1.7-4.6 1.7L55 15.600l-1.700-4.600-4.600-1.700 4.600-1.700Z" fill="#FFF3C4"/></svg></div>
         <div class="fin" aria-hidden="true"><svg viewBox="0 0 220 130"><defs><linearGradient id="skG" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="112"><stop offset="0" stop-color="#62A8E9"/><stop offset=".55" stop-color="#93C6F4"/><stop offset="1" stop-color="#CDE8FD"/></linearGradient><linearGradient id="skP" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="126"><stop offset="0" stop-color="#97C8F4"/><stop offset=".18" stop-color="#9ECCF6"/><stop offset=".43" stop-color="#8EC3F3"/><stop offset="1" stop-color="#B7DCFB"/></linearGradient><linearGradient id="skM" gradientUnits="userSpaceOnUse" x1="172" y1="90" x2="200" y2="70"><stop offset="0" stop-color="#6B2440"/><stop offset="1" stop-color="#A84C68"/></linearGradient><radialGradient id="skHi"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="skSh"><stop offset="0" stop-color="#3876C2" stop-opacity=".6"/><stop offset="1" stop-color="#3876C2" stop-opacity="0"/></radialGradient><clipPath id="skJaw"><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500L147 96L165 86Z" ><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z"/></path></clipPath><clipPath id="skBody"><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87C166 90 157 95.500 150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77Z"/></clipPath><clipPath id="skTail"><path d="M64 69C58 67 54 65 50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77L64 71Z"/></clipPath><clipPath id="skPec"><path d="M155 67L151 77C140 99 125 117 101 126C111 113 117 99 119 80L121 67Z"/></clipPath></defs><g stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M64 69C58 67 54 65 50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77L64 71Z" fill="url(#skG)"/><g clip-path="url(#skTail)" fill="none" stroke="#fff"><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="14" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="13" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="12" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="11" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="10" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="9" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="8" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="7" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="6" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="5" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="4" opacity="0.028"/></g><ellipse cx="25" cy="40" rx="4" ry="15" transform="rotate(-34 25 40)" fill="url(#skHi)" opacity="0.7"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" fill="none" stroke="#72B0E7" stroke-width="3.200"/></g><g class="jaw"><path d="M171 87L184 69L204 68C199 75 196 83 196 92C188 89 179 87 171 87Z" fill="url(#skM)"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z;M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z;M171 87L184 69L204 68C201 70 199 73 197 76C187 78 177 83 171 87Z;M171 87L184 69L204 68C201 70 199 73 197 76C187 78 177 83 171 87Z;M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500L147 96L165 86Z" fill="#E5F3FE"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z"/></path><g clip-path="url(#skJaw)" fill="none" stroke="#fff" stroke-linecap="butt"><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="14" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="11.5" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="9" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="7" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="5" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path></g><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" fill="none" stroke="#72B0E7" stroke-width="3.200"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path></g><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87C166 90 157 95.500 150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77Z" fill="url(#skG)"/><g clip-path="url(#skBody)"><path d="M218 62C204 67 190 68 174 70C156 72 142 79 122 80C100 82 80 78 68 76C61 75 55 76 50 77L46 130H172V96L218 62Z" fill="#E9F6FF" opacity=".9"/><ellipse cx="165" cy="51" rx="27" ry="8" transform="rotate(9 165 51)" fill="url(#skHi)" opacity="0.6"/><ellipse cx="95" cy="61" rx="22" ry="6" transform="rotate(-9 95 61)" fill="url(#skHi)" opacity="0.45"/><ellipse cx="115" cy="27" rx="6" ry="17" transform="rotate(-31 115 27)" fill="url(#skHi)" opacity="0.6"/><g fill="none" stroke="#fff" stroke-linecap="butt"><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="14" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="14" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="13" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="13" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="12" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="12" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="11" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="11" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="10" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="10" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="9" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="9" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="8" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="8" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="7" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="7" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="6" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="6" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="5" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="5" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="4" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="4" opacity="0.028"/></g></g><path d="M204.800 68.300C204.400 71.500 203 74.200 200.900 76.400C200.200 74.200 199.700 71.800 199.200 69ZM198.800 68.800C198.100 73.800 196.200 77.800 193.300 80.800C192.600 77.800 192.400 74.400 192.100 70.800ZM191.600 70.800C190.800 75.800 188.800 80 185.900 83C185.200 80.200 184.900 77.200 184.600 74ZM184.200 74.200C183.600 78.400 182.100 81.600 179.800 83.800C179.300 81.800 179 79.600 178.800 77.400Z" transform="translate(0 .7)" fill="#fff" stroke="#fff" stroke-width=".6"/><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M155 67L151 77C140 99 125 117 101 126C111 113 117 99 119 80L121 67Z" fill="url(#skP)"/><g clip-path="url(#skPec)" fill="none" stroke="#fff"><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="14" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="13" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="12" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="11" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="10" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="9" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="8" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="7" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="6" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="5" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="4" opacity="0.028"/></g><ellipse cx="129" cy="100" rx="4" ry="15" transform="rotate(38 129 100)" fill="url(#skHi)" opacity="0.7"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M139.500 61q-4 8.500 0 16.500M149 59q-4.500 9 0 18M158.500 59q-3.500 7.500 0 14.500" fill="none" stroke="#63A0DC" stroke-width="2.500"/><g fill="#fff"><ellipse cx="160" cy="49" rx="4.200" ry="2" transform="rotate(10 160 49)" opacity=".95"/><circle cx="168.500" cy="50.500" r="1.100" opacity=".9"/><ellipse cx="110" cy="19" rx="1.500" ry="3.200" transform="rotate(-36 110 19)" opacity=".9"/></g><ellipse cx="181" cy="54" rx="12" ry="5" transform="rotate(20 181 54)" fill="url(#skSh)"/><path d="M175.500 55.500C180 55.500 186 57.500 190 60.500C189 64.500 185.500 66.200 182.200 65.800C178 65.200 175.800 61 175.500 55.500Z" fill="#43263A"/><circle cx="184.400" cy="60.300" r="1.600" fill="#fff"/><circle cx="180.400" cy="62.900" r=".750" fill="#fff" opacity=".85"/></g></svg></div>
-        <div class="squid"><div class="squid-bob"><span id="gameAccBack"></span><img class="main" id="gameSquidImg" src="squid-50.png" alt="花枝"><span id="gameAcc"></span></div></div>
+        <div class="squid"><div class="squid-bob"><span id="gameFxBack"></span><span id="gameAccBack"></span><img class="main" id="gameSquidImg" src="squid-50.png" alt="花枝"><span id="gameAcc"></span><span id="gameFx"></span></div></div>
         <span class="plus" id="shellPlus" aria-hidden="true">+1 貝殼</span>
 
         <div class="hud">
@@ -629,17 +649,29 @@
 
   <!-- 花枝小屋 -->
   <section class="view" id="view-squid">
-    <div class="card">
-      <div class="squid-hero">
+    <div class="card house-card">
+      <div class="house-stage" id="houseStage">
+        <div class="backdrop" id="houseBackdrop"></div>
         <div class="squid-pic" id="houseSquid"></div>
+      </div>
+      <div class="house-stats">
+        <div class="big"><span id="houseShells">0</span> 貝殼</div>
         <div>
-          <div class="big"><span id="houseShells">0</span> 貝殼</div>
           <div class="sub" id="houseStreak"></div>
           <div class="sub" id="houseKm"></div>
         </div>
       </div>
     </div>
-    <div class="card"><h2>花枝裝扮（點一下購買或換穿）</h2><div class="shop" id="shopGrid"></div></div>
+    <div class="card">
+      <div class="shop-head"><h2>花枝商店（點一下購買或換上）</h2><small id="collectCount"></small></div>
+      <div class="seg-toggle" id="shopTabs">
+        <button type="button" class="seg-btn active" data-tab="scene">風景</button>
+        <button type="button" class="seg-btn" data-tab="color">花枝顏色</button>
+        <button type="button" class="seg-btn" data-tab="fx">特效</button>
+        <button type="button" class="seg-btn" data-tab="acc">裝扮</button>
+      </div>
+      <div class="shop" id="shopGrid"></div>
+    </div>
     <div class="card">
       <h2>獎勵券</h2>
       <div id="rewardList"></div>
@@ -719,7 +751,7 @@
       <button class="btn-secondary" id="disconnectBtn" style="flex:1;">中斷藍牙連線</button>
       <button class="btn-primary" id="closeSettingsBtn" style="flex:1;">完成</button>
     </div>
-    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v8.1 · 花枝游泳版</div>
+    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v9 · 花枝游泳版</div>
   </div>
 </div>
 
@@ -2059,7 +2091,7 @@
   function loadGame(){
     let g=null;
     try{ g = JSON.parse(localStorage.getItem(GAME_KEY)||'null'); }catch(e){}
-    return Object.assign({spent:0, owned:[], equipped:null, coupons:[], claimed:[], rewards:DEFAULT_REWARDS.slice(), voice:true, sfx:true}, g||{});
+    return Object.assign({spent:0, owned:[], equipped:null, scene:null, color:null, fx:null, coupons:[], claimed:[], rewards:DEFAULT_REWARDS.slice(), voice:true, sfx:true}, g||{});
   }
   let game = loadGame();
   function saveGame(){
@@ -2187,6 +2219,164 @@
     }
   }
 
+  /* ---- things to collect with shells: scenery, squid colours, effects ---- */
+  // Scenery pictures sit next to index.html as bg-<id>.jpg; a scene is for sale once the map reaches its station.
+  // hill / line / dim tint the slope and the weeds so they belong to the picture behind them.
+  const HOME_SCENE = {id:'home', name:'花枝灣', price:0, km:0};
+  const SCENES = [
+    {id:'shell', name:'貝殼沙灘', price:100, km:5, hill:'#F4D6A6', line:'#FFF7E6', dim:'brightness(1)', pos:'50% 100%', house:'50% 100%'},
+    {id:'reef', name:'珊瑚礁', price:200, km:10, hill:'#E7BE92', line:'#FFF0D6', dim:'brightness(1)', pos:'50% 100%', house:'50% 100%'},
+    {id:'kelp', name:'海草森林', price:200, km:15, hill:'#2E6A58', line:'#A9E6C4', dim:'brightness(.85)', pos:'50% 100%', house:'50% 60%'},
+    {id:'light', name:'燈塔島', price:250, km:20, hill:'#173B63', line:'#9DCAEA', dim:'brightness(.7) saturate(.8)', pos:'50% 0%', house:'50% 18%'},
+    {id:'wreck', name:'沉船遺跡', price:300, km:40, hill:'#1E4A60', line:'#93D2CC', dim:'brightness(.65) saturate(.75)', pos:'50% 100%', house:'50% 80%'},
+    {id:'jelly', name:'水母花園', price:400, km:50, hill:'#2B2768', line:'#AE9FF2', dim:'brightness(.62) saturate(.9)', pos:'50% 100%', house:'50% 30%'},
+    {id:'aurora', name:'極光海', price:600, km:160, hill:'#123A5C', line:'#A0F2DA', dim:'brightness(.65) saturate(.8)', pos:'50% 0%', house:'50% 35%'},
+  ];
+  const COLORS = [
+    {id:'orig', name:'珊瑚橘', price:0, halo:'rgba(255,190,150,.55)'},
+    {id:'sakura', name:'櫻花粉', price:150, halo:'rgba(255,170,205,.6)'},
+    {id:'mint', name:'薄荷綠', price:150, halo:'rgba(150,240,205,.55)'},
+    {id:'sky', name:'天空藍', price:150, halo:'rgba(150,210,255,.6)'},
+    {id:'lav', name:'薰衣草', price:150, halo:'rgba(200,170,255,.6)'},
+    {id:'lemon', name:'檸檬黃', price:150, halo:'rgba(255,225,130,.6)'},
+    {id:'sunset', name:'晚霞漸層', price:300, halo:'rgba(240,150,220,.55)'},
+    {id:'pearl', name:'珍珠白', price:400, halo:'rgba(235,240,255,.8)'},
+    {id:'starry', name:'星空', price:600, halo:'rgba(170,140,255,.75)'},
+  ];
+  const EFFECTS = [{id:'bubble', name:'泡泡罩', price:250}, {id:'star', name:'星環', price:400}];
+  const POSES = ['20','50','70','100'];
+  const colorInfo = id => COLORS.find(c=>c.id===id) || COLORS[0];
+  const sceneInfo = () => SCENES.find(x=>x.id===game.scene) || null;
+
+  /* colours: the squid pictures are repainted in the browser, once per colour and pose */
+  const tinted = {}, plainSquid = {};
+  const squidSrc = (pose, color) => tinted[`${colorInfo(color===undefined ? game.color : color).id}-${pose}`] || `squid-${pose}.png`;
+  const TINTS = {sakura:[338,.80,1], mint:[158,.92,.96], sky:[204,.95,.99], lav:[262,.82,.99], lemon:[43,1.05,1]};
+  // star specks of the starry squid, in the 200x200 art: [x, y, radius]
+  const SPECKS = [[75,171,1.1],[92,174,2.4],[125,168,.9],[78,161,1.1],[69,140,2.4],[95,58,1.1],[126,58,2.4],[65,171,.9],[105,172,2.4],[136,129,2.4],[138,167,2.4],[62,113,.9],[108,75,1.3],[131,131,1.3],[98,149,2.4],[118,109,2.4],[119,79,1.3],[122,61,1.3],[114,166,.9],[136,74,1.3],[81,51,.9],[56,108,.9],[97,58,.9],[143,126,.9],[93,170,1.3],[115,91,1.1],[49,99,.9],[121,157,.9],[70,124,1.3],[123,87,1.1],[88,100,1.3],[62,116,2.4],[103,153,2.4],[132,163,.9]];
+  function hsvRgb(h, s, v){
+    h = ((h%360)+360)%360/60;
+    const c=v*s, x=c*(1-Math.abs(h%2-1)), m=v-c, i=Math.floor(h)%6;
+    return [(i===0||i===5?c:i===1||i===4?x:0)+m, (i===1||i===2?c:i===0||i===3?x:0)+m, (i===3||i===4?c:i===2||i===5?x:0)+m];
+  }
+  function recolor(img, color){
+    const p=img.data, W=img.width, k=200/W;
+    const clamp = v => v<0 ? 0 : v>1 ? 1 : v;
+    const mix = (a, b, t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
+    // the eyes and mouth are the only dark, solid pixels
+    const darkAt = i => p[i+3]>229 ? clamp((.56-(.299*p[i]+.587*p[i+1]+.114*p[i+2])/255)/.16) : 0;
+    const specks = color==='starry' ? SPECKS.filter(([x,y])=>{ const i=(Math.floor(y/k)*W+Math.floor(x/k))*4; return p[i+3]>242 && darkAt(i)<.1; }) : [];
+    for(let i=0;i<p.length;i+=4){
+      if(!p[i+3]) continue;
+      const r=p[i]/255, g=p[i+1]/255, b=p[i+2]/255, a=p[i+3]/255, lum=.299*r+.587*g+.114*b, dark=darkAt(i);
+      const v=Math.max(r,g,b), d=v-Math.min(r,g,b), s=v>1e-6 ? d/v : 0;
+      const h = d>1e-6 ? 60*(v===r ? ((g-b)/d+6)%6 : v===g ? (b-r)/d+2 : (r-g)/d+4) : 0;
+      const X=((i/4)%W)*k, Y=Math.floor(i/4/W)*k;
+      let out;
+      if(TINTS[color]){ const [hue,sm,vm]=TINTS[color]; out=hsvRgb(h-15+hue, clamp(s*sm), clamp(v*vm)); }
+      else if(color==='sunset') out=hsvRgb(h-15+262+clamp((Y-30)/135)*123, clamp(s*.92), v);
+      else if(color==='pearl'){
+        const tint=mix([1,.84,.93], [.76,.89,1], clamp((X+Y-100)/190));
+        out=hsvRgb(h, clamp(s*.16), clamp(v*1.02)).map((c,j)=>c*tint[j]);
+        out=mix(out, [.62,.66,.95], clamp((1-a)*2.2));
+        out=mix(out, [.36,.30,.42], dark);
+        if(a>.95) [[80,74,15,34,.95],[126,128,12,15,.6]].forEach(([cx,cy,rx,ry,w])=>{ out=mix(out, [1,1,1], Math.exp(-(((X-cx)/rx)**2+((Y-cy)/ry)**2)*1.6)*w*(1-dark)); });
+      }else if(color==='starry'){
+        out=hsvRgb(h-15+244, Math.max(.66, clamp(s*1.15+.08)), clamp(v*(.50+.36*(lum-.62))));
+        out=mix(out, [.62,.36,.80], clamp((Y-40)/140)*.45);
+        out=mix(out, [.72,.66,1], clamp((1-a)*1.4));
+        if(a>.9) specks.forEach(([x,y,rr])=>{
+          const dx=X-x, dy=Y-y; if(Math.abs(dx)>12 || Math.abs(dy)>12) return;
+          const d2=dx*dx+dy*dy;
+          const glow = rr>2 ? Math.max(Math.exp(-d2/3), Math.exp(-dx*dx/.6-dy*dy/26), Math.exp(-dy*dy/.6-dx*dx/26)) : Math.exp(-d2/(2*rr*rr));
+          out=mix(out, [1,.97,.86], glow);
+        });
+        out=mix(out, [1,.95,.98], dark);
+      }else return;
+      p[i]=out[0]*255; p[i+1]=out[1]*255; p[i+2]=out[2]*255;
+    }
+  }
+  async function tintSquid(color, poses){
+    const c=colorInfo(color).id;
+    if(c==='orig') return;
+    for(const pose of poses){
+      if(tinted[`${c}-${pose}`]) continue;
+      if(!plainSquid[pose]) plainSquid[pose] = await loadImg(`squid-${pose}.png`);
+      const img=plainSquid[pose]; if(!img) continue;
+      try{
+        const cv=document.createElement('canvas'); cv.width=img.naturalWidth; cv.height=img.naturalHeight;
+        const x=cv.getContext('2d'); x.drawImage(img, 0, 0);
+        const data=x.getImageData(0, 0, cv.width, cv.height);
+        recolor(data, c); x.putImageData(data, 0, 0);
+        tinted[`${c}-${pose}`] = cv.toDataURL('image/png');
+      }catch(e){ console.warn('recolor failed', e); return; }
+    }
+  }
+
+  /* effects: drawn on a square 1.6 times the squid's, centred on it (viewBox -60..260 around the 200x200 art) */
+  const FX_DEFS = '<radialGradient id="fxFilm"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#CFF4FF" stop-opacity=".04"/><stop offset=".86" stop-color="#BFEFFF" stop-opacity=".24"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></radialGradient>'
+    + '<linearGradient id="fxRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB6E1"/><stop offset=".3" stop-color="#FFF3A6"/><stop offset=".55" stop-color="#9BFFE0"/><stop offset=".8" stop-color="#8FD0FF"/><stop offset="1" stop-color="#D2AFFF"/></linearGradient>'
+    + '<linearGradient id="fxGold" gradientUnits="userSpaceOnUse" x1="-160" y1="0" x2="160" y2="0"><stop offset="0" stop-color="#FFF7CE"/><stop offset=".5" stop-color="#FFD36B"/><stop offset="1" stop-color="#FF9FD0"/></linearGradient>'
+    + '<radialGradient id="fxWarm"><stop offset="0" stop-color="#FFE1A8" stop-opacity=".42"/><stop offset="1" stop-color="#FFE1A8" stop-opacity="0"/></radialGradient>'
+    + '<radialGradient id="fxDot"><stop offset="0" stop-color="#FFE9A0" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A0" stop-opacity="0"/></radialGradient>'
+    + '<clipPath id="fxBackHalf"><rect x="-220" y="-220" width="440" height="220"/></clipPath><clipPath id="fxFrontHalf"><rect x="-220" y="0" width="440" height="220"/></clipPath>';
+  const sparkle = (x, y, r, fill) => { const k=r*.16; return `<path d="M${x} ${y-r}Q${x+k} ${y-k} ${x+r} ${y}Q${x+k} ${y+k} ${x} ${y+r}Q${x-k} ${y+k} ${x-r} ${y}Q${x-k} ${y-k} ${x} ${y-r}Z" fill="${fill||'#fff'}"/>`; };
+  const loopAttr = (attr, values, dur, begin) => `<animate attributeName="${attr}" values="${values}" dur="${dur}" begin="${begin||'0s'}" repeatCount="indefinite"/>`;
+  function fxInner(id, layer){
+    const back = layer==='back';
+    if(id==='bubble'){
+      if(back) return '';
+      const wobble = loopAttr('rx','138;141.5;138;134.5;138','1.5s') + loopAttr('ry','138;134.5;138;141.5;138','1.5s');
+      const oval = attrs => `<ellipse cx="100" cy="102" rx="138" ry="138" ${attrs}>${wobble}</ellipse>`;
+      let out = oval('fill="url(#fxFilm)"') + oval('fill="none" stroke="url(#fxRim)" stroke-width="14" opacity=".2"')
+        + oval('fill="none" stroke="url(#fxRim)" stroke-width="8" opacity=".32"') + oval('fill="none" stroke="url(#fxRim)" stroke-width="3.4"')
+        + '<path d="M-7.6 74C.6 22 36 -3 81 -11" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".92"/><circle cx="-10" cy="99" r="5.6" fill="#fff" opacity=".92"/>'
+        + '<path d="M205 141C191 179 163 201 128 212" stroke="#FFD3F0" stroke-width="5.5" fill="none" stroke-linecap="round" opacity=".75"/>';
+      [[-30,232,9,0],[40,258,6,1.1],[196,250,11,.5],[232,200,6.5,2],[-44,150,5,1.6],[150,262,7,2.4],[238,108,4.5,.2]].forEach(([x,y,r,t])=>{
+        out += `<g opacity="0"><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".14" stroke="#E6FBFF" stroke-width="1.6"/><circle cx="${x-r*.35}" cy="${y-r*.38}" r="${r*.24}" fill="#fff"/>`
+          + `<animateTransform attributeName="transform" type="translate" values="0 0;8 -60;0 -120" dur="3s" begin="-${t}s" repeatCount="indefinite"/>${loopAttr('opacity','0;1;1;0','3s',`-${t}s`)}</g>`;
+      });
+      return out;
+    }
+    if(id==='star'){
+      // a tilted ring with three comets; its far half is drawn behind the squid
+      const E='M160 0A160 49 0 1 1 -160 0A160 49 0 1 1 160 0', o=back?.6:1;
+      let ring = [[18,'url(#fxGold)',.16],[11,'url(#fxGold)',.22],[5.8,'url(#fxGold)',1],[1.8,'#fff',.85]].map(([w,c,a])=>`<path d="${E}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${(a*o).toFixed(2)}"/>`).join('');
+      // tails: the path counts as 300 long, three dashes 100 apart, moving 100 every 3s (the heads go round in 9s)
+      ring += [[38,4.5,.3],[27,8,.4],[15,11,.6]].map(([len,w,a])=>`<path d="${E}" fill="none" pathLength="300" stroke="#FFF4C6" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len} ${100-len}" opacity="${a}">${loopAttr('stroke-dashoffset',`${len-38};${len-138}`,'3s')}</path>`).join('');
+      ring += [0,1,2].map(n=>`<g><circle r="24" fill="url(#fxDot)"/>${sparkle(0,0,19)}<animateMotion dur="9s" begin="-${((38+100*n)*.03).toFixed(2)}s" repeatCount="indefinite" path="${E}"/></g>`).join('');
+      let out = `<g transform="translate(100 126) rotate(-13)"><g clip-path="url(#${back?'fxBackHalf':'fxFrontHalf'})">${ring}</g></g>`;
+      if(back) return '<ellipse cx="100" cy="108" rx="175" ry="164" fill="url(#fxWarm)"/>' + out;
+      [[-47,-20,0],[247,9,.9],[-18,242,1.7],[229,235,.4],[95,-49,2.2],[-52,111,1.2],[252,132,2.6]].forEach(([x,y,t])=>{
+        out += `<g opacity=".2">${sparkle(x,y,11,'#FFF1C2')}${loopAttr('opacity','.15;1;.15','3s',`-${t}s`)}</g>`;
+      });
+      return out;
+    }
+    return '';
+  }
+  const fxHTML = (id, layer) => { const inner=fxInner(id, layer); return inner ? `<svg class="fx" viewBox="-60 -60 320 320" aria-hidden="true">${inner}</svg>` : ''; };
+  const fxImage = (id, layer) => { const inner=fxInner(id, layer); return inner ? loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="864" height="864" viewBox="-60 -60 320 320"><defs>${FX_DEFS}</defs>${inner}</svg>`)) : Promise.resolve(null); };
+
+  /* scenery */
+  const sceneOK = {}; // id -> whether its picture could be loaded
+  async function loadScene(id){ if(!sceneOK[id]) sceneOK[id] = !!(await loadImg(`bg-${id}.jpg`)); return sceneOK[id]; }
+  function paintScene(el, backdrop, posKey){
+    const sc=sceneInfo(), on=!!sc && sceneOK[sc.id]!==false;
+    el.classList.toggle('has-bg', on);
+    backdrop.style.backgroundImage = on ? `url(bg-${sc.id}.jpg)` : '';
+    backdrop.style.backgroundPosition = on ? sc[posKey] : '';
+    if(on){ el.style.setProperty('--hill', sc.hill); el.style.setProperty('--hill-line', sc.line); el.style.setProperty('--weed', sc.dim); }
+  }
+  // puts the chosen colour, scenery and effect on everything that is already on screen
+  async function applyLook(){
+    await tintSquid(game.color, POSES);
+    if(sceneInfo()) await loadScene(game.scene);
+    document.body.style.setProperty('--halo', colorInfo(game.color).halo);
+    paintScene($('sea'), $('seaBackdrop'), 'pos');
+    wearOnGameSquid();
+    $('gameSquidImg').setAttribute('src', squidSrc('50'));
+  }
+
   /* ---- squid + accessories ---- */
   const loadImg = src => new Promise(res=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=src; });
   const customAcc = {}; // file key -> url of the user's own PNG, when one exists
@@ -2210,8 +2400,12 @@
     // no halo on the front half of a wrap-around item: it would draw a seam across the back half
     return `<svg${!back && a.back ? '' : ' class="acc"'} viewBox="0 0 200 200">${back ? a.back : a.svg}</svg>`;
   }
-  const squidHTML = (pose, acc) => `${accessoryHTML(acc,'back')}<img src="squid-${pose}.png" alt="花枝">${accessoryHTML(acc)}`;
+  const squidHTML = (pose, acc, color) => `${accessoryHTML(acc,'back')}<img src="${squidSrc(pose, color)}" alt="花枝">${accessoryHTML(acc)}`;
+  // the squid as it is dressed right now, effect included
+  const dressedHTML = pose => fxHTML(game.fx,'back') + squidHTML(pose, game.equipped) + fxHTML(game.fx,'front');
   function wearOnGameSquid(){
+    $('gameFxBack').innerHTML = fxHTML(game.fx, 'back');
+    $('gameFx').innerHTML = fxHTML(game.fx, 'front');
     $('gameAccBack').innerHTML = accessoryHTML(game.equipped, 'back');
     $('gameAcc').innerHTML = accessoryHTML(game.equipped);
   }
@@ -2310,7 +2504,7 @@
     });
     $('coinPill').insertAdjacentHTML('afterbegin', SHELL_SVG);
     // the gradients live once in a zero-size (not display:none, which Safari won't paint from) svg
-    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ACC_DEFS}${SCENE_DEFS}${STICKER_DEFS}</defs></svg>`);
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${ACC_DEFS}${SCENE_DEFS}${STICKER_DEFS}${FX_DEFS}</defs></svg>`);
   }
   function setGameMode(on){
     document.body.classList.toggle('in-game', on);
@@ -2366,7 +2560,8 @@
     $('gameHill').setAttribute('d', `M0 200V188Q90 ${178-rise*0.25} 180 ${182-rise*0.5}T360 ${178-rise}V200Z`);
     const pose = isPaused ? '20' : sprint ? '70' : '50'; // the pale squid is only for resting
     const img = $('gameSquidImg');
-    if(img.getAttribute('src')!==`squid-${pose}.png`) img.setAttribute('src', `squid-${pose}.png`);
+    if(img.getAttribute('src')!==squidSrc(pose)) img.setAttribute('src', squidSrc(pose));
+    sea.querySelectorAll('svg.fx').forEach(v=>{ if(v.pauseAnimations) isPaused ? v.pauseAnimations() : v.unpauseAnimations(); });
     $('stageLabel').textContent = isPaused ? '休息中' : seg ? `第 ${segmentStartIdx+1} 關・${seg.label}` : '自由游';
     if(isPaused && seg) $('segNowLabel').textContent = '休息中，按「繼續」出發';
 
@@ -2408,7 +2603,8 @@
     $('resWhy').textContent = s.durationSec>=MIN_COUNT_SEC
       ? `走滿 3 分鐘 ${mark(0)}　${s.program?'走完整套':'達到目標'} ${mark(1)}　本週第 3 次 ${mark(2)}`
       : '走滿 3 分鐘才會算星星';
-    $('resSquid').innerHTML = squidHTML(passed?'100':'70', game.equipped);
+    $('resSquid').innerHTML = dressedHTML(passed?'100':'70');
+    $('resSquid').classList.toggle('has-fx', !!fxHTML(game.fx,'front'));
     const p = s.shellParts || {walk:s.shells||0, bonus:0, station:0};
     const parts = [`走路 ${p.walk}`];
     if(p.bonus) parts.push(`過關 ${p.bonus}`);
@@ -2441,12 +2637,21 @@
   function roundRect(x, l, t, w, h, r){ x.beginPath(); x.moveTo(l+r,t); x.arcTo(l+w,t,l+w,t+h,r); x.arcTo(l+w,t+h,l,t+h,r); x.arcTo(l,t+h,l,t,r); x.arcTo(l,t,l+w,t,r); x.closePath(); }
   async function prepareShareCard(s, m){
     cardFile=null;
-    const [squid, acc, accBack] = await Promise.all([loadImg(`squid-${clearedWorkout(s)?'100':'70'}.png`), accessoryImage(game.equipped), accessoryImage(game.equipped, 'back')]);
+    const pose = clearedWorkout(s)?'100':'70', sc = sceneInfo();
+    await tintSquid(game.color, [pose]);
+    const [squid, acc, accBack, scenery, fxBack, fxFront] = await Promise.all([loadImg(squidSrc(pose)), accessoryImage(game.equipped), accessoryImage(game.equipped, 'back'),
+      sc ? loadImg(`bg-${sc.id}.jpg`) : null, fxImage(game.fx, 'back'), fxImage(game.fx, 'front')]);
     const W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d');
     const bg=x.createLinearGradient(0,0,0,H);
     bg.addColorStop(0,'#BFEFF4'); bg.addColorStop(.34,'#59B8D6'); bg.addColorStop(.72,'#1C6E99'); bg.addColorStop(1,'#0E466C');
     x.fillStyle=bg; x.fillRect(0,0,W,H);
+    const pill = (l, t, w, h, r, color) => { x.fillStyle=color; roundRect(x, l, t, w, h, r); x.fill(); };
+    if(scenery){
+      const k=Math.max(W/scenery.naturalWidth, H/scenery.naturalHeight), w=scenery.naturalWidth*k, h=scenery.naturalHeight*k;
+      x.drawImage(scenery, (W-w)/2, H-h, w, h);
+      pill(180, 44, W-360, 158, 40, 'rgba(255,255,255,.84)'); // keeps the dark title readable on a night picture
+    }
     const font=(w,px)=>`${w} ${px}px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif`;
     const d=new Date(s.startedAt);
     x.textAlign='center'; x.fillStyle='#0E466C';
@@ -2464,8 +2669,11 @@
     });
     if(squid){
       const wear = img => { if(!img) return; x.save(); x.shadowColor='rgba(255,165,135,.65)'; x.shadowBlur=24; x.drawImage(img, W/2-270, 350, 540, 540); x.restore(); };
+      const around = img => { if(img) x.drawImage(img, W/2-432, 188, 864, 864); }; // the effect square is 1.6 x the squid's
+      around(fxBack);
       wear(accBack); x.drawImage(squid, W/2-270, 350, 540, 540);
       if(acc && accBack) x.drawImage(acc, W/2-270, 350, 540, 540); else wear(acc);
+      around(fxFront);
     }
     x.fillStyle='#fff'; roundRect(x, 70, 930, W-140, 230, 40); x.fill();
     [['時間', fmtTime(s.durationSec)], ['公里', (s.distanceKm||0).toFixed(2)], ['大卡', String(sessionCalories(s))]].forEach(([label,val],i)=>{
@@ -2473,6 +2681,7 @@
       x.fillStyle='#8B8074'; x.font=font(600,34); x.fillText(label, cx, 1000);
       x.fillStyle='#241D14'; x.font=font(800,68); x.fillText(val, cx, 1095);
     });
+    if(scenery) pill(190, 1188, W-380, 68, 34, 'rgba(6,30,52,.62)');
     x.fillStyle='#fff'; x.font=font(700,40); x.fillText(`貝殼 +${shellsOf(s)}　下一站 ${m.next}`, W/2, 1235);
     try{
       c.toBlob(b=>{
@@ -2570,14 +2779,13 @@
   async function renderSquidView(){
     const list = await loadAllSessions();
     const km=totalKm(list), m=mapInfo(km), bal=shellBalance(list), st=streaks(list);
-    $('houseSquid').innerHTML = squidHTML(st.current>=3?'70':'50', game.equipped);
+    await tintSquid(game.color, POSES);
+    $('houseSquid').innerHTML = dressedHTML(st.current>=3?'70':'50');
+    paintScene($('houseStage'), $('houseBackdrop'), 'house');
     $('houseShells').textContent = bal;
     $('houseStreak').textContent = st.current ? `連續出航 ${st.current} 次（休息 1～2 天不會斷）` : '今天走一走，開始新的連續紀錄';
     $('houseKm').textContent = `累積 ${km.toFixed(1)} 公里，目前在${m.name}`;
-    $('shopGrid').innerHTML = ACCESSORIES.map(a=>{
-      const own=game.owned.includes(a.id), worn=game.equipped===a.id;
-      return `<button type="button" data-acc="${a.id}" class="${worn?'worn':''}"><span class="squid-pic">${squidHTML('50', a.id)}</span><b>${a.name}</b><span class="price">${worn?'穿著中':own?'點一下穿上':a.price+' 貝殼'}</span></button>`;
-    }).join('');
+    await renderShop(km);
     $('rewardList').innerHTML = game.rewards.map(r=>`<div class="reward-row"><span class="nm">${escapeHtml(r.name)}<br><small>${Number(r.price)||0} 貝殼</small></span><button type="button" data-redeem="${escapeHtml(r.id)}" ${bal<r.price?'disabled':''}>兌換</button><button type="button" class="x" data-del="${escapeHtml(r.id)}" aria-label="刪除這個獎勵">✕</button></div>`).join('') || '<div class="empty-note">還沒有設定獎勵</div>';
     $('couponList').innerHTML = game.coupons.length ? '<h2 style="margin:4px 0 2px;">我的獎勵券</h2>' + game.coupons.map(c=>`<div class="reward-row"><span class="nm">${escapeHtml(c.name)}<br><small>${escapeHtml(c.date)} 兌換</small></span><button type="button" data-used="${escapeHtml(c.id)}">用掉了</button></div>`).join('') : '';
     renderMap(km);
@@ -2585,13 +2793,65 @@
     $('medalGrid').innerHTML = MEDALS.map(b=>medalHTML(b, q)).join('');
     $('badgeGrid').innerHTML = BADGES.map(b=>`<div class="badge-card ${got.has(b.id)?'on':''}"><div class="ic">${starSVG(got.has(b.id), '#DDD2C0', '#D2C5B1')}</div><b>${b.name}</b>${b.desc}</div>`).join('');
   }
+  /* ---- the shop: four shelves, everything bought with shells and kept for good ---- */
+  const KINDS = {scene:[SCENES,'bg-','scene'], color:[COLORS,'col-','color'], fx:[EFFECTS,'fx-','fx'], acc:[ACCESSORIES,'','equipped']};
+  let shopTab = 'scene';
+  const itemKey = (kind, a) => KINDS[kind][1] + a.id;
+  const ownsItem = (kind, a) => !a.price || game.owned.includes(itemKey(kind, a));
+  function wearingItem(kind, a){
+    const on = game[KINDS[kind][2]];
+    if(kind==='scene') return a.id===(sceneInfo() ? on : 'home');
+    if(kind==='color') return a.id===colorInfo(on).id;
+    return a.id===on;
+  }
+  function shopItem(kind, a, km){
+    const own=ownsItem(kind, a), on=wearingItem(kind, a), locked = kind==='scene' && !own && km<a.km;
+    const label = on ? (kind==='scene' ? '使用中' : '穿著中') : own ? (kind==='scene' ? '點一下換過去' : '點一下穿上') : locked ? `游到 ${a.km} 公里解鎖` : `${a.price} 貝殼`;
+    let pic;
+    if(kind==='scene') pic = `<span class="thumb"${a.id==='home' ? '' : ` style="background-image:url(bg-${a.id}.jpg); background-position:${a.house}"`}></span>`;
+    else if(kind==='color') pic = `<span class="tile"><span class="squid-pic"><img src="${squidSrc('50', a.id)}" alt=""></span></span>`;
+    else if(kind==='fx') pic = `<span class="tile tall"><span class="squid-pic">${fxHTML(a.id,'back')}<img src="${squidSrc('50')}" alt="">${fxHTML(a.id,'front')}</span></span>`;
+    else pic = `<span class="squid-pic">${squidHTML('50', a.id)}</span>`;
+    return `<button type="button" data-kind="${kind}" data-id="${a.id}" class="${on?'worn':''}${locked?' locked':''}">${pic}<b>${a.name}</b><span class="price">${label}</span></button>`;
+  }
+  async function renderShop(km){
+    const tab=shopTab;
+    if(tab==='color') for(const c of COLORS) await tintSquid(c.id, ['50']);
+    if(tab!==shopTab) return; // another shelf was picked while this one was being painted
+    const forSale = Object.keys(KINDS).flatMap(kind=>KINDS[kind][0].filter(a=>a.price).map(a=>itemKey(kind, a)));
+    $('collectCount').textContent = `收集 ${forSale.filter(k=>game.owned.includes(k)).length}／${forSale.length}`;
+    document.querySelectorAll('#shopTabs .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+    const list = tab==='scene' ? [HOME_SCENE].concat(SCENES) : KINDS[tab][0];
+    $('shopGrid').className = 'shop' + (tab==='scene' || tab==='fx' ? ' two' : '');
+    $('shopGrid').innerHTML = list.map(a=>shopItem(tab, a, km)).join('');
+  }
+  async function onShopTab(e){
+    const b=e.target.closest('button[data-tab]'); if(!b) return;
+    shopTab=b.dataset.tab;
+    await renderShop(totalKm(await loadAllSessions()));
+  }
   async function onShopClick(e){
-    const b=e.target.closest('button[data-acc]'); if(!b) return;
-    const a=ACCESSORIES.find(x=>x.id===b.dataset.acc); if(!a) return;
-    if(game.owned.includes(a.id)){ game.equipped = game.equipped===a.id ? null : a.id; saveGame(); renderSquidView(); return; }
-    const bal = shellBalance(await loadAllSessions());
+    const b=e.target.closest('button[data-kind]'); if(!b) return;
+    const kind=b.dataset.kind, field=KINDS[kind][2];
+    const a = kind==='scene' && b.dataset.id==='home' ? HOME_SCENE : KINDS[kind][0].find(x=>x.id===b.dataset.id);
+    if(!a) return;
+    const use = async id => { game[field] = id; saveGame(); await applyLook(); await renderSquidView(); };
+    if(ownsItem(kind, a)){
+      // tapping a costume or effect that is already on takes it off
+      if((kind==='acc' || kind==='fx') && wearingItem(kind, a)) await use(null);
+      else await use(a.id==='home' || a.id==='orig' ? null : a.id);
+      return;
+    }
+    const list = await loadAllSessions();
+    if(kind==='scene' && totalKm(list)<a.km){ alertInline(`要先游到 ${a.km} 公里（${a.name}那一站）才能買喔`, 4000); return; }
+    const bal = shellBalance(list);
     if(bal<a.price){ alertInline(`貝殼不夠，還差 ${a.price-bal} 個`, 4000); return; }
-    alertCenter(`用 ${a.price} 貝殼買「${a.name}」？`, '買下來', ()=>{ game.owned.push(a.id); game.spent+=a.price; game.equipped=a.id; saveGame(); sfx('unlock'); renderSquidView(); });
+    // never take shells for a picture that is not there
+    if(kind==='scene' && !(await loadScene(a.id))){ alertInline('這張風景圖讀不到，檢查網路，或圖片檔有沒有一起上傳', 6000); return; }
+    alertCenter(`用 ${a.price} 貝殼買「${a.name}」？`, '買下來', ()=>{
+      if(ownsItem(kind, a)) return;
+      game.owned.push(itemKey(kind, a)); game.spent+=a.price; sfx('unlock'); use(a.id);
+    });
   }
   async function onRewardClick(e){
     const b=e.target.closest('button'); if(!b) return;
@@ -2619,7 +2879,7 @@
     if(!g || typeof g!=='object') return;
     game.owned = [...new Set(game.owned.concat(Array.isArray(g.owned)?g.owned:[]))];
     game.spent = Math.max(game.spent||0, Number(g.spent)||0);
-    if(!game.equipped && g.equipped) game.equipped = g.equipped;
+    ['equipped','scene','color','fx'].forEach(k=>{ if(!game[k] && g[k]) game[k] = g[k]; });
     const ids = new Set(game.coupons.map(c=>c.id));
     (Array.isArray(g.coupons)?g.coupons:[]).forEach(c=>{ if(c && !ids.has(c.id)) game.coupons.push(c); });
     const paid = new Set(game.claimed.map(c=>c.id));
@@ -2645,6 +2905,7 @@
   $('homeGameCard').addEventListener('click', ()=>switchView('squid'));
   $('shareCardBtn').addEventListener('click', shareCard);
   $('shopGrid').addEventListener('click', onShopClick);
+  $('shopTabs').addEventListener('click', onShopTab);
   $('chestCard').addEventListener('click', onChestClick);
   $('mapList').addEventListener('click', onMapClick);
   $('rewardList').addEventListener('click', onRewardClick);
@@ -2703,7 +2964,7 @@
     for(const s of list){
       if(s && s.id && s.startedAt){ await saveSession(s); n++; }
     }
-    if(data && data.game) mergeGame(data.game);
+    if(data && data.game){ mergeGame(data.game); await applyLook(); }
     await refreshHome(); await refreshHistory();
     alertInline(n ? `已匯入 ${n} 筆記錄` : '沒有可匯入的記錄', 6000);
   }
@@ -2777,6 +3038,7 @@
     renderFreeWalkCard();
     renderProgramList();
     initGameScene();
+    applyLook();
     switchView('home');
   })();
 
