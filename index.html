@@ -3,24 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What's Runnnn 花枝浪</title>
+<title>What's Runnnn 滾雪球</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="花枝浪">
-<meta name="theme-color" content="#F6F1E9">
+<meta name="apple-mobile-web-app-title" content="滾雪球">
+<meta name="theme-color" content="#EEF5FC">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F6F1E9;
+    --bg:#EEF5FC;
     --surface:#FFFFFF;
-    --surface-2:#F3ECE1;
-    --border:#EAE0D1;
-    --text:#241D14;
-    --text-dim:#8B8074;
-    --text-faint:#BBAF9F;
+    --surface-2:#E6EFF9;
+    --border:#D3E1F0;
+    --text:#1B2738;
+    --text-dim:#64748A;
+    --text-faint:#9DB0C6;
     --accent:#FF8A3D;
     --accent-dim:#FFE7D2;
     --teal:#1E9C8B;
@@ -28,8 +28,8 @@
     --danger:#E1524F;
     --danger-bg:#FCE2E1;
     --radius:20px;
-    --shadow:0 6px 20px rgba(60,40,15,.08);
-    --shadow-sm:0 2px 10px rgba(60,40,15,.06);
+    --shadow:0 6px 20px rgba(20,50,90,.08);
+    --shadow-sm:0 2px 10px rgba(20,50,90,.06);
     --badge-blue-bg:#E4EDFF; --badge-blue:#3E72E0;
     --badge-green-bg:#E1F5E8; --badge-green:#1FAA59;
     --badge-orange-bg:#FFE7D2; --badge-orange:#FF8A3D;
@@ -45,7 +45,7 @@
     padding-bottom:calc(78px + env(safe-area-inset-bottom, 0px));
     min-height:100vh;
     background:
-      radial-gradient(ellipse 900px 460px at 50% -8%, #FFDFC0 0%, rgba(255,223,192,0) 65%),
+      radial-gradient(ellipse 900px 460px at 50% -8%, #CBE3FA 0%, rgba(203,227,250,0) 65%),
       var(--bg);
   }
   .mono{font-family:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;}
@@ -58,7 +58,7 @@
     display:flex; align-items:center; justify-content:space-between;
     padding:calc(env(safe-area-inset-top, 0px) + 18px) 18px 14px;
     position:sticky; top:0; z-index:10;
-    background:rgba(246,241,233,.82);
+    background:rgba(238,245,252,.82);
     backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   }
   header.top h1{font-size:17px; letter-spacing:0.2px; color:var(--text);}
@@ -248,7 +248,7 @@
   /* ---- nav ---- */
   nav.bottom{
     position:fixed; bottom:0; left:0; right:0;
-    display:flex; background:rgba(255,255,255,.9); box-shadow:0 -2px 16px rgba(60,40,15,.07);
+    display:flex; background:rgba(255,255,255,.9); box-shadow:0 -2px 16px rgba(20,50,90,.07);
     backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
     padding:8px 6px calc(env(safe-area-inset-bottom) + 8px);
     z-index:20;
@@ -281,7 +281,7 @@
   .field-note{font-size:11.5px; color:var(--text-faint); margin-top:6px; line-height:1.5;}
   .link-btn{background:none; color:var(--teal); font-size:13px; padding:0; text-decoration:underline;}
 
-  /* ============ 花枝游泳版：運動中的海洋畫面 ============ */
+  /* ============ 雪人版：運動中的雪地畫面 ============ */
   body.in-game{padding-bottom:0;}
   body.in-game header.top, body.in-game nav.bottom{display:none;}
   body.in-game main{padding:0;}
@@ -289,40 +289,42 @@
   body.in-game #connectBanner{margin:calc(env(safe-area-inset-top, 0px) + 6px) 8px 6px; padding:10px 12px;}
   #wo-live{flex:1; min-height:0; flex-direction:column;}
 
-  .sea{position:relative; flex:1; min-height:270px; overflow:hidden; background:linear-gradient(180deg,#BFEFF4 0%,#59B8D6 34%,#1C6E99 72%,#0E466C 100%); --flow:8s; --beat:1.3s; --tilt:0deg;}
-  .sea::after{content:''; position:absolute; inset:0; background:radial-gradient(circle at 8% 58%, rgba(255,60,50,.42), transparent 62%); opacity:0; transition:opacity .4s; pointer-events:none; z-index:1;}
+  .sea{position:relative; flex:1; min-height:270px; overflow:hidden; background:#97C5EC url(bg-home.jpg) 50% 100%/cover no-repeat; --flow:8s; --beat:1.3s; --tilt:0deg;}
+  .sea::after{content:''; position:absolute; inset:0; background:radial-gradient(circle at 8% 58%, rgba(255,90,80,.34), transparent 62%); opacity:0; transition:opacity .4s; pointer-events:none; z-index:1;}
   .sea.shark::after{opacity:1;}
   .sea.paused *{animation-play-state:paused !important;}
-  .sea .rays{position:absolute; inset:0; background:linear-gradient(105deg,transparent 14%,rgba(255,255,255,.18) 19%,transparent 25%), linear-gradient(100deg,transparent 46%,rgba(255,255,255,.13) 52%,transparent 60%), linear-gradient(110deg,transparent 70%,rgba(255,255,255,.12) 74%,transparent 80%); animation:ray 7s ease-in-out infinite alternate;}
+  .sea .rays{opacity:.45; position:absolute; inset:0; background:linear-gradient(105deg,transparent 14%,rgba(255,255,255,.18) 19%,transparent 25%), linear-gradient(100deg,transparent 46%,rgba(255,255,255,.13) 52%,transparent 60%), linear-gradient(110deg,transparent 70%,rgba(255,255,255,.12) 74%,transparent 80%); animation:ray 7s ease-in-out infinite alternate;}
   @keyframes ray{from{transform:translateX(-12px)}to{transform:translateX(14px)}}
-  .sea .bubble{position:absolute; bottom:-20px; border-radius:50%; border:1px solid rgba(255,255,255,.6); background:radial-gradient(circle at 32% 30%, rgba(255,255,255,.95) 0 11%, rgba(255,255,255,.3) 30%, rgba(190,235,255,.12) 65%, rgba(255,255,255,.42) 100%); box-shadow:0 0 6px rgba(210,245,255,.45); animation:rise linear infinite;}
-  @keyframes rise{to{transform:translate(-26px,-85vh)}}
+  .sea .bubble{position:absolute; top:-20px; border-radius:50%; background:radial-gradient(circle, #fff 0 35%, rgba(255,255,255,.55) 65%, rgba(255,255,255,0) 100%); animation:rise linear infinite;}
+  @keyframes rise{to{transform:translate(-70px,85vh)}}
   .sea .bed{position:absolute; left:0; bottom:0; width:100%; height:52%;}
-  .sea .weeds{position:absolute; left:0; bottom:0; width:200%; height:90px; animation:scroll var(--flow) linear infinite; filter:drop-shadow(0 0 4px rgba(200,255,238,.4));}
+  .sea .weeds{position:absolute; left:0; bottom:15%; width:200%; height:104px; animation:scroll var(--flow) linear infinite;}
   .sea .fin svg{filter:drop-shadow(0 0 8px rgba(195,228,255,.8));}
   .sea .chest svg{filter:drop-shadow(0 0 8px rgba(255,205,140,.85));}
   @keyframes scroll{to{transform:translateX(-50%)}}
-  .sea .squid{position:absolute; left:38%; top:58%; width:clamp(92px, 30vw, 132px); height:clamp(92px, 30vw, 132px); transform:translate(-50%,-50%) rotate(var(--tilt)); transition:transform .6s, left 1.2s ease-out; z-index:3;}
+  .sea .squid{position:absolute; left:38%; top:var(--gy, 82%); width:clamp(92px, 30vw, 132px); height:clamp(92px, 30vw, 132px); transform:translate(-50%,-94%) rotate(var(--tilt)); transform-origin:50% 94%; transition:transform .6s, top .6s, left 1.2s ease-out; z-index:3;}
+  .sea .squid-bob{animation-name:hop; transform-origin:50% 95%;}
+  @keyframes hop{from{transform:translateY(0) scale(1.04,.96)}to{transform:translateY(-12px) scale(.98,1.02)}}
   .squid-bob{position:relative; width:100%; height:100%; animation:bob var(--beat) ease-in-out infinite alternate;}
   .squid-bob img, .squid-bob svg, #gameAcc, #gameAccBack{position:absolute; inset:0; width:100%; height:100%;}
-  .acc{filter:drop-shadow(0 0 4px rgba(255,165,135,.7));} /* the same soft halo the squid has */
+  .acc{filter:drop-shadow(0 0 4px rgba(225,242,255,.8));} /* the same soft halo the squid has */
   .squid-bob .main{filter:drop-shadow(0 0 14px rgba(255,190,150,.55));}
   @keyframes bob{from{transform:translateY(-6px) scale(1,.96)}to{transform:translateY(7px) scale(.96,1.04)}}
-  .sea .shell{position:absolute; left:100%; width:28px; height:28px; z-index:2; animation:drift 4.6s linear infinite; filter:drop-shadow(0 0 6px rgba(255,190,165,.85));}
+  .sea .shell{position:absolute; left:100%; width:28px; height:28px; z-index:2; animation:drift 4.6s linear infinite; filter:drop-shadow(0 0 6px rgba(255,255,255,.95));}
   .sea .shell svg{width:100%; height:100%;}
   @keyframes drift{to{transform:translateX(-120vw) rotate(-30deg)}}
   .sea.climb .shell, .sea.shark .shell{display:none;}
-  .sea .plus{position:absolute; left:52%; top:46%; z-index:4; font-weight:900; font-size:18px; color:#FFE3A8; text-shadow:0 1px 3px rgba(0,0,0,.45); opacity:0; pointer-events:none;}
+  .sea .plus{position:absolute; left:52%; top:46%; z-index:4; font-weight:900; font-size:18px; color:#fff; text-shadow:0 1px 4px rgba(10,40,90,.75); opacity:0; pointer-events:none;}
   .sea .plus.go{animation:plusup 1.8s ease-out;}
   @keyframes plusup{0%{opacity:0; transform:translateY(8px)}15%{opacity:1}70%{opacity:1; transform:translateY(-26px)}100%{opacity:0; transform:translateY(-34px)}}
-  .sea .fin{position:absolute; left:-55%; top:59%; width:49%; max-width:215px; z-index:2; opacity:0; transition:opacity .4s, left 1.2s ease-out; transform:translateY(-50%) rotate(-6deg);}
+  .sea .fin{position:absolute; left:-55%; top:var(--gf, 82%); width:38%; max-width:150px; z-index:2; opacity:0; transition:opacity .4s, left 1.2s ease-out; transform:translateY(-94%);}
   .sea.shark .fin{opacity:1; left:4%; animation:chase 1.8s ease-in-out infinite alternate;}
   .sea.shark .squid{left:70%;}
   .sea .fin svg{display:block; width:100%; overflow:visible;}
-  .sea.shark .fin .tail{transform-origin:56px 70px; animation:swish .42s ease-in-out infinite alternate;}
-  @keyframes chase{from{transform:translate(-10px,-46%) rotate(-3deg)}to{transform:translate(12px,-54%) rotate(-9deg)}}
-  @keyframes swish{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-  .sea .chest{position:absolute; right:14px; top:44%; width:60px; z-index:2; opacity:0; transition:opacity .4s;}
+  .sea.shark .fin .tail{transform-origin:75px 75px; animation:roll 1.5s linear infinite;}
+  @keyframes chase{from{transform:translate(-8px,-94%)}to{transform:translate(12px,-97%)}}
+  @keyframes roll{to{transform:rotate(360deg)}}
+  .sea .chest{position:absolute; right:14px; top:var(--gr, 76%); transform:translateY(-92%); width:60px; z-index:2; opacity:0; transition:opacity .4s, top .6s;}
   .sea.climb .chest{opacity:1;}
 
   .sea .hud{position:absolute; left:10px; right:10px; top:calc(env(safe-area-inset-top, 0px) + 8px); display:flex; justify-content:space-between; align-items:flex-start; gap:8px; z-index:5;}
@@ -370,7 +372,7 @@
   .game-panel .control-row .btn-stop{background:var(--surface); color:var(--danger); border:1.5px solid #E4B4B2;}
 
   /* ---- 過關結算 ---- */
-  .result-head{text-align:center; background:linear-gradient(180deg,#0E466C,#1C6E99 62%,#59B8D6); color:#fff; border-radius:18px; padding:16px 12px 12px; margin:-6px -6px 16px;}
+  .result-head{text-align:center; background:linear-gradient(180deg,#27508C,#4C84C0 62%,#8FC0EA); color:#fff; border-radius:18px; padding:16px 12px 12px; margin:-6px -6px 16px;}
   .result-head h3{font-size:26px; letter-spacing:.06em; margin:0;}
   .stars{display:flex; justify-content:center; gap:8px; margin:8px 0 2px;}
   .stars svg{width:44px; height:44px;}
@@ -393,7 +395,7 @@
   .pic-overlay{position:fixed; inset:0; background:rgba(20,14,8,.85); z-index:120; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:20px; color:#fff; font-size:14px;}
   .pic-overlay img{max-width:100%; max-height:72vh; border-radius:14px; -webkit-touch-callout:default;}
 
-  /* ---- 花枝小屋 / 首頁的冒險卡 ---- */
+  /* ---- 雪人小屋 / 首頁的冒險卡 ---- */
   .home-game{display:block; width:100%; text-align:left; background:var(--surface); box-shadow:var(--shadow); border-radius:var(--radius); padding:14px 20px; margin-bottom:14px; font-size:13px; color:var(--text);}
   .home-game .row{display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
   .home-game b{font-size:15px;}
@@ -422,7 +424,7 @@
   .map-card{padding:16px 10px 10px;}
   .map-card h2{padding:0 8px;}
   .sea-map{height:520px; overflow-y:auto; border-radius:16px; -webkit-overflow-scrolling:touch;}
-  .sea-inner{position:relative; background:linear-gradient(180deg,#2F6E92 0%,#4C9CBE 18%,#86CFE2 45%,#C9F0F4 100%);}
+  .sea-inner{position:relative; background:linear-gradient(180deg,#2E4F8A 0%,#5488C2 18%,#93C0E8 45%,#C6DFF5 100%);}
   .sea-inner>svg{position:absolute; left:0; top:0; width:100%;}
   .stk{display:block; flex:none; border-radius:50%; overflow:hidden;}
   .stk svg{width:100%; height:100%;}
@@ -471,21 +473,21 @@
   .badges{display:grid; grid-template-columns:repeat(2,1fr); gap:8px;}
   .badge-card{text-align:center; background:var(--surface-2); border-radius:14px; padding:10px 6px; font-size:11px; color:var(--text-faint);}
   .badge-card b{display:block; font-size:12.5px; margin:4px 0 1px; color:var(--text-dim);}
-  .badge-card .ic{width:34px; height:34px; margin:0 auto; border-radius:50%; background:#EDE5D8; display:grid; place-items:center;}
+  .badge-card .ic{width:34px; height:34px; margin:0 auto; border-radius:50%; background:#DCE8F4; display:grid; place-items:center;}
   .badge-card .ic svg{width:23px; height:23px;}
   .badge-card.on{background:var(--accent-dim); color:var(--text-dim);}
   .badge-card.on b{color:var(--text);}
   .badge-card.on .ic{background:#fff; box-shadow:0 0 9px rgba(255,190,100,.7);}
-  /* ---- 收集品：風景、花枝顏色、特效 ---- */
+  /* ---- 收集品：風景、雪人顏色、特效 ---- */
   .sea .backdrop, .house-stage .backdrop{position:absolute; inset:0; background-size:cover; background-repeat:no-repeat;}
   .sea.has-bg .rays{opacity:.45;}
-  .sea.has-bg #gameHill{fill:var(--hill); stroke:var(--hill-line); fill-opacity:.9; stroke-opacity:.75;}
-  .sea.has-bg .weeds{filter:var(--weed) drop-shadow(0 0 4px rgba(200,255,238,.25));}
-  .squid-bob .main, .house-stage img[alt="花枝"]{filter:drop-shadow(0 0 14px var(--halo, rgba(255,190,150,.55)));}
+  .sea.has-bg #gameHill{fill:var(--hill); stroke:var(--hill-line); stroke-opacity:.75;}
+  .sea.has-bg .weeds{filter:var(--weed);}
+  .squid-bob .main, .house-stage img[alt="雪人"]{filter:drop-shadow(0 0 14px var(--halo, rgba(255,190,150,.55)));}
   .squid-bob svg.fx, .squid-pic svg.fx{inset:auto; left:-30%; top:-30%; width:160%; height:160%; overflow:visible; pointer-events:none;}
   .result-head .squid-pic.has-fx{margin:34px auto 28px;}
   .house-card{padding:0; overflow:hidden;}
-  .house-stage{position:relative; height:310px; overflow:hidden; background:linear-gradient(180deg,#BFEFF4 0%,#59B8D6 34%,#1C6E99 72%,#0E466C 100%);}
+  .house-stage{position:relative; height:310px; overflow:hidden; background:#97C5EC url(bg-home.jpg) 50% 100%/cover no-repeat;}
   .house-stage .squid-pic{position:absolute; left:50%; top:54%; width:150px; height:150px; margin:-75px 0 0 -75px; animation:bob 1.4s ease-in-out infinite alternate;}
   .house-stats{padding:12px 18px 14px;}
   .house-stats .big{font-size:24px; font-weight:700;}
@@ -494,9 +496,9 @@
   .shop-head small{font-size:12px; font-weight:700; color:#C2621F; white-space:nowrap;}
   #shopTabs{margin-bottom:10px;}
   .shop.two{grid-template-columns:1fr 1fr;}
-  .shop .thumb{display:block; width:100%; aspect-ratio:4/3; border-radius:10px; background:linear-gradient(180deg,#BFEFF4,#59B8D6 40%,#1C6E99 80%,#0E466C); background-size:cover;}
+  .shop .thumb{display:block; width:100%; aspect-ratio:4/3; border-radius:10px; background:#97C5EC url(bg-home.jpg) 50% 100%/cover;}
   .shop button.locked .thumb{filter:grayscale(.85) brightness(.6);}
-  .shop .tile{display:grid; place-items:center; width:100%; padding:6px 0; border-radius:10px; background:linear-gradient(180deg,#59B8D6,#17608A);}
+  .shop .tile{display:grid; place-items:center; width:100%; padding:6px 0; border-radius:10px; background:linear-gradient(180deg,#7DB2E2,#3A6BA8);}
   .shop .tile.tall{padding:20px 0 16px;}
   .shop .tile.tall .squid-pic{width:62px; height:62px;}
   @media (prefers-reduced-motion: reduce){ .sea *, .stars svg, .house-stage .squid-pic{animation:none !important;} }
@@ -566,7 +568,7 @@
 <body>
 
 <header class="top">
-  <h1>What's Runnnn 花枝浪</h1>
+  <h1>What's Runnnn 滾雪球</h1>
   <div style="display:flex; align-items:center; gap:8px;">
     <div class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">未連線</span></div>
     <button class="icon-btn" id="settingsBtn" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M4.2 4.2l1.8 1.8M18 18l1.8 1.8M3 12h2.5M18.5 12H21M4.2 19.8L6 18M18 6l1.8-1.8"/></svg></button>
@@ -625,7 +627,7 @@
         <div id="freeWalkCard"></div>
       </div>
       <div class="card">
-        <h2>海浪菜單</h2>
+        <h2>風雪菜單</h2>
         <div id="waveCard"></div>
       </div>
       <div class="card">
@@ -640,20 +642,17 @@
       <button class="cta-start" id="startWorkoutBtn">開始</button>
     </div>
 
-    <!-- live session: 花枝游泳版 -->
+    <!-- live session: 雪人版 -->
     <div id="wo-live" style="display:none;">
       <div class="sea" id="sea">
         <div class="backdrop" id="seaBackdrop"></div>
         <div class="rays"></div>
-        <svg class="bed" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true"><path id="gameHill" fill="url(#sandFill)" stroke="#FFF3E4" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 200V188Q90 178 180 182T360 178V200Z"></path></svg>
-        <svg class="weeds" viewBox="0 0 720 96" preserveAspectRatio="none" aria-hidden="true">
-          <g><path d="M30 96C18 80 40 70 30 52C22 38 32 24 40 28C48 32 36 42 44 54C56 72 32 82 42 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 96C46 84 60 78 56 64C53 54 64 50 66 58C70 74 56 82 64 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 84C38 74 42 68 39 59M36 40q-1-6 3-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M122 96V80C122 74 110 76 110 64C110 57 120 57 120 64C120 68 122 68 125 68V54C125 46 137 46 137 54V72C139 72 141 72 141 66C141 59 151 59 151 66C151 78 137 78 137 82V96Z" fill="url(#coralFill)" stroke="#EF7C96" stroke-width="2.5" stroke-linejoin="round"/><path d="M129 66V54M114 64v-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><g transform="translate(184 15) scale(1 .84)"><path d="M30 96C18 80 40 70 30 52C22 38 32 24 40 28C48 32 36 42 44 54C56 72 32 82 42 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 96C46 84 60 78 56 64C53 54 64 50 66 58C70 74 56 82 64 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 84C38 74 42 68 39 59M36 40q-1-6 3-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/></g></g>
-          <g transform="translate(360 0)"><path d="M30 96C18 80 40 70 30 52C22 38 32 24 40 28C48 32 36 42 44 54C56 72 32 82 42 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 96C46 84 60 78 56 64C53 54 64 50 66 58C70 74 56 82 64 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 84C38 74 42 68 39 59M36 40q-1-6 3-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M122 96V80C122 74 110 76 110 64C110 57 120 57 120 64C120 68 122 68 125 68V54C125 46 137 46 137 54V72C139 72 141 72 141 66C141 59 151 59 151 66C151 78 137 78 137 82V96Z" fill="url(#coralFill)" stroke="#EF7C96" stroke-width="2.5" stroke-linejoin="round"/><path d="M129 66V54M114 64v-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><g transform="translate(184 15) scale(1 .84)"><path d="M30 96C18 80 40 70 30 52C22 38 32 24 40 28C48 32 36 42 44 54C56 72 32 82 42 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 96C46 84 60 78 56 64C53 54 64 50 66 58C70 74 56 82 64 96Z" fill="url(#weedFill)" stroke="#3DB596" stroke-width="2.5" stroke-linejoin="round"/><path d="M37 84C38 74 42 68 39 59M36 40q-1-6 3-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/></g></g>
-        </svg>
+        <svg class="weeds" viewBox="0 0 720 100" preserveAspectRatio="none" aria-hidden="true"><g><g transform="translate(40 98) scale(0.95)"><rect x="-5" y="-14" width="10" height="20" fill="#8A6048"/><path d="M0-96L22-60H11L29-36H15L36-8H-36L-15-36H-29L-11-60H-22Z" fill="url(#weedFill)" stroke="#3C8F86" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-96L22-60Q10-66 2-58Q-8-68-22-60ZM-11-42Q-20-42-29-36L-19-49ZM29-36Q20-46 8-38L16-51ZM36-8Q22-20 10-10Q-2-22-14-10Q-24-18-36-8L-24-23H25Z" fill="#fff"/></g><g transform="translate(92 98) scale(0.62)"><rect x="-5" y="-14" width="10" height="20" fill="#8A6048"/><path d="M0-96L22-60H11L29-36H15L36-8H-36L-15-36H-29L-11-60H-22Z" fill="url(#weedFill)" stroke="#3C8F86" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-96L22-60Q10-66 2-58Q-8-68-22-60ZM-11-42Q-20-42-29-36L-19-49ZM29-36Q20-46 8-38L16-51ZM36-8Q22-20 10-10Q-2-22-14-10Q-24-18-36-8L-24-23H25Z" fill="#fff"/></g><g transform="translate(196 98)" stroke="#7DBCE8" stroke-width="2.4" stroke-linejoin="round"><path d="M-30 0L-36-26L-22-44L-8-28L-6 0Z" fill="#BDE6FB"/><path d="M-12 0L-14-50L2-70L18-48L14 0Z" fill="#E2F6FF"/><path d="M10 0L16-30L30-38L38-20L32 0Z" fill="#A9DBF7"/><path d="M2-70V0" stroke="#fff"/></g><g transform="translate(286 98) scale(0.8)"><rect x="-5" y="-14" width="10" height="20" fill="#8A6048"/><path d="M0-96L22-60H11L29-36H15L36-8H-36L-15-36H-29L-11-60H-22Z" fill="url(#weedFill)" stroke="#3C8F86" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-96L22-60Q10-66 2-58Q-8-68-22-60ZM-11-42Q-20-42-29-36L-19-49ZM29-36Q20-46 8-38L16-51ZM36-8Q22-20 10-10Q-2-22-14-10Q-24-18-36-8L-24-23H25Z" fill="#fff"/></g><g transform="translate(330 98) scale(0.5)"><rect x="-5" y="-14" width="10" height="20" fill="#8A6048"/><path d="M0-96L22-60H11L29-36H15L36-8H-36L-15-36H-29L-11-60H-22Z" fill="url(#weedFill)" stroke="#3C8F86" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-96L22-60Q10-66 2-58Q-8-68-22-60ZM-11-42Q-20-42-29-36L-19-49ZM29-36Q20-46 8-38L16-51ZM36-8Q22-20 10-10Q-2-22-14-10Q-24-18-36-8L-24-23H25Z" fill="#fff"/></g></g><g transform="translate(360 0)"><g transform="translate(40 98) scale(0.95)"><rect x="-5" y="-14" width="10" height="20" fill="#8A6048"/><path d="M0-96L22-60H11L29-36H15L36-8H-36L-15-36H-29L-11-60H-22Z" fill="url(#weedFill)" stroke="#3C8F86" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-96L22-60Q10-66 2-58Q-8-68-22-60ZM-11-42Q-20-42-29-36L-19-49ZM29-36Q20-46 8-38L16-51ZM36-8Q22-20 10-10Q-2-22-14-10Q-24-18-36-8L-24-23H25Z" fill="#fff"/></g><g transform="translate(92 98) scale(0.62)"><rect x="-5" y="-14" width="10" height="20" fill="#8A6048"/><path d="M0-96L22-60H11L29-36H15L36-8H-36L-15-36H-29L-11-60H-22Z" fill="url(#weedFill)" stroke="#3C8F86" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-96L22-60Q10-66 2-58Q-8-68-22-60ZM-11-42Q-20-42-29-36L-19-49ZM29-36Q20-46 8-38L16-51ZM36-8Q22-20 10-10Q-2-22-14-10Q-24-18-36-8L-24-23H25Z" fill="#fff"/></g><g transform="translate(196 98)" stroke="#7DBCE8" stroke-width="2.4" stroke-linejoin="round"><path d="M-30 0L-36-26L-22-44L-8-28L-6 0Z" fill="#BDE6FB"/><path d="M-12 0L-14-50L2-70L18-48L14 0Z" fill="#E2F6FF"/><path d="M10 0L16-30L30-38L38-20L32 0Z" fill="#A9DBF7"/><path d="M2-70V0" stroke="#fff"/></g><g transform="translate(286 98) scale(0.8)"><rect x="-5" y="-14" width="10" height="20" fill="#8A6048"/><path d="M0-96L22-60H11L29-36H15L36-8H-36L-15-36H-29L-11-60H-22Z" fill="url(#weedFill)" stroke="#3C8F86" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-96L22-60Q10-66 2-58Q-8-68-22-60ZM-11-42Q-20-42-29-36L-19-49ZM29-36Q20-46 8-38L16-51ZM36-8Q22-20 10-10Q-2-22-14-10Q-24-18-36-8L-24-23H25Z" fill="#fff"/></g><g transform="translate(330 98) scale(0.5)"><rect x="-5" y="-14" width="10" height="20" fill="#8A6048"/><path d="M0-96L22-60H11L29-36H15L36-8H-36L-15-36H-29L-11-60H-22Z" fill="url(#weedFill)" stroke="#3C8F86" stroke-width="2.4" stroke-linejoin="round"/><path d="M0-96L22-60Q10-66 2-58Q-8-68-22-60ZM-11-42Q-20-42-29-36L-19-49ZM29-36Q20-46 8-38L16-51ZM36-8Q22-20 10-10Q-2-22-14-10Q-24-18-36-8L-24-23H25Z" fill="#fff"/></g></g></svg>
+        <svg class="bed" viewBox="0 0 360 200" preserveAspectRatio="none" aria-hidden="true"><path id="gameHill" fill="url(#sandFill)" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 200V134Q90 126 180 130T360 126V200Z"></path></svg>
         <div class="chest" aria-hidden="true"><svg viewBox="0 0 64 60"><g stroke="#E8935A" stroke-width="2.6" stroke-linejoin="round"><path d="M7 30C7 15 17 9 32 9s25 6 25 21Z" fill="url(#woodFill)"/><rect x="7" y="30" width="50" height="24" rx="7" fill="url(#woodFill)"/><rect x="5" y="26" width="54" height="9" rx="4.5" fill="url(#accGold)" stroke="#F0A83C"/><rect x="25" y="25" width="14" height="17" rx="5" fill="url(#accGold)" stroke="#F0A83C"/></g><circle cx="32" cy="32" r="2.6" fill="#B26A2E"/><path d="M32 33v4" stroke="#B26A2E" stroke-width="2.4" stroke-linecap="round"/><path d="M15 22q4-8 14-9M12 43v5" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M55 3l1.7 4.6 4.6 1.7-4.6 1.7L55 15.600l-1.700-4.600-4.600-1.700 4.600-1.700Z" fill="#FFF3C4"/></svg></div>
-        <div class="fin" aria-hidden="true"><svg viewBox="0 0 220 130"><defs><linearGradient id="skG" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="112"><stop offset="0" stop-color="#62A8E9"/><stop offset=".55" stop-color="#93C6F4"/><stop offset="1" stop-color="#CDE8FD"/></linearGradient><linearGradient id="skP" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="126"><stop offset="0" stop-color="#97C8F4"/><stop offset=".18" stop-color="#9ECCF6"/><stop offset=".43" stop-color="#8EC3F3"/><stop offset="1" stop-color="#B7DCFB"/></linearGradient><linearGradient id="skM" gradientUnits="userSpaceOnUse" x1="172" y1="90" x2="200" y2="70"><stop offset="0" stop-color="#6B2440"/><stop offset="1" stop-color="#A84C68"/></linearGradient><radialGradient id="skHi"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="skSh"><stop offset="0" stop-color="#3876C2" stop-opacity=".6"/><stop offset="1" stop-color="#3876C2" stop-opacity="0"/></radialGradient><clipPath id="skJaw"><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500L147 96L165 86Z" ><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z"/></path></clipPath><clipPath id="skBody"><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87C166 90 157 95.500 150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77Z"/></clipPath><clipPath id="skTail"><path d="M64 69C58 67 54 65 50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77L64 71Z"/></clipPath><clipPath id="skPec"><path d="M155 67L151 77C140 99 125 117 101 126C111 113 117 99 119 80L121 67Z"/></clipPath></defs><g stroke-linejoin="round" stroke-linecap="round"><g class="tail"><path d="M64 69C58 67 54 65 50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77L64 71Z" fill="url(#skG)"/><g clip-path="url(#skTail)" fill="none" stroke="#fff"><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="14" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="13" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="12" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="11" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="10" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="9" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="8" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="7" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="6" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="5" opacity="0.028"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" stroke-width="4" opacity="0.028"/></g><ellipse cx="25" cy="40" rx="4" ry="15" transform="rotate(-34 25 40)" fill="url(#skHi)" opacity="0.7"/><path d="M50 62C38 54 28 34 8 20C19 37 24 55 27 70C24 82 19 95 10 108C29 103 40 86 50 77" fill="none" stroke="#72B0E7" stroke-width="3.200"/></g><g class="jaw"><path d="M171 87L184 69L204 68C199 75 196 83 196 92C188 89 179 87 171 87Z" fill="url(#skM)"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z;M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z;M171 87L184 69L204 68C201 70 199 73 197 76C187 78 177 83 171 87Z;M171 87L184 69L204 68C201 70 199 73 197 76C187 78 177 83 171 87Z;M171 87L184 69L204 68C199 76 196.500 85 196.500 95C188 90.500 179 87.500 171 87Z"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500L147 96L165 86Z" fill="#E5F3FE"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500L147 96L165 86Z;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500L147 96L165 86Z"/></path><g clip-path="url(#skJaw)" fill="none" stroke="#fff" stroke-linecap="butt"><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="14" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="11.5" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="9" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="7" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" stroke-width="5" opacity=".055"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path></g><path d="M171 87C179 87 188 89 196 92C194 97.500 186 100.500 172 100.300C164 100.200 156 99.600 150 98.500" fill="none" stroke="#72B0E7" stroke-width="3.200"><animate attributeName="d" dur=".7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.52;.64;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C177 83 187 78 197 76C196 83 186 93 172 96.500C164 98 156 98.800 150 98.500;M171 87C179 87.500 188 90.500 196.500 95C194.500 100 186 102.500 172 101.300C164 100.600 156 99.600 150 98.500"/></path></g><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87C166 90 157 95.500 150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77Z" fill="url(#skG)"/><g clip-path="url(#skBody)"><path d="M218 62C204 67 190 68 174 70C156 72 142 79 122 80C100 82 80 78 68 76C61 75 55 76 50 77L46 130H172V96L218 62Z" fill="#E9F6FF" opacity=".9"/><ellipse cx="165" cy="51" rx="27" ry="8" transform="rotate(9 165 51)" fill="url(#skHi)" opacity="0.6"/><ellipse cx="95" cy="61" rx="22" ry="6" transform="rotate(-9 95 61)" fill="url(#skHi)" opacity="0.45"/><ellipse cx="115" cy="27" rx="6" ry="17" transform="rotate(-31 115 27)" fill="url(#skHi)" opacity="0.6"/><g fill="none" stroke="#fff" stroke-linecap="butt"><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="14" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="14" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="13" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="13" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="12" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="12" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="11" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="11" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="10" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="10" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="9" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="9" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="8" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="8" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="7" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="7" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="6" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="6" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="5" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="5" opacity="0.028"/><path d="M40 52C44 56 47 59.500 50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" stroke-width="4" opacity="0.028"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77C46 81 43 84 40 88" stroke-width="4" opacity="0.028"/></g></g><path d="M204.800 68.300C204.400 71.500 203 74.200 200.900 76.400C200.200 74.200 199.700 71.800 199.200 69ZM198.800 68.800C198.100 73.800 196.200 77.800 193.300 80.800C192.600 77.800 192.400 74.400 192.100 70.800ZM191.600 70.800C190.800 75.800 188.800 80 185.900 83C185.200 80.200 184.900 77.200 184.600 74ZM184.200 74.200C183.600 78.400 182.100 81.600 179.800 83.800C179.300 81.800 179 79.600 178.800 77.400Z" transform="translate(0 .7)" fill="#fff" stroke="#fff" stroke-width=".6"/><path d="M50 62L68 56Q69 50 65 45Q77 46 84 52C92 49 100 47 109 45C111 32 107 18 98 8C119 11 136 25 144 41C172 42 198 51 212 62Q216 67 210 70C200 70 184 72 171 87" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M150 98.500C148 98.200 146 98 143 98C119 99 94 95 77 90C74 96 68 101 60 102C65 96 67 91 66 85C61 82 55 79 50 77" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M155 67L151 77C140 99 125 117 101 126C111 113 117 99 119 80L121 67Z" fill="url(#skP)"/><g clip-path="url(#skPec)" fill="none" stroke="#fff"><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="14" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="13" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="12" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="11" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="10" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="9" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="8" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="7" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="6" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="5" opacity="0.028"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" stroke-width="4" opacity="0.028"/></g><ellipse cx="129" cy="100" rx="4" ry="15" transform="rotate(38 129 100)" fill="url(#skHi)" opacity="0.7"/><path d="M151 77C140 99 125 117 101 126C111 113 117 99 119 80" fill="none" stroke="#72B0E7" stroke-width="3.200"/><path d="M139.500 61q-4 8.500 0 16.500M149 59q-4.500 9 0 18M158.500 59q-3.500 7.500 0 14.500" fill="none" stroke="#63A0DC" stroke-width="2.500"/><g fill="#fff"><ellipse cx="160" cy="49" rx="4.200" ry="2" transform="rotate(10 160 49)" opacity=".95"/><circle cx="168.500" cy="50.500" r="1.100" opacity=".9"/><ellipse cx="110" cy="19" rx="1.500" ry="3.200" transform="rotate(-36 110 19)" opacity=".9"/></g><ellipse cx="181" cy="54" rx="12" ry="5" transform="rotate(20 181 54)" fill="url(#skSh)"/><path d="M175.500 55.500C180 55.500 186 57.500 190 60.500C189 64.500 185.500 66.200 182.200 65.800C178 65.200 175.800 61 175.500 55.500Z" fill="#43263A"/><circle cx="184.400" cy="60.300" r="1.600" fill="#fff"/><circle cx="180.400" cy="62.900" r=".750" fill="#fff" opacity=".85"/></g></svg></div>
-        <div class="squid"><div class="squid-bob"><span id="gameFxBack"></span><span id="gameAccBack"></span><img class="main" id="gameSquidImg" src="squid-50.png" alt="花枝"><span id="gameAcc"></span><span id="gameFx"></span></div></div>
-        <span class="plus" id="shellPlus" aria-hidden="true">+1 貝殼</span>
+        <div class="fin" aria-hidden="true"><svg viewBox="0 0 150 150"><defs><radialGradient id="ballG" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#EAF4FD"/><stop offset="1" stop-color="#A9CCEC"/></radialGradient></defs><circle cx="75" cy="75" r="68" fill="url(#ballG)" stroke="#8DB9E0" stroke-width="3.4"/><g class="tail"><path d="M75 22a53 53 0 0 1 48 30M27 98a53 53 0 0 1-4-34M96 123a53 53 0 0 1-42 1" fill="none" stroke="#B4D3EF" stroke-width="6" stroke-linecap="round"/><path d="M118 98l22 12M44 24L34 4M12 62l-10-8" stroke="#8A5A40" stroke-width="5" stroke-linecap="round"/><g fill="#7DBBAA"><path d="M60 14l10-10l4 12Z"/><path d="M112 118l14 2l-8 10Z"/></g></g><g fill="none" stroke="#5A3A3A" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 54l18 8M104 54l-18 8"/><path d="M52 100q8-10 15 0t15 0t15 0" fill="none"/></g><g fill="#5A3A3A"><circle cx="61" cy="72" r="6.5"/><circle cx="93" cy="72" r="6.5"/></g><g fill="#fff"><circle cx="63" cy="70" r="2.1"/><circle cx="95" cy="70" r="2.1"/></g></svg></div>
+        <div class="squid"><div class="squid-bob"><span id="gameFxBack"></span><span id="gameAccBack"></span><img class="main" id="gameSquidImg" src="squid-50.png" alt="雪人"><span id="gameAcc"></span><span id="gameFx"></span></div></div>
+        <span class="plus" id="shellPlus" aria-hidden="true">+1 雪花</span>
 
         <div class="hud">
           <div class="tag"><small id="liveModeLabel">自由走</small><b id="stageLabel">出發</b></div>
@@ -722,7 +721,7 @@
 
   </section>
 
-  <!-- 花枝小屋 -->
+  <!-- 雪人小屋 -->
   <section class="view" id="view-squid">
     <div class="card house-card">
       <div class="house-stage" id="houseStage">
@@ -730,7 +729,7 @@
         <div class="squid-pic" id="houseSquid"></div>
       </div>
       <div class="house-stats">
-        <div class="big"><span id="houseShells">0</span> 貝殼</div>
+        <div class="big"><span id="houseShells">0</span> 雪花</div>
         <div>
           <div class="sub" id="houseStreak"></div>
           <div class="sub" id="houseKm"></div>
@@ -738,10 +737,10 @@
       </div>
     </div>
     <div class="card">
-      <div class="shop-head"><h2>花枝商店（點一下購買或換上）</h2><small id="collectCount"></small></div>
+      <div class="shop-head"><h2>雪人商店（點一下購買或換上）</h2><small id="collectCount"></small></div>
       <div class="seg-toggle" id="shopTabs">
         <button type="button" class="seg-btn active" data-tab="scene">風景</button>
-        <button type="button" class="seg-btn" data-tab="color">花枝顏色</button>
+        <button type="button" class="seg-btn" data-tab="color">雪人顏色</button>
         <button type="button" class="seg-btn" data-tab="fx">特效</button>
         <button type="button" class="seg-btn" data-tab="acc">裝扮</button>
       </div>
@@ -752,12 +751,12 @@
       <div id="rewardList"></div>
       <div class="reward-add">
         <input id="rewardName" placeholder="新增獎勵，例如：看電影" style="flex:1;">
-        <input id="rewardPrice" type="number" inputmode="numeric" placeholder="貝殼" style="width:72px;">
+        <input id="rewardPrice" type="number" inputmode="numeric" placeholder="雪花" style="width:72px;">
         <button type="button" class="btn-secondary" id="rewardAddBtn" style="padding:9px 14px;">新增</button>
       </div>
       <div id="couponList" style="margin-top:14px;"></div>
     </div>
-    <div class="card map-card"><h2>航海地圖（到站收貼紙，點一下看大圖）</h2><div class="sea-map" id="mapScroll"><div class="sea-inner" id="mapList"></div></div></div>
+    <div class="card map-card"><h2>雪地地圖（到站收貼紙，點一下看大圖）</h2><div class="sea-map" id="mapScroll"><div class="sea-inner" id="mapList"></div></div></div>
     <div class="card"><h2>成就徽章（銅 → 銀 → 金）</h2><div class="medals" id="medalGrid"></div><div class="badges" id="badgeGrid"></div></div>
   </section>
 
@@ -774,7 +773,7 @@
 <nav class="bottom">
   <button data-view="home" class="active"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span>首頁</button>
   <button data-view="workout"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="M6 21l2.5-6 3 2 1.5-4.5 4 2.5"/><path d="M9 15l-3.5 2.5"/></svg></span>運動</button>
-  <button data-view="squid"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 2-6 5.5-6 9.5h12C18 8.5 16 5 12 3z"/><path d="M8 12.5V18M11 12.5V21M13 12.5V21M16 12.5V18"/></svg></span>花枝</button>
+  <button data-view="squid"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="4.5"/><path d="M8.8 10.8a5.8 5.8 0 1 0 6.4 0M6.6 14.5L3 12M17.4 14.5L21 12M10.5 7h.01M13.5 7h.01M12 16h.01"/></svg></span>雪人</button>
   <button data-view="history"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v2.2h6V3.5"/><path d="M8.2 11h7.6M8.2 14.6h7.6M8.2 7.4h4"/></svg></span>記錄</button>
 </nav>
 
@@ -797,7 +796,7 @@
 
     <div class="field">
       <label><input type="checkbox" id="voiceToggle"> 語音提醒（換速度前喊一聲）</label>
-      <label><input type="checkbox" id="sfxToggle"> 遊戲音效（撿到貝殼、過關）</label>
+      <label><input type="checkbox" id="sfxToggle"> 遊戲音效（撿到雪花、過關）</label>
     </div>
 
     <button class="link-btn" id="showBackup" style="margin-top:18px;">備份／搬移記錄</button>
@@ -826,7 +825,7 @@
       <button class="btn-secondary" id="disconnectBtn" style="flex:1;">中斷藍牙連線</button>
       <button class="btn-primary" id="closeSettingsBtn" style="flex:1;">完成</button>
     </div>
-    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v10 · 花枝游泳版</div>
+    <div style="text-align:center; color:var(--text-faint); font-size:11px; margin-top:16px;">版本 v10 · 雪人版</div>
   </div>
 </div>
 
@@ -2139,12 +2138,15 @@
 
   const SHORTCUT_GUIDE = `1. 打開「捷徑」App → 右上角「+」新增捷徑\n2. 把捷徑命名為你等一下要填在上面欄位的名字（例如「DD05記錄」）\n3. 加入動作「從輸入取得字典」(Get Dictionary from Input)\n4. 加入動作「記錄健身紀錄」(Log Workout)：\n   - 運動類型：步行\n   - 持續時間：點欄位插入「辭典」變數 → 選鍵 durationMin，單位選分鐘\n   - 距離：點欄位插入「辭典」變數 → 選鍵 distanceKm，單位選公里\n   - 熱量：點欄位插入「辭典」變數 → 選鍵 calories\n5. 想順便把步數也寫進健康App的話，再加一個動作「記錄健康樣本」(Log Health Sample)：\n   - 樣本類型：步數\n   - 數值：點欄位插入「辭典」變數 → 選鍵 steps\n   - 日期：目前的日期\n   （步數優先用機器回報的數值，機器沒有回報時才用距離換算估計）\n6. 存檔即可，之後在這個網頁按「存入 Apple 健康」會自動跳出捷徑幫你寫入`;
 
-  /* ============ 花枝游泳版：遊戲層 ============ */
+  /* ============ 雪人版：遊戲層 ============ */
   // This layer only reads workout state to draw and reward. It never sends treadmill commands.
   const GAME_KEY = 'dd05_game_v1';
   const MIN_COUNT_SEC = 180; // shorter workouts earn no stars or badges
   // [name, cumulative km]: about a new station a week at first, further apart later, then it laps
-  const STATIONS = [['花枝灣',0],['貝殼沙灘',5],['珊瑚礁',10],['海草森林',15],['燈塔島',20],['海豚灣',25],['珍珠洞',30],['沉船遺跡',40],['水母花園',50],['鯨魚海溝',60],['海龜島',75],['彩虹礁',90],['寶藏洞',110],['人魚港',130],['極光海',160]];
+  const STATIONS = [['雪人小鎮',0],['初雪草原',5],['冰晶湖',10],['雪松森林',15],['暖爐小屋',20],['企鵝灣',25],['冰柱洞',30],['雪橇驛站',40],['冰燈花園',50],['白熊冰原',60],['麋鹿谷',75],['彩虹雪嶺',90],['寶藏冰窟',110],['溫泉雪村',130],['極光雪原',160]];
+  // records saved by the ocean version still carry the old station names
+  const OLD_STATIONS = ['花枝灣','貝殼沙灘','珊瑚礁','海草森林','燈塔島','海豚灣','珍珠洞','沉船遺跡','水母花園','鯨魚海溝','海龜島','彩虹礁','寶藏洞','人魚港','極光海'];
+  const newStation = n => { const i=OLD_STATIONS.indexOf(n); return i<0 ? n : STATIONS[i][0]; };
   const DEFAULT_REWARDS = [{id:'r1', name:'手搖飲一杯', price:200}, {id:'r2', name:'逛街買一樣小東西', price:600}];
   // Items sit on the same 200x200 canvas as the squid art. A transparent 200x200 PNG named
   // acc-<id>.png (and acc-<id>-back.png for a part behind the squid) next to index.html
@@ -2160,16 +2162,16 @@
     + '<radialGradient id="accLens" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="#E0A487" stop-opacity="0.5"/><stop offset="1" stop-color="#7A4338" stop-opacity="0.74"/></radialGradient>';
   const ACCESSORIES = [
     {id:'bow', name:'蝴蝶結', price:100, svg:'<g transform="translate(133 50) rotate(22)" stroke="#F5858C" stroke-width="2.6" stroke-linejoin="round" fill="url(#accPink)"><path d="M-3 0C-11-17-29-19-29-4C-29 13-13 17-3 3Z"/><path d="M3 0C11-17 29-19 29-4C29 13 13 17 3 3Z"/><circle r="7.5"/></g><g transform="translate(133 50) rotate(22)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity="0.9"><path d="M-23-7q3-6 10-5M13-12q7-1 9 5M-3-3h0.1"/></g>'},
-    {id:'cap', name:'船長帽', price:200, svg:'<path d="M69 48C66 27 80 13 100 13S134 27 131 48Z" fill="url(#accCream)" stroke="#FBAE96" stroke-width="2.8" stroke-linejoin="round"/><path d="M67 45Q100 36 133 45L135 55Q100 46 65 55Z" fill="url(#accSky)" stroke="#7FB6E2" stroke-width="2.4" stroke-linejoin="round"/><path d="M64 54Q100 45 136 54Q129 66 100 64Q71 66 64 54Z" fill="url(#accSky)" stroke="#74ACDC" stroke-width="2.4" stroke-linejoin="round"/><circle cx="100" cy="30" r="8" fill="url(#accGold)" stroke="#F6B257" stroke-width="2"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M77 33q2-10 12-14" stroke-width="4.5"/><path d="M75 57q11-5 25-5" stroke-width="3" opacity="0.8"/></g><circle cx="97.5" cy="27.5" r="2.2" fill="#fff"/>'},
-    {id:'glasses', name:'墨鏡', price:350, svg:'<g fill="url(#accLens)" stroke="#9A5A4A" stroke-width="2.8"><rect x="66" y="126" width="30" height="23" rx="11.5"/><rect x="104" y="126" width="30" height="23" rx="11.5"/></g><path d="M96 135q4-4 8 0M66 135l-14-5M134 135l14-5" fill="none" stroke="#9A5A4A" stroke-width="2.8" stroke-linecap="round"/><path d="M72 133q3-4 10-3.5M110 133q3-4 10-3.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/><g fill="#fff" opacity="0.75"><circle cx="90" cy="143" r="1.8"/><circle cx="128" cy="143" r="1.8"/></g>'},
-    {id:'ring', name:'游泳圈', price:600,
+    {id:'cap', name:'毛線帽', price:200, svg:'<g stroke-linejoin="round"><path d="M58 54C56 24 76 12 100 12S144 24 142 54Z" fill="url(#accSky)" stroke="#5E9BD4" stroke-width="2.8"/><path d="M62 36l10-7 10 7 9-7 9 7 9-7 9 7 10-7 10 7" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/><rect x="52" y="46" width="96" height="19" rx="9.5" fill="url(#accCream)" stroke="#9CC3E6" stroke-width="2.6"/><path d="M66 50v11M80 50v11M94 50v11M108 50v11M122 50v11M135 50v11" stroke="#C5DBEF" stroke-width="2.8" stroke-linecap="round"/><circle cx="100" cy="11" r="10" fill="url(#accCream)" stroke="#9CC3E6" stroke-width="2.6"/></g>'},
+    {id:'glasses', name:'墨鏡', price:350, svg:'<g transform="translate(0 -33)"><g fill="url(#accLens)" stroke="#9A5A4A" stroke-width="2.8"><rect x="66" y="126" width="30" height="23" rx="11.5"/><rect x="104" y="126" width="30" height="23" rx="11.5"/></g><path d="M96 135q4-4 8 0M66 135l-14-5M134 135l14-5" fill="none" stroke="#9A5A4A" stroke-width="2.8" stroke-linecap="round"/><path d="M72 133q3-4 10-3.5M110 133q3-4 10-3.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/><g fill="#fff" opacity="0.75"><circle cx="90" cy="143" r="1.8"/><circle cx="128" cy="143" r="1.8"/></g></g>'},
+    {id:'ring', name:'雪圈', price:600,
       back:'<g fill="none"><path d="M42 154A58 14 0 0 1 158 154" stroke="#84B9E6" stroke-width="19"/><path d="M42 154A58 14 0 0 1 158 154" stroke="url(#accFoam)" stroke-width="14.5"/><path d="M42 154A58 14 0 0 1 158 154" stroke="url(#accSky)" stroke-width="14.5" pathLength="100" stroke-dasharray="0 12 15 46 15 12"/></g>',
       svg:'<g fill="none"><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="#84B9E6" stroke-width="19"/><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="url(#accFoam)" stroke-width="14.5"/><path d="M43.3 150.7A58 16 0 1 0 156.7 150.7" stroke="url(#accSky)" stroke-width="14.5" pathLength="100" stroke-dasharray="0 17 18 30 18 17"/><path d="M44 151A56 16 0 0 0 156 151" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.95" pathLength="100" stroke-dasharray="11 6 1 82" stroke-dashoffset="-6"/></g>'},
     {id:'crown', name:'皇冠', price:1000, svg:'<path d="M73 50C70 40 68 31 68 23q0-5 4-2l14 11 10-17q4-5 8 0l10 17 14-11q4-3 4 2c0 8-2 17-5 27Q100 43 73 50Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.8" stroke-linejoin="round"/><path d="M72 48q28-8 56 0l-1 8q-27-7-54 0Z" fill="url(#accGold)" stroke="#F6B04E" stroke-width="2.4" stroke-linejoin="round"/><g fill="url(#accPink)" stroke="#F5858C" stroke-width="1.4"><circle cx="69" cy="20" r="4.6"/><circle cx="100" cy="11" r="5"/><circle cx="131" cy="20" r="4.6"/><circle cx="100" cy="37" r="5.8"/></g><g fill="#fff"><circle cx="98" cy="35" r="2"/><circle cx="98.5" cy="9.5" r="1.6"/></g><path d="M77 33q1 7 3 11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/>'},
   ];
-  const SHELL_SVG = '<svg viewBox="0 0 48 48"><path d="M16 39h16l3 6H13Z" fill="url(#shellFill)" stroke="#F99C87" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 22C3 15 7 12 11 13C11 7 17 5 20 9C21 4 27 4 28 9C31 5 37 7 37 13C41 12 45 15 43 22C40 33 33 41 24 41S8 33 5 22Z" fill="url(#shellFill)" stroke="#F99C87" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 36V14M19 35L13 18M29 35l6-17M15 32L9 23M33 32l6-9" stroke="#FCAE98" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M11 19q2-6 8-7" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
+  const SHELL_SVG = '<svg viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="8" opacity=".9"><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(0 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(60 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(120 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(180 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(240 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(300 24 24)"/></g><g stroke="#3F93DC" stroke-width="4"><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(0 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(60 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(120 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(180 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(240 24 24)"/><path d="M24 24V4.500M17.500 7.500L24 14L30.500 7.500" transform="rotate(300 24 24)"/></g></g></svg>';
   // soft gradients for the sea creatures and stars, same painting style as the squid
-  const SCENE_DEFS = [['shellFill','#FFF4EC','#FFBFAA'], ['woodFill','#FFE6C4','#F2A565'], ['weedFill','#C8F6E6','#48C3A4'], ['coralFill','#FFD4DB','#F98BA2'], ['sandFill','#FFE9D2','#E9B08C'], ['starFill','#FFF4C8','#FFBF55']]
+  const SCENE_DEFS = [['shellFill','#DDF1FF','#6DB4EE'], ['woodFill','#FFE6C4','#F2A565'], ['weedFill','#8FD0BF','#3F9C8C'], ['coralFill','#FFD4DB','#F98BA2'], ['sandFill','#FFFFFF','#BCD8F1'], ['starFill','#FFF4C8','#FFBF55']]
     .map(([id,top,bottom])=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>`).join('');
   const STAR_PATH = 'M12 2l3 6.5 7 .8-5.2 4.7 1.4 7L12 17.5 5.8 21l1.4-7L2 9.3l7-.8z';
   const starSVG = (on, offFill, offLine) => `<svg viewBox="0 0 24 24" class="${on?'on':''}"><path d="${STAR_PATH}" fill="${on?'url(#starFill)':offFill}" stroke="${on?'#F6B04E':offLine}" stroke-width="2" stroke-linejoin="round"/>${on?'<path d="M8.3 10.6q1.2-.3 2-2" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>':''}</svg>`;
@@ -2237,18 +2239,18 @@
   const TIER_NAMES = ['銅牌','銀牌','金牌'];
   const weeksOfThree = q => { const c={}; q.forEach(s=>{ const w=weekNum(s.startedAt); c[w]=(c[w]||0)+1; }); return Object.values(c).filter(n=>n>=3).length; };
   const MEDALS = [
-    {id:'km', name:'航海里程', tiers:[10,50,100], unit:'公里', desc:n=>`累積游 ${n} 公里`, val:q=>totalKm(q)},
-    {id:'times', name:'出航次數', tiers:[10,50,100], unit:'次', desc:n=>`運動 ${n} 次`, val:q=>q.length},
+    {id:'km', name:'滾雪里程', tiers:[10,50,100], unit:'公里', desc:n=>`累積走 ${n} 公里`, val:q=>totalKm(q)},
+    {id:'times', name:'出發次數', tiers:[10,50,100], unit:'次', desc:n=>`運動 ${n} 次`, val:q=>q.length},
     {id:'long', name:'耐力王', tiers:[30,45,60], unit:'分鐘', desc:n=>`一次走滿 ${n} 分鐘`, val:q=>q.reduce((a,s)=>Math.max(a, s.durationSec||0), 0)/60},
-    {id:'hours', name:'航行時數', tiers:[10,30,60], unit:'小時', desc:n=>`累積走 ${n} 小時`, val:q=>q.reduce((a,s)=>a+(s.durationSec||0), 0)/3600},
-    {id:'streak', name:'連續出航', tiers:[7,14,30], unit:'次', desc:n=>`連續出航 ${n} 次`, val:q=>streaks(q).best},
+    {id:'hours', name:'滾雪時數', tiers:[10,30,60], unit:'小時', desc:n=>`累積走 ${n} 小時`, val:q=>q.reduce((a,s)=>a+(s.durationSec||0), 0)/3600},
+    {id:'streak', name:'連續出發', tiers:[7,14,30], unit:'次', desc:n=>`連續出發 ${n} 次`, val:q=>streaks(q).best},
     {id:'week', name:'熱血一週', tiers:[1,4,12], unit:'週', desc:n=>`${n} 週走滿 3 次`, val:q=>weeksOfThree(q)},
   ];
   const BADGES = [
-    {id:'first', name:'初次出航', desc:'走完第一次', test:q=>q.length>=1},
+    {id:'first', name:'初次出發', desc:'走完第一次', test:q=>q.length>=1},
     {id:'climb', name:'爬坡高手', desc:'爬到坡度 15%', test:q=>q.some(s=>(s.samples||[]).some(p=>p.incline>=15))},
-    {id:'early', name:'早起花枝', desc:'早上 8 點前出發', test:q=>q.some(s=>new Date(s.startedAt).getHours()<8)},
-    {id:'night', name:'夜游花枝', desc:'晚上 9 點後出發', test:q=>q.some(s=>new Date(s.startedAt).getHours()>=21)},
+    {id:'early', name:'早起雪人', desc:'早上 8 點前出發', test:q=>q.some(s=>new Date(s.startedAt).getHours()<8)},
+    {id:'night', name:'夜行雪人', desc:'晚上 9 點後出發', test:q=>q.some(s=>new Date(s.startedAt).getHours()>=21)},
   ];
   const tierOf = (b, q) => { const v=b.val(q); return b.tiers.filter(n=>v>=n).length; };
   const earnedBadges = list => { const q=qualifying(list); return BADGES.filter(b=>b.test(q)).map(b=>b.id).concat(MEDALS.flatMap(b=>b.tiers.slice(0, tierOf(b,q)).map((n,i)=>`${b.id}:${i}`))); };
@@ -2259,8 +2261,8 @@
   }
   function medalHTML(b, q){
     const v=b.val(q), t=tierOf(b,q), shown=b.tiers[Math.max(0,t-1)], next=b.tiers[t];
-    const fill = t ? `url(#st-${['bronze','silver','gold'][t-1]})` : '#EDE5D8';
-    const edge = t ? ['#B0673C','#8C9BB0','#D9932F'][t-1] : '#CDBFAB';
+    const fill = t ? `url(#st-${['bronze','silver','gold'][t-1]})` : '#DCE8F4';
+    const edge = t ? ['#B0673C','#8C9BB0','#D9932F'][t-1] : '#AFC3D9';
     const svg = `<svg viewBox="0 0 60 64"><path d="M16 2h11l6 18-12 4ZM44 2H33l-6 18 12 4Z" fill="#FF9C93" opacity="${t?1:.35}"/><circle cx="30" cy="40" r="21" fill="${fill}" stroke="${edge}" stroke-width="3"/><circle cx="30" cy="40" r="15" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><text x="30" y="46" text-anchor="middle" font-size="16" font-weight="800" fill="#6B4A2A">${shown}</text></svg>`;
     let todo = '金牌到手！';
     if(next!==undefined){
@@ -2308,18 +2310,18 @@
   /* ---- things to collect with shells: scenery, squid colours, effects ---- */
   // Scenery pictures sit next to index.html as bg-<id>.jpg; a scene is for sale once the map reaches its station.
   // hill / line / dim tint the slope and the weeds so they belong to the picture behind them.
-  const HOME_SCENE = {id:'home', name:'花枝灣', price:0, km:0};
+  const HOME_SCENE = {id:'home', name:'雪人小鎮', price:0, km:0};
   const SCENES = [
-    {id:'shell', name:'貝殼沙灘', price:100, km:5, hill:'#F4D6A6', line:'#FFF7E6', dim:'brightness(1)', pos:'50% 100%', house:'50% 100%'},
-    {id:'reef', name:'珊瑚礁', price:200, km:10, hill:'#E7BE92', line:'#FFF0D6', dim:'brightness(1)', pos:'50% 100%', house:'50% 100%'},
-    {id:'kelp', name:'海草森林', price:200, km:15, hill:'#2E6A58', line:'#A9E6C4', dim:'brightness(.85)', pos:'50% 100%', house:'50% 60%'},
-    {id:'light', name:'燈塔島', price:250, km:20, hill:'#173B63', line:'#9DCAEA', dim:'brightness(.7) saturate(.8)', pos:'50% 0%', house:'50% 18%'},
-    {id:'wreck', name:'沉船遺跡', price:300, km:40, hill:'#1E4A60', line:'#93D2CC', dim:'brightness(.65) saturate(.75)', pos:'50% 100%', house:'50% 80%'},
-    {id:'jelly', name:'水母花園', price:400, km:50, hill:'#2B2768', line:'#AE9FF2', dim:'brightness(.62) saturate(.9)', pos:'50% 100%', house:'50% 30%'},
-    {id:'aurora', name:'極光海', price:600, km:160, hill:'#123A5C', line:'#A0F2DA', dim:'brightness(.65) saturate(.8)', pos:'50% 0%', house:'50% 35%'},
+    {id:'shell', name:'初雪草原', price:100, km:5, hill:'#F2F8FE', line:'#FFFFFF', dim:'brightness(1)', pos:'50% 100%', house:'50% 100%'},
+    {id:'reef', name:'冰晶湖', price:200, km:10, hill:'#E4F2FC', line:'#FFFFFF', dim:'brightness(1)', pos:'50% 100%', house:'50% 100%'},
+    {id:'kelp', name:'雪松森林', price:200, km:15, hill:'#E2F2F0', line:'#FFFFFF', dim:'brightness(.9)', pos:'50% 100%', house:'50% 100%'},
+    {id:'light', name:'暖爐小屋', price:250, km:20, hill:'#D9CDEA', line:'#FFF0F0', dim:'brightness(.8)', pos:'50% 100%', house:'50% 100%'},
+    {id:'wreck', name:'雪橇驛站', price:300, km:40, hill:'#B7CDEC', line:'#EAF3FF', dim:'brightness(.72)', pos:'50% 100%', house:'50% 100%'},
+    {id:'jelly', name:'冰燈花園', price:400, km:50, hill:'#A395DE', line:'#DDD3FF', dim:'brightness(.65)', pos:'50% 100%', house:'50% 100%'},
+    {id:'aurora', name:'極光雪原', price:600, km:160, hill:'#8FBFD2', line:'#C9FBEA', dim:'brightness(.62)', pos:'50% 100%', house:'50% 100%'},
   ];
   const COLORS = [
-    {id:'orig', name:'珊瑚橘', price:0, halo:'rgba(255,190,150,.55)'},
+    {id:'orig', name:'經典雪白', price:0, halo:'rgba(225,242,255,.7)'},
     {id:'sakura', name:'櫻花粉', price:150, halo:'rgba(255,170,205,.6)'},
     {id:'mint', name:'薄荷綠', price:150, halo:'rgba(150,240,205,.55)'},
     {id:'sky', name:'天空藍', price:150, halo:'rgba(150,210,255,.6)'},
@@ -2329,7 +2331,7 @@
     {id:'pearl', name:'珍珠白', price:400, halo:'rgba(235,240,255,.8)'},
     {id:'starry', name:'星空', price:600, halo:'rgba(170,140,255,.75)'},
   ];
-  const EFFECTS = [{id:'bubble', name:'泡泡罩', price:250}, {id:'star', name:'星環', price:400}];
+  const EFFECTS = [{id:'bubble', name:'雪晶球', price:250}, {id:'star', name:'星環', price:400}];
   const POSES = ['20','50','70','100'];
   const colorInfo = id => COLORS.find(c=>c.id===id) || COLORS[0];
   const sceneInfo = () => SCENES.find(x=>x.id===game.scene) || null;
@@ -2337,7 +2339,8 @@
   /* colours: the squid pictures are repainted in the browser, once per colour and pose */
   const tinted = {}, plainSquid = {};
   const squidSrc = (pose, color) => tinted[`${colorInfo(color===undefined ? game.color : color).id}-${pose}`] || `squid-${pose}.png`;
-  const TINTS = {sakura:[338,.80,1], mint:[158,.92,.96], sky:[204,.95,.99], lav:[262,.82,.99], lemon:[43,1.05,1]};
+  // each colour: [hue of the scarf and earmuffs, tint of the snow]
+  const TINTS = {sakura:[335,[1,.72,.84]], mint:[165,[.60,.93,.80]], sky:[212,[.55,.80,1]], lav:[265,[.78,.68,1]], lemon:[38,[1,.87,.45]]};
   // star specks of the starry squid, in the 200x200 art: [x, y, radius]
   const SPECKS = [[75,171,1.1],[92,174,2.4],[125,168,.9],[78,161,1.1],[69,140,2.4],[95,58,1.1],[126,58,2.4],[65,171,.9],[105,172,2.4],[136,129,2.4],[138,167,2.4],[62,113,.9],[108,75,1.3],[131,131,1.3],[98,149,2.4],[118,109,2.4],[119,79,1.3],[122,61,1.3],[114,166,.9],[136,74,1.3],[81,51,.9],[56,108,.9],[97,58,.9],[143,126,.9],[93,170,1.3],[115,91,1.1],[49,99,.9],[121,157,.9],[70,124,1.3],[123,87,1.1],[88,100,1.3],[62,116,2.4],[103,153,2.4],[132,163,.9]];
   function hsvRgb(h, s, v){
@@ -2358,27 +2361,36 @@
       const v=Math.max(r,g,b), d=v-Math.min(r,g,b), s=v>1e-6 ? d/v : 0;
       const h = d>1e-6 ? 60*(v===r ? ((g-b)/d+6)%6 : v===g ? (b-r)/d+2 : (r-g)/d+4) : 0;
       const X=((i/4)%W)*k, Y=Math.floor(i/4/W)*k;
-      let out;
-      if(TINTS[color]){ const [hue,sm,vm]=TINTS[color]; out=hsvRgb(h-15+hue, clamp(s*sm), clamp(v*vm)); }
-      else if(color==='sunset') out=hsvRgb(h-15+262+clamp((Y-30)/135)*123, clamp(s*.92), v);
-      else if(color==='pearl'){
+      // three kinds of pixels: the red scarf/earmuffs, the snow, and the rest (nose, twigs, eyes, trophy), which keeps its colour
+      const cheek = Y>110 && Math.min(((X-68)/14)**2, ((X-132)/14)**2)+((Y-121)/10)**2<1 && !(h>14 && h<50 && s>.35); // blush: snow with some pink on it
+      const keep = (X>86 && X<114 && Y>127 && Y<147 && s>.2 && (h>=338 || h<=12)) || (a>.95 && X>167 && Y>97 && Y<137); // tongue and trophy
+      const cloth = !cheek && !keep && (h>=338 || h<=12) && s>.2 && v>.6, snow = cheek || (!cloth && !keep && ((h>=185 && h<=235) || s<.14) && v>.6);
+      const shade = clamp((1-lum)*2.4+.3), depth = clamp(lum*.6+.46);
+      const snowTint = t => mix([1,1,1], t, shade).map(c=>c*depth);
+      let out=[r,g,b];
+      if(TINTS[color]){ const [hue,tint]=TINTS[color]; if(cloth) out=hsvRgb(hue, s, v); else if(snow) out=snowTint(tint); }
+      else if(color==='sunset'){
+        const t=clamp((Y-40)/130);
+        if(cloth) out=hsvRgb(285+t*60, s, v); else if(snow) out=snowTint(mix([.72,.62,1], [1,.66,.56], t));
+      }else if(color==='pearl'){
         const tint=mix([1,.84,.93], [.76,.89,1], clamp((X+Y-100)/190));
-        out=hsvRgb(h, clamp(s*.16), clamp(v*1.02)).map((c,j)=>c*tint[j]);
-        out=mix(out, [.62,.66,.95], clamp((1-a)*2.2));
-        out=mix(out, [.36,.30,.42], dark);
-        if(a>.95) [[80,74,15,34,.95],[126,128,12,15,.6]].forEach(([cx,cy,rx,ry,w])=>{ out=mix(out, [1,1,1], Math.exp(-(((X-cx)/rx)**2+((Y-cy)/ry)**2)*1.6)*w*(1-dark)); });
+        if(cloth) out=hsvRgb(h, s*.3, clamp(v*1.02)).map((c,j)=>c*tint[j]); else if(snow) out=snowTint(tint);
       }else if(color==='starry'){
-        out=hsvRgb(h-15+244, Math.max(.66, clamp(s*1.15+.08)), clamp(v*(.50+.36*(lum-.62))));
-        out=mix(out, [.62,.36,.80], clamp((Y-40)/140)*.45);
-        out=mix(out, [.72,.66,1], clamp((1-a)*1.4));
-        if(a>.9) specks.forEach(([x,y,rr])=>{
-          const dx=X-x, dy=Y-y; if(Math.abs(dx)>12 || Math.abs(dy)>12) return;
-          const d2=dx*dx+dy*dy;
-          const glow = rr>2 ? Math.max(Math.exp(-d2/3), Math.exp(-dx*dx/.6-dy*dy/26), Math.exp(-dy*dy/.6-dx*dx/26)) : Math.exp(-d2/(2*rr*rr));
-          out=mix(out, [1,.97,.86], glow);
-        });
-        out=mix(out, [1,.95,.98], dark);
+        if(cloth) out=hsvRgb(312, s*.85, v*.92);
+        else if(snow){
+          out=mix(hsvRgb(244, .62, clamp(.30+lum*.34)), [.62,.36,.80], clamp((Y-40)/140)*.45);
+          if(lum<.80) out=mix(out, [.66,.60,1], .5); // the rim
+          out=mix(out, [.72,.66,1], clamp((1-a)*1.4));
+          if(a>.9) specks.forEach(([x,y,rr])=>{
+            const dx=X-x, dy=Y-y; if(Math.abs(dx)>12 || Math.abs(dy)>12) return;
+            const d2=dx*dx+dy*dy;
+            const glow = rr>2 ? Math.max(Math.exp(-d2/3), Math.exp(-dx*dx/.6-dy*dy/26), Math.exp(-dy*dy/.6-dx*dx/26)) : Math.exp(-d2/(2*rr*rr));
+            out=mix(out, [1,.97,.86], glow);
+          });
+        }
+        else if(h<10 || h>350) out=mix(out, [1,.95,.98], dark); // eyes and mouth turn light on the dark snow
       }else return;
+      if(cheek) out=mix(out, [1,.62,.68], clamp((r-b+.03)*1.9));
       p[i]=out[0]*255; p[i+1]=out[1]*255; p[i+2]=out[2]*255;
     }
   }
@@ -2486,7 +2498,7 @@
     // no halo on the front half of a wrap-around item: it would draw a seam across the back half
     return `<svg${!back && a.back ? '' : ' class="acc"'} viewBox="0 0 200 200">${back ? a.back : a.svg}</svg>`;
   }
-  const squidHTML = (pose, acc, color) => `${accessoryHTML(acc,'back')}<img src="${squidSrc(pose, color)}" alt="花枝">${accessoryHTML(acc)}`;
+  const squidHTML = (pose, acc, color) => `${accessoryHTML(acc,'back')}<img src="${squidSrc(pose, color)}" alt="雪人">${accessoryHTML(acc)}`;
   // the squid as it is dressed right now, effect included
   const dressedHTML = pose => fxHTML(game.fx,'back') + squidHTML(pose, game.equipped) + fxHTML(game.fx,'front');
   function wearOnGameSquid(){
@@ -2497,49 +2509,32 @@
   }
 
   /* ---- station stickers and chests, painted like the squid: soft gradients, same-hue rims, no dark lines ---- */
-  const STICKER_DEFS = [['st-sky','#E3F7FB','#9AD9E8'], ['st-deep','#BDEBF2','#63BDD8'], ['st-water','#8FD6EA','#4FA9CC'],
-      ['st-sand','#FFEBD3','#F3BE8F'], ['st-shell','#FFF4EC','#FFB9A2'], ['st-white','#FFFFFF','#F0DFD6'], ['st-red','#FF9C93','#EF6A6A'],
+  const STICKER_DEFS = [['st-sky','#8FC2EE','#DDF0FC'], ['st-deep','#CDE9FB','#6FA9DE'], ['st-water','#8FD6EA','#4FA9CC'],
+      ['st-sand','#FFFFFF','#C3DDF4'], ['st-shell','#E9F6FF','#8CC4F0'], ['st-white','#FFFFFF','#F0DFD6'], ['st-red','#FF9C93','#EF6A6A'],
       ['st-lamp','#FFF6C9','#FFCE5E'], ['st-dolph','#A9D3F5','#5E97CF'], ['st-belly','#FFFFFF','#D8ECFA'], ['st-clam','#E9DCFF','#B59BEA'],
       ['st-pearl','#FFFFFF','#F4D9E8'], ['st-wood','#FFDDB0','#D98E55'], ['st-gold','#FFF2BC','#F7B84A'], ['st-silver','#FAFCFF','#B4C0D0'],
-      ['st-bronze','#FFDCC0','#D18A5C'], ['st-jelly','#FFE0F4','#D393EA'], ['st-leaf','#C4F0C0','#55B874'], ['st-rock','#C9B8A8','#8D7767'],
+      ['st-bronze','#FFDCC0','#D18A5C'], ['st-jelly','#FFE0F4','#D393EA'], ['st-leaf','#8FD0BF','#3F9C8C'], ['st-rock','#8FB4DC','#4C76AE'],
       ['st-tail','#A6EBDD','#3FAE9E'], ['st-dusk','#FFD9C9','#B9A4E6'], ['st-night','#1E3466','#3F6FA3']]
     .map(([id,top,bottom])=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient>`).join('');
   const bgRect = id => `<rect width="100" height="100" fill="url(#${id})"/>`;
   const waveLine = y => `<path d="M-4 ${y}q14-8 27 0t27 0t27 0t27 0V104H-4Z" fill="url(#st-water)"/><path d="M-4 ${y+12}q14-7 27 0t27 0t27 0t27 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`;
   const STICKERS = {
-    '花枝灣': bgRect('st-sky') + waveLine(66)
-      + '<path d="M18 74Q50 50 82 74Z" fill="url(#st-sand)" stroke="#E6A877" stroke-width="2.4"/><path d="M48 64V24" stroke="#B9744A" stroke-width="3.4" stroke-linecap="round"/><path d="M50 25Q66 27 76 34Q63 37 50 43Z" fill="url(#st-red)" stroke="#E45F63" stroke-width="2.2" stroke-linejoin="round"/><circle cx="55" cy="31" r="2" fill="#fff"/>',
-    '貝殼沙灘': bgRect('st-sky')
-      + '<path d="M-4 66Q30 54 62 66T104 62V104H-4Z" fill="url(#st-sand)" stroke="#E6A877" stroke-width="2.4"/><g transform="translate(20 24) scale(1.15)" stroke="#F2917C" stroke-linejoin="round" stroke-linecap="round"><path d="M16 39h16l3 6H13Z" fill="url(#st-shell)" stroke-width="2.4"/><path d="M5 22C3 15 7 12 11 13C11 7 17 5 20 9C21 4 27 4 28 9C31 5 37 7 37 13C41 12 45 15 43 22C40 33 33 41 24 41S8 33 5 22Z" fill="url(#st-shell)" stroke-width="2.6"/><path d="M24 36V14M19 35L13 18M29 35l6-17M15 32L9 23M33 32l6-9" fill="none" stroke-width="2.2"/><circle cx="14" cy="16" r="2.4" fill="#fff" stroke="none"/></g><path d="M76 66l3.6 7.6 8.4 1-6.2 5.6 1.7 8.2-7.5-4.1-7.5 4.1 1.7-8.2-6.2-5.6 8.4-1Z" fill="url(#st-lamp)" stroke="#F2A24C" stroke-width="2.2" stroke-linejoin="round"/>',
-    '珊瑚礁': bgRect('st-deep')
-      + '<path d="M-4 82Q28 70 52 82T104 78V104H-4Z" fill="url(#st-sand)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M38 84V56M38 66L24 52V40M38 58L48 44V30M38 74L54 62" stroke="#E4607F" stroke-width="11"/><path d="M38 84V56M38 66L24 52V40M38 58L48 44V30M38 74L54 62" stroke="#FF9FAE" stroke-width="7"/><path d="M72 84V66M72 72L64 62M72 70L82 58" stroke="#F09A55" stroke-width="9"/><path d="M72 84V66M72 72L64 62M72 70L82 58" stroke="#FFC78C" stroke-width="5.4"/></g><path d="M62 30q9-10 19 0q-10 10-19 0ZM81 30l9-7v14Z" fill="url(#st-lamp)" stroke="#F2A24C" stroke-width="2" stroke-linejoin="round"/><circle cx="68" cy="28" r="2" fill="#6B4A2A"/>',
-    '海草森林': bgRect('st-deep')
-      + '<g fill="none" stroke-linecap="round"><path d="M26 92C14 74 36 64 24 46S30 24 28 18" stroke="#2F9F83" stroke-width="11"/><path d="M26 92C14 74 36 64 24 46S30 24 28 18" stroke="#7ED9BC" stroke-width="6"/><path d="M52 92C66 72 40 58 54 38S50 16 56 10" stroke="#2F9F83" stroke-width="12"/><path d="M52 92C66 72 40 58 54 38S50 16 56 10" stroke="#96E4C9" stroke-width="7"/><path d="M76 92C66 78 86 68 76 54S78 38 80 32" stroke="#2F9F83" stroke-width="10"/><path d="M76 92C66 78 86 68 76 54S78 38 80 32" stroke="#7ED9BC" stroke-width="5.4"/></g><path d="M-4 88Q30 80 55 88T104 85V104H-4Z" fill="url(#st-sand)"/><g fill="#fff" opacity=".85"><circle cx="70" cy="22" r="4"/><circle cx="39" cy="31" r="2.6"/><circle cx="68" cy="39" r="2"/></g>',
-    '燈塔島': bgRect('st-sky')
-      + '<path d="M50 29L2 14V44ZM50 29L98 14V44Z" fill="#FFF3B0" opacity=".75"/>' + waveLine(74)
-      + '<path d="M20 80Q50 62 80 80Z" fill="url(#st-sand)" stroke="#E6A877" stroke-width="2.4"/><path d="M40 75L44 36H56L60 75Z" fill="url(#st-white)" stroke="#D9A08C" stroke-width="2.4" stroke-linejoin="round"/><path d="M42.7 49H57.3L58.4 59H41.6Z" fill="url(#st-red)"/><rect x="43" y="23" width="14" height="13" rx="2" fill="url(#st-lamp)" stroke="#E9A441" stroke-width="2.2"/><path d="M40 24Q50 8 60 24Z" fill="url(#st-red)" stroke="#E45F63" stroke-width="2.2" stroke-linejoin="round"/><circle cx="47" cy="27" r="2" fill="#fff"/>',
-    '海豚灣': bgRect('st-sky')
-      + '<g transform="translate(2 -2) rotate(-6 50 45)"><path d="M90 47C83 46 79 44 76 39C71 30 61 27 53 28C51 20 45 15 36 14C40 19 42 25 41 32C32 37 26 45 23 55C19 52 12 52 7 56C13 58 17 61 19 63C18 68 19 73 22 77C26 72 28 68 28 63C32 58 38 55 45 54C48 54 51 54 54 55C53 60 50 65 45 68C54 69 61 63 63 55C69 53 74 51 77 50C81 50 87 49 90 47Z" fill="url(#st-dolph)" stroke="#4E86BF" stroke-width="2.4" stroke-linejoin="round"/><path d="M88 48C80 47 76 47 72 49C60 54 44 52 29 61C38 58 56 58 66 54C73 52 82 51 88 48Z" fill="url(#st-belly)"/><circle cx="71" cy="39" r="2.8" fill="#24415F"/><circle cx="72" cy="38" r="1" fill="#fff"/><circle cx="55" cy="33" r="2.2" fill="#fff" opacity=".9"/></g>'
-      + waveLine(76) + '<g fill="#fff"><circle cx="17" cy="74" r="2.6"/><circle cx="27" cy="69" r="1.8"/></g>',
-    '珍珠洞': bgRect('st-deep')
-      + '<path d="M-4 84Q28 74 52 84T104 80V104H-4Z" fill="url(#st-sand)"/><path d="M20 58C10 40 20 24 32 30C34 17 48 15 50 27C52 15 66 17 68 30C80 24 90 40 80 58Q50 70 20 58Z" fill="url(#st-clam)" stroke="#9A7FD6" stroke-width="2.6" stroke-linejoin="round"/><path d="M50 62V30M36 60L31 35M64 60l5-25" stroke="#A98FE0" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M17 62Q50 76 83 62C80 80 66 86 50 86S20 80 17 62Z" fill="url(#st-clam)" stroke="#9A7FD6" stroke-width="2.6" stroke-linejoin="round"/><circle cx="50" cy="62" r="13" fill="url(#st-pearl)" stroke="#D9A9C6" stroke-width="2"/><circle cx="45.5" cy="57.5" r="3.4" fill="#fff"/>',
-    '沉船遺跡': bgRect('st-deep')
-      + '<path d="M43 58L37 16M66 52L71 30" stroke="#B9744A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M39 21Q58 25 60 45L43 49Z" fill="url(#st-white)" stroke="#D9B7A0" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="35" r="3.6" fill="#8FCFE2"/><path d="M12 58L88 45Q86 66 74 76Q52 86 28 79Q17 71 12 58Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 63L84 51" stroke="#B96F3C" stroke-width="2" fill="none"/><g fill="url(#st-lamp)" stroke="#B96F3C" stroke-width="2"><circle cx="34" cy="70" r="4.6"/><circle cx="51" cy="68" r="4.6"/><circle cx="68" cy="65" r="4.6"/></g><path d="M-4 82Q28 72 55 82T104 78V104H-4Z" fill="url(#st-sand)"/><g transform="translate(-10 5)"><path d="M78 20q7-7 14 0q-7 7-14 0ZM92 20l6-5v10Z" fill="url(#st-lamp)" stroke="#F2A24C" stroke-width="1.6"/><circle cx="82" cy="19" r="1.5" fill="#6B4A2A"/></g><g fill="#fff" opacity=".85"><circle cx="18" cy="30" r="3"/><circle cx="23" cy="20" r="2"/></g>',
-    '水母花園': bgRect('st-clam')
-      + '<g stroke="#C07FDA" stroke-width="3.4" fill="none" stroke-linecap="round"><path d="M32 52q-6 10 1 18t-1 17M44 54q6 10-1 20t1 15M57 54q-6 10 1 20t-1 15M68 52q6 10-1 18t1 17"/></g><path d="M22 50C22 28 35 15 50 15S78 28 78 50Q71 57 64 50Q57 57 50 50Q43 57 36 50Q29 57 22 50Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="2.6" stroke-linejoin="round"/><g fill="#6B3B7A"><circle cx="42" cy="37" r="2.8"/><circle cx="58" cy="37" r="2.8"/></g><path d="M45 43q5 4 10 0" stroke="#6B3B7A" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="#FF9FC0" opacity=".7"><circle cx="35" cy="43" r="3.4"/><circle cx="65" cy="43" r="3.4"/></g><circle cx="38" cy="25" r="3" fill="#fff" opacity=".9"/><g transform="translate(-6 -7)"><path d="M80 82q0-9 8-9t8 9q-8 3-16 0Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="1.8"/><path d="M84 85q-2 5 1 10M92 85q2 5-1 10" stroke="#C07FDA" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><path transform="translate(8 6)" d="M6 24q0-8 7-8t7 8q-7 3-14 0Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="1.6"/>',
-    '鯨魚海溝': bgRect('st-deep')
-      + '<path d="M-4 84Q14 70 26 80Q37 96 52 96Q66 96 76 83Q88 70 104 74V104H-4Z" fill="#3E7FA8"/><path d="M36 33C35 23 29 20 23 24M36 33C38 21 46 17 52 22" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="21" cy="30" r="2.2"/><circle cx="55" cy="28" r="2.2"/></g><path d="M10 57C10 41 25 33 43 34C61 35 70 45 77 49C78 41 84 35 93 34C92 40 88 43 87 47C91 48 96 51 97 57C90 55 84 55 80 58C74 71 60 77 42 77C23 77 10 70 10 57Z" fill="url(#st-dolph)" stroke="#4E86BF" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 63C22 70 44 72 60 68C68 66 76 62 80 58C74 71 60 77 42 77C26 77 14 72 12 63Z" fill="url(#st-belly)"/><circle cx="27" cy="54" r="3.2" fill="#24415F"/><circle cx="28.2" cy="52.8" r="1.1" fill="#fff"/><path d="M13 61Q22 67 34 64" stroke="#4E86BF" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="45" cy="41" r="2.6" fill="#fff" opacity=".9"/>',
-    '海龜島': bgRect('st-sky') + waveLine(60)
-      + '<path d="M12 62Q38 42 68 62Z" fill="url(#st-sand)" stroke="#E6A877" stroke-width="2.4"/><path d="M38 56Q43 40 39 25" stroke="#B9744A" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="url(#st-leaf)" stroke="#3F9C5E" stroke-width="1.8" stroke-linejoin="round"><path d="M39 25Q27 17 15 27Q29 22 39 29Z"/><path d="M39 25Q52 13 65 21Q51 19 41 29Z"/><path d="M39 25Q31 9 19 10Q30 16 36 28Z"/><path d="M39 25Q46 9 60 8Q49 15 43 28Z"/></g><g transform="translate(-6 -6)"><g fill="url(#st-leaf)" stroke="#3F8E66" stroke-width="2" stroke-linejoin="round"><path d="M47 84q-9 9-17 8q5-9 12-11Z"/><path d="M70 85q4 10 13 10q-1-9-7-13Z"/><circle cx="84" cy="77" r="8"/><path d="M36 82Q39 62 58 62T80 82Q58 91 36 82Z"/></g><path d="M50 65l-4 15h24l-4-15M46 80l-5 4M70 80l5 4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round" opacity=".8"/><circle cx="87" cy="75" r="1.8" fill="#24503A"/><circle cx="47" cy="71" r="2" fill="#fff"/></g>',
-    '彩虹礁': bgRect('st-sky')
-      + '<g fill="none" stroke-width="5.6"><path d="M8 68A42 42 0 0 1 92 68" stroke="#FF9AA2"/><path d="M13.6 68A36.4 36.4 0 0 1 86.4 68" stroke="#FFC27A"/><path d="M19.2 68A30.8 30.8 0 0 1 80.8 68" stroke="#FFE58A"/><path d="M24.8 68A25.2 25.2 0 0 1 75.2 68" stroke="#A8E6A1"/><path d="M30.4 68A19.6 19.6 0 0 1 69.6 68" stroke="#9AD3F5"/><path d="M36 68A14 14 0 0 1 64 68" stroke="#C7B3F0"/></g>' + waveLine(66)
-      + '<path d="M2 100Q4 72 18 76Q22 62 32 72Q44 70 42 100Z" fill="url(#st-red)" stroke="#E4607F" stroke-width="2.2" stroke-linejoin="round"/><path d="M58 100Q60 76 70 80Q78 66 86 78Q98 74 98 100Z" fill="url(#st-gold)" stroke="#F09A55" stroke-width="2.2" stroke-linejoin="round"/><g fill="#fff"><circle cx="18" cy="84" r="2.6"/><circle cx="30" cy="80" r="1.8"/><circle cx="74" cy="86" r="2.6"/><circle cx="86" cy="84" r="1.8"/></g><path d="M44 90q6-6 12 0q-6 6-12 0ZM55 90l6-4v8Z" fill="url(#st-lamp)" stroke="#F2A24C" stroke-width="1.4"/>',
-    '寶藏洞': bgRect('st-rock')
-      + '<path d="M10 92C8 46 24 20 50 20S92 46 90 92Z" fill="#5A4538"/><ellipse cx="50" cy="70" rx="34" ry="20" fill="#FFD36B" opacity=".35"/><path d="M26 58Q26 42 50 42T74 58Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.4" transform="rotate(-9 50 52)"/><ellipse cx="50" cy="63" rx="24" ry="9" fill="url(#st-gold)" stroke="#D9932F" stroke-width="2"/><rect x="26" y="63" width="48" height="21" rx="4" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.6"/><path d="M36 63v21M64 63v21" stroke="url(#st-gold)" stroke-width="5"/><g fill="url(#st-gold)" stroke="#D9932F" stroke-width="1.6"><circle cx="20" cy="86" r="5.5"/><circle cx="30" cy="91" r="5.5"/><circle cx="79" cy="88" r="5.5"/><circle cx="42" cy="58" r="5"/><circle cx="56" cy="56" r="5"/></g><path d="M62 52l6 6-6 8-6-8Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="1.6" stroke-linejoin="round"/><path d="M-4 92Q30 84 55 92T104 88V104H-4Z" fill="url(#st-sand)"/><g fill="#fff"><circle cx="38" cy="55" r="1.8"/><circle cx="23" cy="83" r="1.6"/><circle cx="68" cy="34" r="1.6"/></g>',
-    '人魚港': bgRect('st-dusk') + waveLine(70)
-      + '<path d="M17 76V48" stroke="#B9744A" stroke-width="4" stroke-linecap="round"/><circle cx="17" cy="42" r="10" fill="#FFF3B0" opacity=".6"/><rect x="12" y="37" width="10" height="11" rx="3" fill="url(#st-lamp)" stroke="#E9A441" stroke-width="1.8"/><path d="M50 78C45 64 46 50 55 40C50 33 41 30 32 33C38 23 52 23 60 31C66 22 80 20 89 27C78 29 71 34 67 41C62 52 63 66 68 78Z" fill="url(#st-tail)" stroke="#2F9285" stroke-width="2.6" stroke-linejoin="round"/><path d="M54 52q5 4 10 0M51 62q6 4 13 0M52 71q6 4 12 0M40 31q8 1 14 6M80 27q-8 2-14 8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".75"/><path d="M34 80q9-10 16-4q8 6 18 0q9-6 16 4q-25 8-50 0Z" fill="url(#st-belly)"/><g fill="#fff"><circle cx="38" cy="68" r="2.4"/><circle cx="80" cy="66" r="2.8"/><circle cx="74" cy="58" r="1.8"/></g>',
-    '極光海': bgRect('st-night')
-      + '<path d="M-6 44C14 20 30 52 52 30S86 12 106 24V38C86 30 72 44 54 52S18 40 -6 62Z" fill="#7EF2C0" opacity=".55"/><path d="M-6 26C18 6 34 34 56 18S88 2 106 8V18C88 14 74 30 56 34S20 22 -6 40Z" fill="#C7A6FF" opacity=".55"/><g fill="#fff"><circle cx="16" cy="14" r="1.6"/><circle cx="42" cy="10" r="1.1"/><circle cx="74" cy="44" r="1.4"/><circle cx="88" cy="52" r="1.1"/><circle cx="28" cy="58" r="1.2"/></g><path d="M-4 72Q50 66 104 72V104H-4Z" fill="#24507F"/><path d="M14 82h26M56 88h30M30 94h22" stroke="#7EF2C0" stroke-width="2.4" stroke-linecap="round" opacity=".7"/><path d="M52 72Q60 57 64 55Q67 55 70 61Q73 57 76 57Q80 59 86 72Z" fill="url(#st-belly)" stroke="#A9C8E8" stroke-width="2" stroke-linejoin="round"/>',
+    '雪人小鎮': '<rect width="100" height="100" fill="url(#st-sky)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><g transform="translate(80 72) scale(0.55)"><rect x="12" y="-48" width="9" height="18" fill="#8B5A48"/><path d="M-24 0V-24L0-42L24-24V0Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2"/><path d="M0-50L-32-24L-26-19L0-38L26-19L32-24Z" fill="#fff" stroke="#A9CBEA" stroke-width="1.600"/><rect x="-16" y="-20" width="13" height="11" rx="2" fill="url(#st-lamp)" stroke="#8B5A48" stroke-width="2"/><path d="M5 0V-17H16V0Z" fill="#8B5A48"/></g><g stroke="#8DB9E0" stroke-width="2.200"><circle cx="50" cy="70" r="20" fill="#fff"/><circle cx="50" cy="40" r="15" fill="#fff"/></g><path d="M36 50Q50 60 64 50V56Q50 66 36 56Z" fill="#EE5A62"/><g fill="#5A3A3A"><circle cx="45" cy="37" r="2"/><circle cx="55" cy="37" r="2"/><circle cx="50" cy="70" r="2.200"/><circle cx="50" cy="79" r="2.200"/></g><path d="M50 41l11 2.500l-11 2Z" fill="#FF8A30"/><path d="M31 66L18 56M69 66L82 56" stroke="#8A5A40" stroke-width="3" stroke-linecap="round"/>',
+    '初雪草原': '<rect width="100" height="100" fill="url(#st-sky)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><circle cx="24" cy="26" r="11" fill="url(#st-lamp)"/><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><g transform="translate(74 72) scale(0.75)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g><g transform="translate(90 78) scale(0.5)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g><g stroke="#8DB9E0" stroke-width="2" fill="#fff"><circle cx="34" cy="74" r="13"/><circle cx="54" cy="80" r="8"/></g>',
+    '冰晶湖': '<rect width="100" height="100" fill="url(#st-sky)"/><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><ellipse cx="50" cy="84" rx="38" ry="10" fill="#8FCBF0" stroke="#fff" stroke-width="2.400"/><path d="M30 84l14-4M52 88l18-5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g transform="translate(50 76) scale(0.9)" stroke="#5EA8DE" stroke-width="2.200" stroke-linejoin="round"><path d="M-24 0L-30-26L-20-42L-8-24V0Z" fill="#BDE6FB"/><path d="M-10 0L-14-46L0-64L14-46L10 0Z" fill="#E9F8FF"/><path d="M8 0L12-28L24-38L31-20L24 0Z" fill="#A9DBF7"/></g>',
+    '雪松森林': '<rect width="100" height="100" fill="url(#st-deep)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><g transform="translate(24 76) scale(0.8)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g><g transform="translate(78 76) scale(0.85)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g><g transform="translate(51 86) scale(1.15)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g>',
+    '暖爐小屋': '<rect width="100" height="100" fill="url(#st-dusk)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><circle cx="50" cy="66" r="36" fill="#FFD98A" opacity=".4"/><g transform="translate(50 82) scale(1.15)"><rect x="12" y="-48" width="9" height="18" fill="#8B5A48"/><path d="M-24 0V-24L0-42L24-24V0Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2"/><path d="M0-50L-32-24L-26-19L0-38L26-19L32-24Z" fill="#fff" stroke="#A9CBEA" stroke-width="1.600"/><rect x="-16" y="-20" width="13" height="11" rx="2" fill="url(#st-lamp)" stroke="#8B5A48" stroke-width="2"/><path d="M5 0V-17H16V0Z" fill="#8B5A48"/></g><path d="M69 24q-6-7 1-13t0-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>',
+    '企鵝灣': '<rect width="100" height="100" fill="url(#st-sky)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><rect y="62" width="100" height="40" fill="url(#st-water)"/><path d="M8 86Q50 66 92 86L80 98H20Z" fill="#fff" stroke="#A9CBEA" stroke-width="2"/><path d="M50 22C68 22 70 44 70 60S64 86 50 86S30 76 30 60S32 22 50 22Z" fill="#3E4F78"/><path d="M50 40C56 32 64 36 63 48C66 66 62 82 50 82S34 66 37 48C36 36 44 32 50 40Z" fill="#fff"/><path d="M31 50Q20 60 24 72Q31 68 32 62M69 50Q80 60 76 72Q69 68 68 62" fill="#3E4F78"/><g fill="#5A3A3A"><circle cx="44" cy="46" r="2.400"/><circle cx="56" cy="46" r="2.400"/></g><path d="M45 51H55L50 57ZM38 85h10l-2 5h-9ZM52 85h10l1 5h-9Z" fill="#FF9A3D"/>',
+    '冰柱洞': '<rect width="100" height="100" fill="url(#st-rock)"/><path d="M8 104C4 46 22 16 50 16S96 46 92 104Z" fill="#2E4F86"/><g fill="url(#st-shell)" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"><path d="M20 30L28 60L34 20ZM36 18L44 52L52 16ZM54 16L60 66L68 20ZM70 22L76 50L82 34Z"/><path d="M26 100L34 74L42 100ZM56 100L66 80L74 100Z"/></g>',
+    '雪橇驛站': '<rect width="100" height="100" fill="url(#st-sky)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><path d="M16 84H76Q90 82 88 70" fill="none" stroke="#E9B04A" stroke-width="4" stroke-linecap="round"/><path d="M30 84V74M68 84V74" stroke="#E9B04A" stroke-width="3.600"/><rect x="30" y="32" width="20" height="22" fill="url(#st-leaf)"/><path d="M40 32V54M30 42H50" stroke="#FFF3C4" stroke-width="3"/><rect x="52" y="38" width="16" height="16" fill="url(#st-dolph)"/><path d="M12 38Q24 34 27 52H66Q74 50 76 42Q90 46 84 64Q80 76 66 76H30Q14 74 12 38Z" fill="url(#st-red)" stroke="#D94A54" stroke-width="2.200" stroke-linejoin="round"/>',
+    '冰燈花園': '<rect width="100" height="100" fill="url(#st-night)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-4 76Q24 66 52 74T104 70V104H-4Z" fill="#A395DE"/><g transform="translate(24 84) scale(0.9)"><circle cy="-18" r="30" fill="#FF9FD0" opacity=".35"/><rect x="-12" y="-34" width="24" height="32" rx="7" fill="#FF9FD0" stroke="#fff" stroke-width="2.400"/><path d="M0-28Q8-17 0-9Q-8-17 0-28Z" fill="#FFF6CE"/><path d="M-11-34Q0-46 11-34Z" fill="#fff"/><rect x="-15" y="-4" width="30" height="6" rx="3" fill="#fff"/></g><g transform="translate(76 84) scale(0.9)"><circle cy="-18" r="30" fill="#8FD0FF" opacity=".35"/><rect x="-12" y="-34" width="24" height="32" rx="7" fill="#8FD0FF" stroke="#fff" stroke-width="2.400"/><path d="M0-28Q8-17 0-9Q-8-17 0-28Z" fill="#FFF6CE"/><path d="M-11-34Q0-46 11-34Z" fill="#fff"/><rect x="-15" y="-4" width="30" height="6" rx="3" fill="#fff"/></g><g transform="translate(50 90) scale(1.15)"><circle cy="-18" r="30" fill="#FFD27A" opacity=".35"/><rect x="-12" y="-34" width="24" height="32" rx="7" fill="#FFD27A" stroke="#fff" stroke-width="2.400"/><path d="M0-28Q8-17 0-9Q-8-17 0-28Z" fill="#FFF6CE"/><path d="M-11-34Q0-46 11-34Z" fill="#fff"/><rect x="-15" y="-4" width="30" height="6" rx="3" fill="#fff"/></g>',
+    '白熊冰原': '<rect width="100" height="100" fill="url(#st-deep)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><g fill="#fff" stroke="#9CC3E6" stroke-width="2.400"><circle cx="30" cy="36" r="9"/><circle cx="70" cy="36" r="9"/><path d="M22 92Q18 66 34 62H66Q82 66 78 92Z"/><ellipse cx="50" cy="50" rx="27" ry="24"/></g><ellipse cx="50" cy="58" rx="11" ry="8.500" fill="#E3F0FB"/><g fill="#5A3A3A"><circle cx="39" cy="47" r="2.800"/><circle cx="61" cy="47" r="2.800"/><ellipse cx="50" cy="54" rx="4" ry="3"/></g><path d="M45 60q5 4 10 0" fill="none" stroke="#5A3A3A" stroke-width="2" stroke-linecap="round"/>',
+    '麋鹿谷': '<rect width="100" height="100" fill="url(#st-sky)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><g transform="translate(14 76) scale(0.6)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g><g transform="translate(88 76) scale(0.6)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g><path d="M36 34Q22 28 20 10M28 26Q18 26 12 20M64 34Q78 28 80 10M72 26Q82 26 88 20" fill="none" stroke="#8A5A40" stroke-width="5" stroke-linecap="round"/><path d="M34 44L18 38Q20 50 34 50ZM66 44L82 38Q80 50 66 50Z" fill="#C88A5C"/><path d="M50 30C68 30 68 46 66 58C64 78 60 86 50 86S36 78 34 58C32 46 32 30 50 30Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.200"/><ellipse cx="50" cy="73" rx="8" ry="6.500" fill="#EE5A62"/><circle cx="47.500" cy="71" r="1.800" fill="#fff"/><g fill="#5A3A3A"><circle cx="41" cy="54" r="2.800"/><circle cx="59" cy="54" r="2.800"/></g>',
+    '彩虹雪嶺': '<rect width="100" height="100" fill="url(#st-sky)"/><g fill="none" stroke-width="5.600"><path d="M8.0 70A42.0 42.0 0 0 1 92.0 70" stroke="#FF9AA2"/><path d="M13.6 70A36.4 36.4 0 0 1 86.4 70" stroke="#FFC27A"/><path d="M19.2 70A30.8 30.8 0 0 1 80.8 70" stroke="#FFE58A"/><path d="M24.8 70A25.2 25.2 0 0 1 75.2 70" stroke="#A8E6A1"/><path d="M30.4 70A19.6 19.6 0 0 1 69.6 70" stroke="#9AD3F5"/><path d="M36.0 70A14.0 14.0 0 0 1 64.0 70" stroke="#C7B3F0"/></g><path d="M-6 92L26 48L46 74L68 40L106 92Z" fill="url(#st-dolph)"/><path d="M26 48L36 61L28 58L22 64L14 64ZM68 40L82 59L72 56L64 63L54 60Z" fill="#fff"/><path d="M-4 84Q24 74 52 82T104 78V104H-4Z" fill="url(#st-sand)"/>',
+    '寶藏冰窟': bgRect('st-rock')
+      + '<path d="M10 92C8 46 24 20 50 20S92 46 90 92Z" fill="#2E4F86"/><ellipse cx="50" cy="70" rx="34" ry="20" fill="#FFD36B" opacity=".35"/><path d="M26 58Q26 42 50 42T74 58Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.4" transform="rotate(-9 50 52)"/><ellipse cx="50" cy="63" rx="24" ry="9" fill="url(#st-gold)" stroke="#D9932F" stroke-width="2"/><rect x="26" y="63" width="48" height="21" rx="4" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2.6"/><path d="M36 63v21M64 63v21" stroke="url(#st-gold)" stroke-width="5"/><g fill="url(#st-gold)" stroke="#D9932F" stroke-width="1.6"><circle cx="20" cy="86" r="5.5"/><circle cx="30" cy="91" r="5.5"/><circle cx="79" cy="88" r="5.5"/><circle cx="42" cy="58" r="5"/><circle cx="56" cy="56" r="5"/></g><path d="M62 52l6 6-6 8-6-8Z" fill="url(#st-jelly)" stroke="#BC74D6" stroke-width="1.6" stroke-linejoin="round"/><path d="M-4 92Q30 84 55 92T104 88V104H-4Z" fill="url(#st-sand)"/><g fill="#fff"><circle cx="38" cy="55" r="1.8"/><circle cx="23" cy="83" r="1.6"/><circle cx="68" cy="34" r="1.6"/></g>',
+    '溫泉雪村': '<rect width="100" height="100" fill="url(#st-dusk)"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-4 72Q24 60 52 70T104 66V104H-4Z" fill="url(#st-sand)" stroke="#fff" stroke-width="2"/><g transform="translate(26 66) scale(0.6)"><rect x="12" y="-48" width="9" height="18" fill="#8B5A48"/><path d="M-24 0V-24L0-42L24-24V0Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="2"/><path d="M0-50L-32-24L-26-19L0-38L26-19L32-24Z" fill="#fff" stroke="#A9CBEA" stroke-width="1.600"/><rect x="-16" y="-20" width="13" height="11" rx="2" fill="url(#st-lamp)" stroke="#8B5A48" stroke-width="2"/><path d="M5 0V-17H16V0Z" fill="#8B5A48"/></g><g transform="translate(84 68) scale(0.6)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g><ellipse cx="52" cy="82" rx="36" ry="13" fill="#7FD0DC" stroke="#8FA6C4" stroke-width="5"/><path d="M36 64q-6-7 0-13t0-12M52 66q-6-7 0-13t0-12M68 64q-6-7 0-13t0-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>',
+    '極光雪原': '<rect width="100" height="100" fill="url(#st-night)"/><path d="M-6 44C14 20 30 52 52 30S86 12 106 24V38C86 30 72 44 54 52S18 40 -6 62Z" fill="#7EF2C0" opacity=".6"/><path d="M-6 26C18 6 34 34 56 18S88 2 106 8V18C88 14 74 30 56 34S20 22 -6 40Z" fill="#C7A6FF" opacity=".6"/><g fill="#fff"><circle cx="16" cy="20" r="2"/><circle cx="38" cy="12" r="1.6"/><circle cx="82" cy="16" r="2.2"/><circle cx="66" cy="28" r="1.5"/><circle cx="90" cy="42" r="1.8"/></g><path d="M-6 90L22 58L40 76L66 50L106 90Z" fill="#1C3E68"/><path d="M22 58L30 67L22 66L14 67ZM66 50L77 60L67 61L56 60Z" fill="#fff"/><path d="M-4 84Q24 74 52 82T104 78V104H-4Z" fill="url(#st-sand)"/><g transform="translate(20 90) scale(0.5)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g><g transform="translate(82 88) scale(0.6)"><rect x="-4" y="-8" width="8" height="12" fill="#8A6048"/><path d="M0-62L16-38H8L22-20H10L26-4H-26L-10-20H-22L-8-38H-16Z" fill="url(#st-leaf)" stroke="#3C8F86" stroke-width="2" stroke-linejoin="round"/><path d="M0-62L16-38Q6-44 0-38Q-8-44-16-38Z" fill="#fff"/></g>',
   };
   const CHEST_CLOSED = '<path d="M14 46Q14 20 50 20T86 46Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="46" width="72" height="36" rx="6" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="3"/><path d="M14 46H86M30 24V82M70 24V82" stroke="url(#st-gold)" stroke-width="6"/><rect x="41" y="40" width="18" height="20" rx="5" fill="url(#st-gold)" stroke="#D9932F" stroke-width="2.6"/><circle cx="50" cy="49" r="3" fill="#A8661E"/><g fill="#fff"><circle cx="24" cy="33" r="2.6"/><circle cx="46" cy="43" r="1.8"/></g>';
   const CHEST_OPEN = '<circle cx="50" cy="48" r="44" fill="#FFE9A8" opacity=".55"/><path d="M14 34Q14 8 50 8T86 34Z" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="3" stroke-linejoin="round"/><path d="M30 12V34M70 12V34" stroke="url(#st-gold)" stroke-width="6"/><g fill="url(#st-gold)" stroke="#D9932F" stroke-width="2"><circle cx="30" cy="50" r="9"/><circle cx="70" cy="50" r="9"/><circle cx="43" cy="44" r="10"/><circle cx="59" cy="45" r="10"/><circle cx="51" cy="52" r="10"/></g><rect x="14" y="54" width="72" height="34" rx="6" fill="url(#st-wood)" stroke="#B96F3C" stroke-width="3"/><path d="M30 54V88M70 54V88" stroke="url(#st-gold)" stroke-width="6"/><rect x="41" y="56" width="18" height="17" rx="5" fill="url(#st-gold)" stroke="#D9932F" stroke-width="2.6"/><g fill="#fff"><circle cx="40" cy="40" r="2.6"/><circle cx="67" cy="46" r="2"/><circle cx="12" cy="22" r="2.4"/><circle cx="90" cy="18" r="3"/></g>';
@@ -2643,12 +2638,21 @@
     sea.style.setProperty('--beat', (speed>=5 ? 0.55 : speed>=3.5 ? 0.9 : 1.4)+'s');
     sea.style.setProperty('--tilt', (-Math.min(22, incline*1.5)).toFixed(0)+'deg');
     const rise = Math.min(150, Math.max(0,incline)*10);
-    $('gameHill').setAttribute('d', `M0 200V188Q90 ${178-rise*0.25} 180 ${182-rise*0.5}T360 ${178-rise}V200Z`);
+    // the slope, and where the snowman, the rolling snowball and the chest stand on it
+    const y1=126-rise*0.1, y2=130-rise*0.4, y3=126-rise*0.8;
+    $('gameHill').setAttribute('d', `M0 200V134Q90 ${y1} 180 ${y2}T360 ${y3}V200Z`);
+    const groundAt = pct => {
+      const right=pct>50, u=(right ? pct-50 : pct)/50, [a,b,c] = right ? [y2, 2*y2-y1, y3] : [134, y1, y2];
+      return (48+0.26*((1-u)*(1-u)*a+2*u*(1-u)*b+u*u*c)).toFixed(1)+'%'; // the drawing fills the lower 52% of the screen
+    };
+    sea.style.setProperty('--gy', groundAt(sprint ? 70 : 38));
+    sea.style.setProperty('--gf', groundAt(22));
+    sea.style.setProperty('--gr', groundAt(89));
     const pose = isPaused ? '20' : sprint ? '70' : '50'; // the pale squid is only for resting
     const img = $('gameSquidImg');
     if(img.getAttribute('src')!==squidSrc(pose)) img.setAttribute('src', squidSrc(pose));
     sea.querySelectorAll('svg.fx').forEach(v=>{ if(v.pauseAnimations) isPaused ? v.pauseAnimations() : v.unpauseAnimations(); });
-    $('stageLabel').textContent = isPaused ? '休息中' : seg ? `第 ${segmentStartIdx+1} 關・${seg.label}` : '自由游';
+    $('stageLabel').textContent = isPaused ? '休息中' : seg ? `第 ${segmentStartIdx+1} 關・${seg.label}` : '自由走';
     if(isPaused && seg) $('segNowLabel').textContent = '休息中，按「繼續」出發';
 
     const counting = !isPaused && seg && rampStatus && rampStatus.phase==='countdown';
@@ -2696,12 +2700,12 @@
     if(p.bonus) parts.push(`過關 ${p.bonus}`);
     if(p.station) parts.push(`新站 ${p.station}`);
     if(p.chest) parts.push(`小寶箱 ${p.chest}`);
-    let html = `<div class="row"><span>拿到貝殼</span><b>+${shellsOf(s)}<small>${parts.join('・')}</small></b></div>`;
+    let html = `<div class="row"><span>拿到雪花</span><b>+${shellsOf(s)}<small>${parts.join('・')}</small></b></div>`;
     html += `<div class="row"><span>下一站</span><b>${m.next}，再 ${m.left.toFixed(1)} 公里</b></div><div class="mbar"><i style="width:${Math.round(m.pct*100)}%"></i></div>`;
     const c = chestInfo(list);
     html += c.ready ? `<div class="hl">${s.chestOpened?'寶箱開了！':'寶箱還沒領，'}首頁可以領 $${c.ready*CHEST_MONEY}</div>`
-      : `<div class="row"><span>$${CHEST_MONEY} 寶箱</span><b>再 ${c.left} 個貝殼</b></div>`;
-    (s.unlocked||[]).forEach(n=>{ html += `<div class="got">${sticker(n)}<div>解鎖新站：${n}！<small>收到一張新貼紙</small></div></div>`; });
+      : `<div class="row"><span>$${CHEST_MONEY} 寶箱</span><b>再 ${c.left} 朵雪花</b></div>`;
+    (s.unlocked||[]).map(newStation).forEach(n=>{ html += `<div class="got">${sticker(n)}<div>解鎖新站：${n}！<small>收到一張新貼紙</small></div></div>`; });
     (s.newBadges||[]).forEach(id=>{ const n=badgeName(id); if(n) html += `<div class="hl">新徽章：${n}</div>`; });
     (s.records||[]).forEach(t=>{ html += `<div class="hl">${t}</div>`; });
     $('resLines').innerHTML = html;
@@ -2726,11 +2730,11 @@
     const pose = clearedWorkout(s)?'100':'70', sc = sceneInfo();
     await tintSquid(game.color, [pose]);
     const [squid, acc, accBack, scenery, fxBack, fxFront] = await Promise.all([loadImg(squidSrc(pose)), accessoryImage(game.equipped), accessoryImage(game.equipped, 'back'),
-      sc ? loadImg(`bg-${sc.id}.jpg`) : null, fxImage(game.fx, 'back'), fxImage(game.fx, 'front')]);
+      loadImg(`bg-${sc ? sc.id : 'home'}.jpg`), fxImage(game.fx, 'back'), fxImage(game.fx, 'front')]);
     const W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H;
     const x=c.getContext('2d');
     const bg=x.createLinearGradient(0,0,0,H);
-    bg.addColorStop(0,'#BFEFF4'); bg.addColorStop(.34,'#59B8D6'); bg.addColorStop(.72,'#1C6E99'); bg.addColorStop(1,'#0E466C');
+    bg.addColorStop(0,'#5B95D2'); bg.addColorStop(1,'#3A6BA8');
     x.fillStyle=bg; x.fillRect(0,0,W,H);
     const pill = (l, t, w, h, r, color) => { x.fillStyle=color; roundRect(x, l, t, w, h, r); x.fill(); };
     if(scenery){
@@ -2740,8 +2744,8 @@
     }
     const font=(w,px)=>`${w} ${px}px -apple-system, "PingFang TC", "Noto Sans TC", sans-serif`;
     const d=new Date(s.startedAt);
-    x.textAlign='center'; x.fillStyle='#0E466C';
-    x.font=font(800,72); x.fillText('花枝浪', W/2, 118);
+    x.textAlign='center'; x.fillStyle='#27508C';
+    x.font=font(800,72); x.fillText('滾雪球', W/2, 118);
     x.font=font(600,36); x.fillText(`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}　${s.programName||'自由走'}`, W/2, 178);
     const star=new Path2D(STAR_PATH);
     [0,1,2].forEach(i=>{
@@ -2764,15 +2768,15 @@
     x.fillStyle='#fff'; roundRect(x, 70, 930, W-140, 230, 40); x.fill();
     [['時間', fmtTime(s.durationSec)], ['公里', (s.distanceKm||0).toFixed(2)], ['大卡', String(sessionCalories(s))]].forEach(([label,val],i)=>{
       const cx=70+(W-140)*(i+0.5)/3;
-      x.fillStyle='#8B8074'; x.font=font(600,34); x.fillText(label, cx, 1000);
-      x.fillStyle='#241D14'; x.font=font(800,68); x.fillText(val, cx, 1095);
+      x.fillStyle='#64748A'; x.font=font(600,34); x.fillText(label, cx, 1000);
+      x.fillStyle='#1B2738'; x.font=font(800,68); x.fillText(val, cx, 1095);
     });
     if(scenery) pill(190, 1188, W-380, 68, 34, 'rgba(6,30,52,.62)');
-    x.fillStyle='#fff'; x.font=font(700,40); x.fillText(`貝殼 +${shellsOf(s)}　下一站 ${m.next}`, W/2, 1235);
+    x.fillStyle='#fff'; x.font=font(700,40); x.fillText(`雪花 +${shellsOf(s)}　下一站 ${m.next}`, W/2, 1235);
     try{
       c.toBlob(b=>{
         if(!b) return;
-        cardFile = new File([b], `花枝浪-${todayStr(d)}.png`, {type:'image/png'});
+        cardFile = new File([b], `滾雪球-${todayStr(d)}.png`, {type:'image/png'});
         if(cardURL) URL.revokeObjectURL(cardURL);
         cardURL = URL.createObjectURL(b);
       }, 'image/png');
@@ -2798,9 +2802,9 @@
     $('chestCard').classList.toggle('open', open);
     $('chestCard').innerHTML = `<div class="chest-row"><div class="chest-pic"><svg viewBox="0 0 100 100">${open?CHEST_OPEN:CHEST_CLOSED}</svg></div><div class="chest-info">`
       + (open ? `<div class="chest-line"><b>寶箱開了！</b></div><div class="chest-line"><span><strong>$${c.ready*CHEST_MONEY}</strong> 可以領了</span></div></div><button type="button" id="claimBtn">領到了</button>`
-        : `<div class="chest-line"><b>$${CHEST_MONEY} 寶箱</b><span>再 <strong>${c.left}</strong> 個貝殼</span></div><div class="mbar"><i style="width:${Math.round(c.pct*100)}%"></i></div></div>`)
-      + `<i class="chest-arrow" aria-hidden="true"></i></div><div class="chest-more"><div class="chest-foot"><span>累積 ${c.total} 個</span><span>${c.claimed ? `已領 ${c.claimed} 次，共 $${c.claimed*CHEST_MONEY}` : '還沒領過'}</span></div>`
-      + `<div class="chest-note">每 ${CHEST_SHELLS} 個開一箱・一天最多算 ${CHEST_DAY_MAX} 個・買造型不扣進度</div></div>`;
+        : `<div class="chest-line"><b>$${CHEST_MONEY} 寶箱</b><span>再 <strong>${c.left}</strong> 朵雪花</span></div><div class="mbar"><i style="width:${Math.round(c.pct*100)}%"></i></div></div>`)
+      + `<i class="chest-arrow" aria-hidden="true"></i></div><div class="chest-more"><div class="chest-foot"><span>累積 ${c.total} 朵</span><span>${c.claimed ? `已領 ${c.claimed} 次，共 $${c.claimed*CHEST_MONEY}` : '還沒領過'}</span></div>`
+      + `<div class="chest-note">每 ${CHEST_SHELLS} 朵開一箱・一天最多算 ${CHEST_DAY_MAX} 朵・買造型不扣進度</div></div>`;
   }
   async function onChestClick(e){
     // a tap anywhere but the claim button shows or hides the details
@@ -2853,15 +2857,15 @@
   async function onMapClick(e){
     const b=e.target.closest('.node'); if(!b) return;
     const i=Number(b.dataset.st), [n,k]=STATIONS[i];
-    if(b.classList.contains('next') || b.classList.contains('locked')){ alertInline(`還沒到喔，這一圈游到 ${k} 公里就拿得到`, 3000); return; }
+    if(b.classList.contains('next') || b.classList.contains('locked')){ alertInline(`還沒到喔，這一圈走到 ${k} 公里就拿得到`, 3000); return; }
     const o=document.createElement('div'); o.className='pic-overlay';
-    o.innerHTML=`${sticker(n)}<b>${n}</b><div>${k ? `游到 ${k} 公里收下的貼紙` : '出發的地方'}</div><button type="button" class="btn-primary">關閉</button>`;
+    o.innerHTML=`${sticker(n)}<b>${n}</b><div>${k ? `走到 ${k} 公里收下的貼紙` : '出發的地方'}</div><button type="button" class="btn-primary">關閉</button>`;
     o.querySelector('button').onclick=()=>o.remove();
     document.body.appendChild(o);
   }
   function renderHomeGame(list){
     const m=mapInfo(totalKm(list)), st=streaks(list);
-    $('homeGameCard').innerHTML = `<div class="row"><b>下一站：${m.next}</b><small>還差 ${m.left.toFixed(1)} 公里</small></div><div class="mbar"><i style="width:${Math.round(m.pct*100)}%"></i></div><div class="row"><small>貝殼 ${shellBalance(list)}　連續出航 ${st.current} 次</small><small>花枝小屋 ›</small></div>`;
+    $('homeGameCard').innerHTML = `<div class="row"><b>下一站：${m.next}</b><small>還差 ${m.left.toFixed(1)} 公里</small></div><div class="mbar"><i style="width:${Math.round(m.pct*100)}%"></i></div><div class="row"><small>雪花 ${shellBalance(list)}　連續出發 ${st.current} 次</small><small>雪人小屋 ›</small></div>`;
   }
   async function renderSquidView(){
     const list = await loadAllSessions();
@@ -2870,15 +2874,15 @@
     $('houseSquid').innerHTML = dressedHTML(st.current>=3?'70':'50');
     paintScene($('houseStage'), $('houseBackdrop'), 'house');
     $('houseShells').textContent = bal;
-    $('houseStreak').textContent = st.current ? `連續出航 ${st.current} 次（休息 1～2 天不會斷）` : '今天走一走，開始新的連續紀錄';
+    $('houseStreak').textContent = st.current ? `連續出發 ${st.current} 次（休息 1～2 天不會斷）` : '今天走一走，開始新的連續紀錄';
     $('houseKm').textContent = `累積 ${km.toFixed(1)} 公里，目前在${m.name}`;
     await renderShop(km);
-    $('rewardList').innerHTML = game.rewards.map(r=>`<div class="reward-row"><span class="nm">${escapeHtml(r.name)}<br><small>${Number(r.price)||0} 貝殼</small></span><button type="button" data-redeem="${escapeHtml(r.id)}" ${bal<r.price?'disabled':''}>兌換</button><button type="button" class="x" data-del="${escapeHtml(r.id)}" aria-label="刪除這個獎勵">✕</button></div>`).join('') || '<div class="empty-note">還沒有設定獎勵</div>';
+    $('rewardList').innerHTML = game.rewards.map(r=>`<div class="reward-row"><span class="nm">${escapeHtml(r.name)}<br><small>${Number(r.price)||0} 雪花</small></span><button type="button" data-redeem="${escapeHtml(r.id)}" ${bal<r.price?'disabled':''}>兌換</button><button type="button" class="x" data-del="${escapeHtml(r.id)}" aria-label="刪除這個獎勵">✕</button></div>`).join('') || '<div class="empty-note">還沒有設定獎勵</div>';
     $('couponList').innerHTML = game.coupons.length ? '<h2 style="margin:4px 0 2px;">我的獎勵券</h2>' + game.coupons.map(c=>`<div class="reward-row"><span class="nm">${escapeHtml(c.name)}<br><small>${escapeHtml(c.date)} 兌換</small></span><button type="button" data-used="${escapeHtml(c.id)}">用掉了</button></div>`).join('') : '';
     renderMap(km);
     const q = qualifying(list), got = new Set(earnedBadges(list));
     $('medalGrid').innerHTML = MEDALS.map(b=>medalHTML(b, q)).join('');
-    $('badgeGrid').innerHTML = BADGES.map(b=>`<div class="badge-card ${got.has(b.id)?'on':''}"><div class="ic">${starSVG(got.has(b.id), '#DDD2C0', '#D2C5B1')}</div><b>${b.name}</b>${b.desc}</div>`).join('');
+    $('badgeGrid').innerHTML = BADGES.map(b=>`<div class="badge-card ${got.has(b.id)?'on':''}"><div class="ic">${starSVG(got.has(b.id), '#CBDAEA', '#B7CADF')}</div><b>${b.name}</b>${b.desc}</div>`).join('');
   }
   /* ---- the shop: four shelves, everything bought with shells and kept for good ---- */
   const KINDS = {scene:[SCENES,'bg-','scene'], color:[COLORS,'col-','color'], fx:[EFFECTS,'fx-','fx'], acc:[ACCESSORIES,'','equipped']};
@@ -2893,7 +2897,7 @@
   }
   function shopItem(kind, a, km){
     const own=ownsItem(kind, a), on=wearingItem(kind, a), locked = kind==='scene' && !own && km<a.km;
-    const label = on ? (kind==='scene' ? '使用中' : '穿著中') : own ? (kind==='scene' ? '點一下換過去' : '點一下穿上') : locked ? `游到 ${a.km} 公里解鎖` : `${a.price} 貝殼`;
+    const label = on ? (kind==='scene' ? '使用中' : '穿著中') : own ? (kind==='scene' ? '點一下換過去' : '點一下穿上') : locked ? `走到 ${a.km} 公里解鎖` : `${a.price} 雪花`;
     let pic;
     if(kind==='scene') pic = `<span class="thumb"${a.id==='home' ? '' : ` style="background-image:url(bg-${a.id}.jpg); background-position:${a.house}"`}></span>`;
     else if(kind==='color') pic = `<span class="tile"><span class="squid-pic"><img src="${squidSrc('50', a.id)}" alt=""></span></span>`;
@@ -2930,12 +2934,12 @@
       return;
     }
     const list = await loadAllSessions();
-    if(kind==='scene' && totalKm(list)<a.km){ alertInline(`要先游到 ${a.km} 公里（${a.name}那一站）才能買喔`, 4000); return; }
+    if(kind==='scene' && totalKm(list)<a.km){ alertInline(`要先走到 ${a.km} 公里（${a.name}那一站）才能買喔`, 4000); return; }
     const bal = shellBalance(list);
-    if(bal<a.price){ alertInline(`貝殼不夠，還差 ${a.price-bal} 個`, 4000); return; }
+    if(bal<a.price){ alertInline(`雪花不夠，還差 ${a.price-bal} 朵`, 4000); return; }
     // never take shells for a picture that is not there
     if(kind==='scene' && !(await loadScene(a.id))){ alertInline('這張風景圖讀不到，檢查網路，或圖片檔有沒有一起上傳', 6000); return; }
-    alertCenter(`用 ${a.price} 貝殼買「${a.name}」？`, '買下來', ()=>{
+    alertCenter(`用 ${a.price} 雪花買「${a.name}」？`, '買下來', ()=>{
       if(ownsItem(kind, a)) return;
       game.owned.push(itemKey(kind, a)); game.spent+=a.price; sfx('unlock'); use(a.id);
     });
@@ -2945,7 +2949,7 @@
     if(b.dataset.redeem){
       const r=game.rewards.find(x=>x.id===b.dataset.redeem); if(!r) return;
       if(shellBalance(await loadAllSessions())<r.price) return;
-      alertCenter(`用 ${r.price} 貝殼兌換「${r.name}」？`, '兌換', ()=>{ game.spent+=r.price; game.coupons.unshift({id:'c'+Date.now(), name:r.name, date:todayStr()}); saveGame(); sfx('unlock'); renderSquidView(); });
+      alertCenter(`用 ${r.price} 雪花兌換「${r.name}」？`, '兌換', ()=>{ game.spent+=r.price; game.coupons.unshift({id:'c'+Date.now(), name:r.name, date:todayStr()}); saveGame(); sfx('unlock'); renderSquidView(); });
     }else if(b.dataset.del){
       const r=game.rewards.find(x=>x.id===b.dataset.del); if(!r) return;
       alertCenter(`刪掉獎勵「${r.name}」？`, '刪掉', ()=>{ game.rewards=game.rewards.filter(x=>x.id!==r.id); saveGame(); renderSquidView(); });
@@ -2956,7 +2960,7 @@
   }
   function addReward(){
     const name=$('rewardName').value.trim(), price=parseInt($('rewardPrice').value,10);
-    if(!name || !(price>0)){ alertInline('請填獎勵名稱和需要幾個貝殼', 4000); return; }
+    if(!name || !(price>0)){ alertInline('請填獎勵名稱和需要幾朵雪花', 4000); return; }
     game.rewards.push({id:'r'+Date.now(), name, price}); saveGame();
     $('rewardName').value=''; $('rewardPrice').value='';
     renderSquidView();
@@ -2975,7 +2979,7 @@
     saveGame();
   }
 
-  /* ============ 智慧菜單：依走路紀錄調整、推薦、海浪菜單 ============ */
+  /* ============ 智慧菜單：依走路紀錄調整、推薦、風雪菜單 ============ */
   // Everything is worked out on the phone from the saved records. The stored part is only the
   // decisions the user made (reset / accepted or declined increases).
   // Safety rules: nothing ever gets harder without a tap on the confirm button; speed stays
@@ -2992,7 +2996,7 @@
   function saveCoach(){ try{ localStorage.setItem(COACH_KEY, JSON.stringify(coach)); }catch(e){} }
 
   const isAdjustable = seg => !/暖身|緩和/.test(seg.label);
-  const isRestSeg = seg => /恢復|平緩|喘息|退潮/.test(seg.label);
+  const isRestSeg = seg => /恢復|平緩|喘息|退潮|滑行/.test(seg.label);
   const round1 = v => Math.round(v*10)/10;
   const coachMedian = a => { if(!a.length) return null; const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
   const countedRuns = list => list.filter(s=>(s.durationSec||0)>=MIN_COUNT_SEC && (!s.program || Array.isArray(s.program.segments))).sort((a,b)=>b.startedAt-a.startedAt);
@@ -3137,7 +3141,7 @@
     return null;
   }
 
-  /* ---- 海浪菜單：每次重新組合，強度照這支手機走得舒服的範圍 ---- */
+  /* ---- 風雪菜單：每次重新組合，強度照這支手機走得舒服的範圍 ---- */
   function comfortOf(list){
     const speeds=[], inclines=[];
     countedRuns(list).slice(0,20).forEach(r=>{
@@ -3181,10 +3185,10 @@
     // ten-minute waves use shorter blocks, so there is still more than one thing happening
     const d = (short, long) => minutes===10 ? short : long;
     const BLOCKS = {
-      wave: n=>[S(high>=4.5 ? `衝刺浪頭 ${n}` : `浪頭 ${n}`, d(60,90), high, 2), S('退潮', d(60,90), low, 1)],
+      wave: n=>[S(high>=4.5 ? `衝刺風雪 ${n}` : `風雪 ${n}`, d(60,90), high, 2), S('滑行', d(60,90), low, 1)],
       hill: ()=>[S('上小山', d(60,90), mid, Math.max(2, Math.round(hill*0.6))), S('山頂', d(60,90), mid, hill), S('下山', d(20,30), mid, 1)],
-      step: ()=>[S('階梯一', d(40,60), at(low+0.3), 1), S('階梯二', d(40,60), mid, 1), S('階梯三', d(40,60), high, 1), S('退潮', d(40,60), low, 1)],
-      long: ()=>[S('長浪', d(120,180), at(high-0.3), 1), S('退潮', d(40,60), low, 1)],
+      step: ()=>[S('階梯一', d(40,60), at(low+0.3), 1), S('階梯二', d(40,60), mid, 1), S('階梯三', d(40,60), high, 1), S('滑行', d(40,60), low, 1)],
+      long: ()=>[S('長雪道', d(120,180), at(high-0.3), 1), S('滑行', d(40,60), low, 1)],
     };
     const body=[], used={};
     let bag=[], last='';
@@ -3204,10 +3208,10 @@
     const total = sum(body);
     let given = 0;
     body.forEach((seg,i)=>{ const add = i===body.length-1 ? left-given : Math.round(left*seg.duration/total/5)*5; seg.duration += add; given += add; });
-    const unit = {wave:'個浪頭', hill:'座小山', step:'段階梯', long:'段長浪'};
+    const unit = {wave:'陣風雪', hill:'座小山', step:'段階梯', long:'段長雪道'};
     const desc = Object.keys(used).map(k=>`${used[k]} ${unit[k]}`).join('＋');
     const segments = warm.concat(body, cool);
-    return {id:'wave', name:'海浪菜單', desc, group:'wave', type:'interval', minutes, segments, totalSec: sum(segments)};
+    return {id:'wave', name:'風雪菜單', desc, group:'wave', type:'interval', minutes, segments, totalSec: sum(segments)};
   }
   let waveNow = null;
   function currentWave(){
@@ -3337,13 +3341,13 @@
       <div class="program-item${sel?' selected':''}" data-act="pick">
         <div class="radio"></div>
         <div class="p-icon badge-color-blue">${ICON_INTERVAL}</div>
-        <div class="info" style="flex:1;"><div class="t">海浪菜單</div><div class="d">每次都不一樣・這次是 ${w.desc}</div></div>
+        <div class="info" style="flex:1;"><div class="t">風雪菜單</div><div class="d">每次都不一樣・這次是 ${w.desc}</div></div>
         <span class="len">${fmtTime(w.totalSec)}</span>
       </div>
       ${sel ? `<div class="goal-config${how==='open'?' enter':''}">
         <div class="seg-toggle">${[10,20,30].map(n=>`<button type="button" class="seg-btn${coach.waveMin===n?' active':''}" data-min="${n}">${n} 分</button>`).join('')}</div>
         ${menuCurve(w, null, how==='draw'||how==='open')}
-        <button type="button" class="btn-secondary wave-again" data-act="again">換一個浪</button>
+        <button type="button" class="btn-secondary wave-again" data-act="again">換一場雪</button>
       </div>` : ''}`;
   }
   function onWaveClick(e){
@@ -3434,7 +3438,7 @@
         changeText(seg.label, was, seg).forEach(t=>next.push(t));
       });
     }else if(s.feel){
-      next.push(s.feel==='hard' ? '下一道海浪會放慢一點' : s.feel==='easy' ? '下一道海浪會快一點點' : '下一道海浪照這個強度');
+      next.push(s.feel==='hard' ? '下一場風雪會放慢一點' : s.feel==='easy' ? '下一場風雪會快一點點' : '下一場風雪照這個強度');
     }
     const sug = base && suggestionFor(base, allSessionsCache);
     if(sug) next.push(`下次選這個菜單時，會問你要不要把「${sug.label}」加一點`);
