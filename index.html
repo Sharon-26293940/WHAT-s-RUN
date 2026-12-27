@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What's Runnnn 滾雪球</title>
+<title>What's snow 滾雪球</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="滾雪球">
@@ -568,7 +568,7 @@
 <body>
 
 <header class="top">
-  <h1>What's Runnnn 滾雪球</h1>
+  <h1>What's snow 滾雪球</h1>
   <div style="display:flex; align-items:center; gap:8px;">
     <div class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">未連線</span></div>
     <button class="icon-btn" id="settingsBtn" aria-label="設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M4.2 4.2l1.8 1.8M18 18l1.8 1.8M3 12h2.5M18.5 12H21M4.2 19.8L6 18M18 6l1.8-1.8"/></svg></button>
@@ -2329,7 +2329,8 @@
     {id:'lemon', name:'檸檬黃', price:150, halo:'rgba(255,225,130,.6)'},
     {id:'sunset', name:'晚霞漸層', price:300, halo:'rgba(240,150,220,.55)'},
     {id:'pearl', name:'珍珠白', price:400, halo:'rgba(235,240,255,.8)'},
-    {id:'starry', name:'星空', price:600, halo:'rgba(170,140,255,.75)'},
+    {id:'tesla', name:'特斯拉雪人', price:600, halo:'rgba(225,242,255,.7)', art:'car'},
+    {id:'bear', name:'白熊好朋友', price:600, halo:'rgba(225,242,255,.7)', art:'bear'},
   ];
   const EFFECTS = [{id:'bubble', name:'雪晶球', price:250}, {id:'star', name:'星環', price:400}];
   const POSES = ['20','50','70','100'];
@@ -2338,11 +2339,10 @@
 
   /* colours: the squid pictures are repainted in the browser, once per colour and pose */
   const tinted = {}, plainSquid = {};
-  const squidSrc = (pose, color) => tinted[`${colorInfo(color===undefined ? game.color : color).id}-${pose}`] || `squid-${pose}.png`;
+  // a colour with `art` has its own pictures (<art>-20/50/70/100.png) instead of being repainted
+  const squidSrc = (pose, color) => { const c=colorInfo(color===undefined ? game.color : color); return c.art ? `${c.art}-${pose}.png` : tinted[`${c.id}-${pose}`] || `squid-${pose}.png`; };
   // each colour: [hue of the scarf and earmuffs, tint of the snow]
   const TINTS = {sakura:[335,[1,.72,.84]], mint:[165,[.60,.93,.80]], sky:[212,[.55,.80,1]], lav:[265,[.78,.68,1]], lemon:[38,[1,.87,.45]]};
-  // star specks of the starry squid, in the 200x200 art: [x, y, radius]
-  const SPECKS = [[75,171,1.1],[92,174,2.4],[125,168,.9],[78,161,1.1],[69,140,2.4],[95,58,1.1],[126,58,2.4],[65,171,.9],[105,172,2.4],[136,129,2.4],[138,167,2.4],[62,113,.9],[108,75,1.3],[131,131,1.3],[98,149,2.4],[118,109,2.4],[119,79,1.3],[122,61,1.3],[114,166,.9],[136,74,1.3],[81,51,.9],[56,108,.9],[97,58,.9],[143,126,.9],[93,170,1.3],[115,91,1.1],[49,99,.9],[121,157,.9],[70,124,1.3],[123,87,1.1],[88,100,1.3],[62,116,2.4],[103,153,2.4],[132,163,.9]];
   function hsvRgb(h, s, v){
     h = ((h%360)+360)%360/60;
     const c=v*s, x=c*(1-Math.abs(h%2-1)), m=v-c, i=Math.floor(h)%6;
@@ -2352,12 +2352,9 @@
     const p=img.data, W=img.width, k=200/W;
     const clamp = v => v<0 ? 0 : v>1 ? 1 : v;
     const mix = (a, b, t) => [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t];
-    // the eyes and mouth are the only dark, solid pixels
-    const darkAt = i => p[i+3]>229 ? clamp((.56-(.299*p[i]+.587*p[i+1]+.114*p[i+2])/255)/.16) : 0;
-    const specks = color==='starry' ? SPECKS.filter(([x,y])=>{ const i=(Math.floor(y/k)*W+Math.floor(x/k))*4; return p[i+3]>242 && darkAt(i)<.1; }) : [];
     for(let i=0;i<p.length;i+=4){
       if(!p[i+3]) continue;
-      const r=p[i]/255, g=p[i+1]/255, b=p[i+2]/255, a=p[i+3]/255, lum=.299*r+.587*g+.114*b, dark=darkAt(i);
+      const r=p[i]/255, g=p[i+1]/255, b=p[i+2]/255, a=p[i+3]/255, lum=.299*r+.587*g+.114*b;
       const v=Math.max(r,g,b), d=v-Math.min(r,g,b), s=v>1e-6 ? d/v : 0;
       const h = d>1e-6 ? 60*(v===r ? ((g-b)/d+6)%6 : v===g ? (b-r)/d+2 : (r-g)/d+4) : 0;
       const X=((i/4)%W)*k, Y=Math.floor(i/4/W)*k;
@@ -2375,20 +2372,6 @@
       }else if(color==='pearl'){
         const tint=mix([1,.84,.93], [.76,.89,1], clamp((X+Y-100)/190));
         if(cloth) out=hsvRgb(h, s*.3, clamp(v*1.02)).map((c,j)=>c*tint[j]); else if(snow) out=snowTint(tint);
-      }else if(color==='starry'){
-        if(cloth) out=hsvRgb(312, s*.85, v*.92);
-        else if(snow){
-          out=mix(hsvRgb(244, .62, clamp(.30+lum*.34)), [.62,.36,.80], clamp((Y-40)/140)*.45);
-          if(lum<.80) out=mix(out, [.66,.60,1], .5); // the rim
-          out=mix(out, [.72,.66,1], clamp((1-a)*1.4));
-          if(a>.9) specks.forEach(([x,y,rr])=>{
-            const dx=X-x, dy=Y-y; if(Math.abs(dx)>12 || Math.abs(dy)>12) return;
-            const d2=dx*dx+dy*dy;
-            const glow = rr>2 ? Math.max(Math.exp(-d2/3), Math.exp(-dx*dx/.6-dy*dy/26), Math.exp(-dy*dy/.6-dx*dx/26)) : Math.exp(-d2/(2*rr*rr));
-            out=mix(out, [1,.97,.86], glow);
-          });
-        }
-        else if(h<10 || h>350) out=mix(out, [1,.95,.98], dark); // eyes and mouth turn light on the dark snow
       }else return;
       if(cheek) out=mix(out, [1,.62,.68], clamp((r-b+.03)*1.9));
       p[i]=out[0]*255; p[i+1]=out[1]*255; p[i+2]=out[2]*255;
@@ -2396,7 +2379,7 @@
   }
   async function tintSquid(color, poses){
     const c=colorInfo(color).id;
-    if(c==='orig') return;
+    if(c==='orig' || colorInfo(c).art) return;
     for(const pose of poses){
       if(tinted[`${c}-${pose}`]) continue;
       if(!plainSquid[pose]) plainSquid[pose] = await loadImg(`squid-${pose}.png`);
