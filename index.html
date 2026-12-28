@@ -636,6 +636,7 @@
           <button type="button" data-val="short" class="seg-btn active">10-20分</button>
           <button type="button" data-val="long" class="seg-btn">30-40分</button>
           <button type="button" data-val="hua" class="seg-btn">華の</button>
+          <button type="button" data-val="office" class="seg-btn">上班族</button>
         </div>
         <div id="programList" style="margin-top:12px;"></div>
       </div>
@@ -971,6 +972,40 @@
       {label:'緩和', duration:200, speed:3.0, incline:1},
       {label:'緩和', duration:200, speed:2.0, incline:1},
       {label:'緩和收操', duration:160, speed:1.3, incline:1},
+    ]},
+    { id:'office15', name:'上班族快走', desc:'15分鐘・坡度從3%開始，時間不多也走得完', group:'office', type:'gentle', segments:[
+      {label:'暖身', duration:60, speed:1.0, incline:3},
+      {label:'暖身加速', duration:60, speed:2.0, incline:3},
+      {label:'舒展走', duration:240, speed:2.8, incline:3},
+      {label:'輕快走', duration:240, speed:3.2, incline:3},
+      {label:'小坡', duration:150, speed:2.8, incline:5},
+      {label:'緩和', duration:90, speed:2.2, incline:2},
+      {label:'緩和收操', duration:60, speed:1.3, incline:1},
+    ]},
+    { id:'office20', name:'下班鬆一鬆', desc:'20分鐘・坡度從3%開始，加兩段小坡動動臀腿', group:'office', type:'gentle', segments:[
+      {label:'暖身', duration:60, speed:1.0, incline:3},
+      {label:'暖身加速', duration:60, speed:2.0, incline:3},
+      {label:'舒展走', duration:300, speed:3.0, incline:3},
+      {label:'小坡', duration:180, speed:2.8, incline:5},
+      {label:'輕快走', duration:300, speed:3.5, incline:3},
+      {label:'小坡', duration:180, speed:2.8, incline:5},
+      {label:'緩和', duration:60, speed:2.2, incline:2},
+      {label:'緩和收操', duration:60, speed:1.3, incline:1},
+    ]},
+    { id:'office30', name:'久坐救星', desc:'30分鐘・坡度從3%開始，快慢交替，走到微喘', group:'office', type:'interval', segments:[
+      {label:'暖身', duration:60, speed:1.0, incline:3},
+      {label:'暖身加速', duration:60, speed:2.0, incline:3},
+      {label:'舒展走', duration:240, speed:3.0, incline:3},
+      {label:'輕快走', duration:180, speed:3.8, incline:3},
+      {label:'恢復走', duration:120, speed:3.0, incline:3},
+      {label:'輕快走', duration:180, speed:3.8, incline:3},
+      {label:'恢復走', duration:120, speed:3.0, incline:3},
+      {label:'輕快走', duration:180, speed:3.8, incline:3},
+      {label:'恢復走', duration:120, speed:3.0, incline:3},
+      {label:'小坡', duration:240, speed:3.0, incline:5},
+      {label:'緩和', duration:120, speed:2.5, incline:2},
+      {label:'緩和', duration:90, speed:1.8, incline:1},
+      {label:'緩和收操', duration:90, speed:1.3, incline:1},
     ]},
   ];
   PROGRAMS.forEach(p=>{ p.totalSec = p.segments.reduce((a,s)=>a+s.duration,0); });
